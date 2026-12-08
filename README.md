@@ -83,7 +83,7 @@ npx @modelcontextprotocol/inspector node dist/server.js   # try the tools by han
 ```
 
 Publishing: merging to `main` bumps the patch version and publishes to npm (`.github/workflows/publish.yml`,
-needs the `NPM_TOKEN` secret).
+authenticated by npm trusted publishing, no token).
 
 ## License
 

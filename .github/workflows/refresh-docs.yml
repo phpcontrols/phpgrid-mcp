@@ -1,5 +1,5 @@
 # Weekly: re-import the docs from phpgrid.com. If anything changed, run the tests and open a PR.
-# On merge to main: bump the patch version and publish to npm (needs the NPM_TOKEN secret).
+# On merge to main: bump the patch version and publish to npm (publish.yml, via npm trusted publishing).
 name: Refresh docs
 
 on:

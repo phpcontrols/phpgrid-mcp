@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
     paths: ['src/**', 'package.json']
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -23,6 +24,8 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
+      # Trusted publishing (OIDC, no token) needs npm 11.5.1 or later.
+      - run: npm install -g npm@latest
       - run: npm ci
       - run: npm run build && npm test
       - name: Bump the patch version unless package.json already changed it
@@ -35,6 +38,5 @@ jobs:
             npm version patch -m "chore: release %s [skip ci]"
             git push --follow-tags
           fi
+      # Authenticated by npm trusted publishing (configured on npmjs.com for this repo and workflow).
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
