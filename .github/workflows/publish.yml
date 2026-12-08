@@ -1,0 +1,40 @@
+# Publishes to npm when data or code changes land on main.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', 'package.json']
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - run: npm ci
+      - run: npm run build && npm test
+      - name: Bump the patch version unless package.json already changed it
+        run: |
+          published=$(npm view phpgrid-mcp version 2>/dev/null || echo none)
+          current=$(node -p "require('./package.json').version")
+          if [ "$published" = "$current" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            npm version patch -m "chore: release %s [skip ci]"
+            git push --follow-tags
+          fi
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

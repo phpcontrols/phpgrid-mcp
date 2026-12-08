@@ -1,0 +1,241 @@
+# phpGrid
+
+> phpGrid is a PHP datagrid component: a few lines of PHP turn a SQL query or table into an editable,
+> searchable, sortable and exportable grid (jqGrid-based) with CRUD, master/detail, subgrids, grouping
+> and conditional formatting. Current version: 7.7. Class `phpCtrl\C_DataGrid`.
+
+- Basic use: `require_once("phpGrid/conf.php"); $dg = new C_DataGrid("SELECT * FROM orders", "orderNumber", "orders"); $dg->display();`
+  The constructor takes the SQL, the primary key and the table name. Database settings go in conf.php.
+- Editions: phpGrid Lite is free and MIT-licensed (https://github.com/phpcontrols/phpgrid-lite). Basic, Professional,
+  Premium and Ultimate are paid; some features need a given edition (see Editions below).
+- Only call methods listed under "API reference". Method names are snake_case and start with set_, enable_ or get_.
+- An MCP server with this reference, an edition checker and a page generator: `npx -y phpgrid-mcp@latest`.
+
+## Docs
+
+- [Editions and features](https://phpgrid.com/llms-full.txt): which edition each feature needs (in llms-full.txt)
+- [System Requirements](https://phpgrid.com/documentation/technical-overview/)
+- [Technical Overview](https://phpgrid.com/documentation/example-1-a-basic-php-datagrid/)
+- [Installation](https://phpgrid.com/documentation/installation/)
+- [setCallBack](https://phpgrid.com/documentation/setcallback/)
+- [odbc_mssql](https://phpgrid.com/documentation/about-odbc_mssql/)
+- [before_script_end](https://phpgrid.com/documentation/before_script_end/)
+- [$cust_prop_jsonstr](https://phpgrid.com/documentation/cust_prop_jsonstr/)
+- [DEBUG global constant](https://phpgrid.com/documentation/debug/)
+- [THEME global constant](https://phpgrid.com/documentation/theme-global-constant/)
+- [composer install common issues](https://phpgrid.com/documentation/composer-install-common-issues/)
+
+## API reference
+
+- [__construct](https://phpgrid.com/documentation/construct-our-phpgrid/): `__construct($sql, $sql_key = array(), $sql_table = '', $db_connection = array())` This is our datagrid object constructor. Editions: all editions, including Lite.
+- [add_column](https://phpgrid.com/documentation/add_column/): `add_column($col_name, $property = array(), $title = '', $insert_pos = -1)` Append virtual column, AKA calculated column, to the end of an existing datagrid with this method. Editions: all editions, including Lite.
+- [add_event](https://phpgrid.com/documentation/add_event/): `add_event($event_name, $js_event_handler)` Custom event handler. Editions: all editions, including Lite.
+- [add_form_group_header](https://phpgrid.com/documentation/add_form_group_header/): `add_form_group_header($before_col, $caption)` Display text before specified column in modal form. Editions: paid editions (not on the pricing table).
+- [add_form_tooltip](https://phpgrid.com/documentation/add_form_tooltip/): `add_form_tooltip($col, $tooltip, $symbol = ' <span class=\'tooltip_sym\'>(?)</span> ')` Display tool tip for a specified column in modal form. Editions: paid editions (not on the pricing table).
+- [display](https://phpgrid.com/documentation/display/): `display($render_content = true)` This is the method to call to display the datagrid. Editions: all editions, including Lite.
+- [display_script_includeonce](https://phpgrid.com/documentation/display_script_includeonce/): `display_script_includeonce()` Includes required Javascript libraries before displaying our grids. Editions: all editions, including Lite.
+- [enable_advanced_search](https://phpgrid.com/documentation/enable_advanced_search/): `enable_advanced_search($has_adsearch)` Advanced search is different from the integrated search (see enable_search()). Editions: all editions, including Lite.
+- [enable_autoheight](https://phpgrid.com/documentation/enable_autoheight/): `enable_autoheight($autoheight = false)` Use this method to set datagrid height as the same as the current window height. Editions: all editions, including Lite.
+- enable_autoresizeOnLoad: `enable_autoresizeOnLoad($autoresizeonload = false)` support of auto-adjustment of the column width based on the content of data in the column and the content of the column header. Editions: all editions, including Lite.
+- [enable_autowidth](https://phpgrid.com/documentation/enable_autowidth/): `enable_autowidth($autowidth = false)` Use this method to set datagrid width as the same as the current window width. Editions: all editions, including Lite.
+- [enable_columnchooser](https://phpgrid.com/documentation/enable_columnchooser/): `enable_columnchooser($enable = false)` Enable column chooser. Editions: all editions, including Lite.
+- enable_copyrow: `enable_copyrow($copyrow = false)` @lite-remove-begin copy-row Editions: paid editions (not on the pricing table).
+- [enable_dnd_grouping](https://phpgrid.com/documentation/enable_dnd_grouping/): `enable_dnd_grouping($dnd)` Enable on the fly drag and drop grouping Editions: paid editions (not on the pricing table).
+- [enable_edit](https://phpgrid.com/documentation/enable_editedit/): `enable_edit($edit_mode = 'FORM', $options = 'CRUD', $edit_file = 'edit.php')` When Form edit mode is used, additional icons appear in the data grid footer used for editing. Editions: Basic and up.
+- [enable_export](https://phpgrid.com/documentation/enable_export/): `enable_export($type = 'EXCEL', $pdf_logo = array())` When export is enabled, the export icon appears in the grid footer. Editions: all editions, including Lite.
+- [enable_global_search](https://phpgrid.com/documentation/enable_global_search/): `enable_global_search($gsearch = true)` Enables multi-fields global search on any searchable columns. Editions: paid editions (not on the pricing table).
+- [enable_kb_nav](https://phpgrid.com/documentation/enable_kb_nav-beta/): `enable_kb_nav($is_enabled = false)` Enable navigation by keyboard using up and down arrow keys. Editions: all editions, including Lite.
+- [enable_pagecount](https://phpgrid.com/documentation/enable_pagecount/): `enable_pagecount($has_pagecount = true)` Enable page count in the pager. Editions: paid editions (not on the pricing table).
+- enable_persist_state: `enable_persist_state($persist = false)` @lite-remove-begin persist-state Editions: paid editions (not on the pricing table).
+- [enable_resize](https://phpgrid.com/documentation/enable_resize/): `enable_resize($is_resizable, $min_w = 350, $min_h = 80)` When $is_resizable is set to true, the small triangle shaped icon is displayed at the right bottom corner of the php data grid. Editions: all editions, including Lite.
+- [enable_rownumbers](https://phpgrid.com/documentation/enable_rownumbers/): `enable_rownumbers($has_rownumbers)` Display row number before each row. Editions: all editions, including Lite.
+- [enable_search](https://phpgrid.com/documentation/enable_search/): `enable_search($can_search, $auto_filters = array())` The integrated search provides an intuitive interface for searching data within the datagrid. Editions: all editions, including Lite.
+- [form_only](https://phpgrid.com/documentation/form_only/): `form_only($add = true)` Display the add form only without the datagrid. Editions: paid editions (not on the pricing table).
+- get_col_align: `get_col_align()` get coulmn width Editions: all editions, including Lite.
+- get_col_titles: `get_col_titles()` get column titles Editions: all editions, including Lite.
+- get_col_width: `get_col_width()` get coulmn width Editions: all editions, including Lite.
+- get_db_connection: `get_db_connection()` get the currently set database Editions: all editions, including Lite.
+- [get_display](https://phpgrid.com/documentation/get_display/): `get_display($add_script_includeonce = true)` It returns the grid body with options to include script header. Editions: all editions, including Lite.
+- get_jq_gridName: `get_jq_gridName()` get grid name Editions: all editions, including Lite.
+- get_num_rows: `get_num_rows()` get number of rows Editions: all editions, including Lite.
+- get_sql: `get_sql()` get sql string Editions: all editions, including Lite.
+- get_sql_fkey: `get_sql_fkey()` get sql Master key Editions: all editions, including Lite.
+- get_sql_key: `get_sql_key()` get sql PK Editions: all editions, including Lite.
+- get_sql_mfkey: `get_sql_mfkey()` get sql Master foreign key - used by master detail Editions: all editions, including Lite.
+- [load_form](https://phpgrid.com/documentation/load_form/): `load_form($k = 0, $singleOnly = true)` Load an existing record from DB and display in edit form without the datagrid. Editions: paid editions (not on the pricing table).
+- prepare_grid: `prepare_grid()` Intializing all necessary properties Must call this method before display Editions: all editions, including Lite.
+- [redirect_after_submit](https://phpgrid.com/documentation/redirect_after_submit/): `redirect_after_submit($url)` Redirect form after submit. Editions: paid editions (not on the pricing table).
+- [set_caption](https://phpgrid.com/documentation/set_caption/): `set_caption($caption)` When set, this method displays text above the column header as the datagrid caption. Editions: all editions, including Lite.
+- [set_col_align](https://phpgrid.com/documentation/set_col_align/): `set_col_align($col_name, $align = 'left')` Horizontal alignment of text in a column. Editions: all editions, including Lite.
+- [set_col_currency](https://phpgrid.com/documentation/set_col_currencycol_name-prefix-suffix-thousandsseparator-decimalseparator-decimalplaces2-defaultvalue0-00/): `set_col_currency($col_name, $prefix = '$', $suffix = '', $thousandsSeparator = ',', $decimalSeparator = '.', $decimalPlaces = '2', $defaultValue = '0.00')` This is helper method to display currency value. Editions: all editions, including Lite.
+- [set_col_customrule](https://phpgrid.com/documentation/set_col_customrule/): `set_col_customrule($col_name, $customrule_func)` Create custom javascript validation for column value during edit. Editions: all editions, including Lite.
+- [set_col_date](https://phpgrid.com/documentation/set_col_date/): `set_col_date($col_name, $srcformat = 'Y-m-d', $newformat = 'Y-m-d', $datePickerFormat = 'Y-m-d')` Helper function to format date using PHP date format options (http://php.net/manual/en/function.date.php). Editions: all editions, including Lite.
+- [set_col_datetime](https://phpgrid.com/documentation/set_col_datetime/): `set_col_datetime($col_name, $srcformat = 'Y-m-d H:i', $newformat = 'Y-m-d H:i', $datePickerFormat = 'Y-m-d H:i')` Helper function to format the date using PHP date format options (http://php.net/manual/en/function.date.php). Editions: all editions, including Lite.
+- [set_col_default](https://phpgrid.com/documentation/set_col_default/): `set_col_default($col_name, $default = '')` Set column default value This option is only valid for Form Editing when adding a new record. Editions: all editions, including Lite.
+- [set_col_dynalink](https://phpgrid.com/documentation/set_col_dynalink/): `set_col_dynalink($col_name, $baseLinkUrl = '', $dynaParam = 'id', $staticParam = '', $target = '_new', $prefix = '')` This method sets a specific column to display HTML hyperlink URL based on dynamic values. Editions: all editions, including Lite.
+- [set_col_edit_dimension](https://phpgrid.com/documentation/set_col_edit_dimension/): `set_col_edit_dimension($col_name, $width = 30, $height = 6)` Set input text box size or textarea cols and rows values in edit form. Editions: all editions, including Lite.
+- [set_col_edittype](https://phpgrid.com/documentation/set_col_edittype/): `set_col_edittype($col_name, $ctrl_type, $keyvalue_data = null, $multiple = false, $dataUrl = null)` Set control of a specific column used for grid editing. Editions: all editions, including Lite.
+- [set_col_fileupload](https://phpgrid.com/documentation/set_col_fileupload/): `set_col_fileupload($col_name, $baseUrl = null)` The file upload is seamlessly integrated with the edit form using Ajax, no page refresh ever occurred. Editions: Premium and up.
+- [set_col_format](https://phpgrid.com/documentation/set_col_format/): `set_col_format($col_name, $format, $formatoptions = array())` Although this method is purely for cosmetic purpose, it is very useful and also practical in many situations when displaying different type of data. Editions: all editions, including Lite.
+- [set_col_frozen](https://phpgrid.com/documentation/set_col_frozen/): `set_col_frozen($col_name, $value = true)` Similar to Excel column freeze, phpGrid can now freeze column(s) Editions: all editions, including Lite.
+- [set_col_headerTooltip](https://phpgrid.com/documentation/set_col_headertooltip/): `set_col_headerTooltip($col, $tooltip)` Set column tooltip Editions: paid editions (not on the pricing table).
+- [set_col_hidden](https://phpgrid.com/documentation/set_col_hidden/): `set_col_hidden($col_name, $edithidden = true)` Hide a column in datagrid when displayed Editions: all editions, including Lite.
+- [set_col_img](https://phpgrid.com/documentation/set_col_img/): `set_col_img($col_name, $baseUrl = '')` Display as image for a data field in data grid. Editions: all editions, including Lite.
+- [set_col_link](https://phpgrid.com/documentation/set_col_link/): `set_col_link($col_name, $target = '_new')` Display the text in column as a static hyperlink. Editions: all editions, including Lite.
+- [set_col_property](https://phpgrid.com/documentation/set_col_property/): `set_col_property($col_name, $property = array())` This method allows you to directly manipulate column properties. Editions: all editions, including Lite.
+- [set_col_readonly](https://phpgrid.com/documentation/set_col_readonly/): `set_col_readonly($arr)` Set one more more columns as read only field Editions: all editions, including Lite.
+- [set_col_required](https://phpgrid.com/documentation/set_col_required/): `set_col_required($arr)` Set one more more columns as required field during edit Editions: all editions, including Lite.
+- [set_col_time](https://phpgrid.com/documentation/set_col_time/): `set_col_time($col_name)` Editions: all editions, including Lite.
+- [set_col_title](https://phpgrid.com/documentation/set_col_title/): `set_col_title($col_name, $new_title)` Change data grid column header text from the default data field name to more user friendly name Editions: all editions, including Lite.
+- [set_col_width](https://phpgrid.com/documentation/set_col_width/): `set_col_width($col_name, $width)` Specify column width in pixel. Editions: all editions, including Lite.
+- [set_col_wysiwyg](https://phpgrid.com/documentation/set_col_wysiwyg/): `set_col_wysiwyg($col_name, $extra_param = 'xxx')` Turns simple text field into a word processor by replacing textarea with a rich text editor. Editions: Professional and up.
+- [set_conditional_format](https://phpgrid.com/documentation/set_conditional_format/): `set_conditional_format($col_name, $type, $formatoptions = array())` Format a cell based on the specified condition. Editions: Professional and up.
+- [set_conditional_value](https://phpgrid.com/documentation/set_conditional_value/): `set_conditional_value($col_name, $condition = '', $formatoptions = array())` It formats and displays value in a cell when specified condition is met. Editions: Professional and up.
+- [set_databar](https://phpgrid.com/documentation/set_databar/): `set_databar($col_name, $formatoptions = array(), $max = 100)` Creates a data bar with gradient effect on a specified column. Editions: Professional and up.
+- [set_dimension](https://phpgrid.com/documentation/set_dimension/): `set_dimension($w, $h = '100%', $shrinkToFit = true)` Set the overall height and width of phpGrid Editions: all editions, including Lite.
+- set_direction: `set_direction($dir = 'ltr')` @lite-remove-begin direction Editions: paid editions (not on the pricing table).
+- [set_edit_condition](https://phpgrid.com/documentation/set_edit_condition/): `set_edit_condition($conditions = array())` Set row-level permission condition for editing. Editions: all editions, including Lite.
+- [set_form_dimension](https://phpgrid.com/documentation/set_form_dimension/): `set_form_dimension($f_width, $f_height = '100%')` Set edit FORM width and height during edit. Editions: all editions, including Lite.
+- [set_grid_method](https://phpgrid.com/documentation/set_grid_method/): `set_grid_method()` Calling a jqGrid method to perform a specific action on the current grid. Editions: all editions, including Lite.
+- [set_grid_property](https://phpgrid.com/documentation/set_grid_property/): `set_grid_property($property = array())` Advanced method that sets datagrid properties. Editions: all editions, including Lite.
+- [set_grid_style](https://phpgrid.com/documentation/set_grid_style/): `set_grid_style($hBgColor, $hFontColor = 'initial', $hFontSize = 'initial', $bFontSize = 'initial')` helper function for simple style update for header background, foreground, its font size, and body font size. Editions: paid editions (not on the pricing table).
+- [set_group_properties](https://phpgrid.com/documentation/set_group_properties/): `set_group_properties($feildname, $groupCollapsed = false, $showSummaryOnHide = true, $groupColumnShow = false, $hideSingle = false)` Group grid values simply by specifying a column name. Editions: all editions, including Lite.
+- [set_group_summary](https://phpgrid.com/documentation/set_group_summary/): `set_group_summary($col_name, $summaryType)` Display group summary of a specific summary type, such as sum or max, in the group summary footer. Editions: all editions, including Lite.
+- [set_jq_datatype](https://phpgrid.com/documentation/set_jq_datatype/): `set_jq_datatype($datatype)` Manually sets data type used by jqGrid when displaying data grid. Editions: all editions, including Lite.
+- [set_jq_editurl](https://phpgrid.com/documentation/set_jq_editurl/): `set_jq_editurl($url)` Manually set URL used for editing. Editions: all editions, including Lite.
+- [set_jq_gridName](https://phpgrid.com/documentation/set_jq_gridname/): `set_jq_gridName($gridName)` Manually set the unqiue name of the datagrid. Editions: all editions, including Lite.
+- set_jq_pagerName: `set_jq_pagerName($pagerName, $add_quote = true)` set pager name. Editions: all editions, including Lite.
+- [set_locale](https://phpgrid.com/documentation/set_locale0/): `set_locale($locale)` If you are using phpGrid in a language rather English, you may want the datagrid to display appropriate system text used by phpGrid such as “Submit”, “Next”, “… Editions: all editions, including Lite.
+- [set_masterdetail](https://phpgrid.com/documentation/set_masterdetail/): `set_masterdetail($obj_grid, $fkey, $m_fkey = -1)` This method sets the master detail, or the parent child, relationship between datagrids. Editions: Professional and up.
+- [set_multiselect](https://phpgrid.com/documentation/set_multiselect/): `set_multiselect($multiselect, $multipage = true, $position = 'left')` When parameter $multiselect is set to true, a checkbox is shown to the left of each row. Editions: all editions, including Lite.
+- [set_pagesize](https://phpgrid.com/documentation/set_pagesize/): `set_pagesize($pagesize)` This method changes the default pagination of the datagrid. Editions: all editions, including Lite.
+- [set_pivotgrid](https://phpgrid.com/documentation/set_pivotgrid/): `set_pivotgrid($pivotoptions = array(), $ajaxoptions = array())` Create pivot grid from an existing datagrid. Editions: paid editions (not on the pricing table).
+- [set_query_filter](https://phpgrid.com/documentation/set_query_filterwhere/): `set_query_filter($where)` The query filter is essentially the WHERE clause without the WHERE. Editions: all editions, including Lite.
+- [set_row_color](https://phpgrid.com/documentation/set_row_color/): `set_row_color($hover_color, $highlight_color = null, $altrow_color = null)` Editions: all editions, including Lite.
+- [set_scroll](https://phpgrid.com/documentation/set_scroll/): `set_scroll($scroll, $h = '400')` Use vertical scroll to load data. Editions: all editions, including Lite.
+- [set_sortablerow](https://phpgrid.com/documentation/set_sortablerow/): `set_sortablerow($sortable = false)` Activate sortable row. Editions: all editions, including Lite.
+- [set_sortname](https://phpgrid.com/documentation/set_sortname/): `set_sortname($sortname, $sortorder = 'ASC')` Set column sort by and sort order when datagrid is initially loaded. Editions: all editions, including Lite.
+- set_sql_fkey: `set_sql_fkey($sqlfkey)` set sql Foreign PK Editions: all editions, including Lite.
+- set_sql_key: `set_sql_key($sqlkey)` set sql PK Editions: all editions, including Lite.
+- set_sql_mfkey: `set_sql_mfkey($sqlmfkey)` set sql master key - used by master detail only Note: it is not necessarily the same as the primary key Editions: all editions, including Lite.
+- [set_subgrid](https://phpgrid.com/documentation/set_subgrid/): `set_subgrid($obj_grid, $d_fkey, $m_fkey = -1)` The method displays inline detail grid rather than in separate datagrid table. Editions: all editions, including Lite.
+- [set_theme](https://phpgrid.com/documentation/set_theme/): `set_theme($theme)` This is the phpGrid “Theme Roller”. Editions: all editions, including Lite.
+- [set_ws_editurl](https://phpgrid.com/documentation/set_ws_editurl/): `set_ws_editurl($ws_editurl, $ws_delurl = false, $tls = array())` Integrated Web Services for IBM i Web services for building IBM i applications. Editions: paid editions (not on the pricing table).
+
+## Examples
+
+- [Introduction](https://phpgrid.com/example/introduction/)
+- [A Basic PHP Grid Example](https://phpgrid.com/example/example-1-a-basic-php-datagrid-2/)
+- [Work With Different Database Types](https://phpgrid.com/example/work-with-different-database/)
+- [Local Array Data SourcePro](https://phpgrid.com/example/local_array_data_source/) (paid editions)
+- [Data Source: Stored Procedure with IN Paramters](https://phpgrid.com/example/data-source-stored-procedure-with-in-paramters/)
+- [JSON Data Source](https://phpgrid.com/example/json-data-source/)
+- [phpChart](https://phpgrid.com/example/phpgrid-phpchart-integration-with-live-example/)
+- [Tutorial](https://phpgrid.com/example/database-content-administration-application-15-lines-php-code/)
+- [Tutorial](https://phpgrid.com/example/build-first-simple-crm-scratch/)
+- [Tutorial](https://phpgrid.com/example/build-project-management-application-scratch/)
+- [Part 1](https://phpgrid.com/example/step-step-guide-building-donation-manager-scratch-php-part/)
+- [Part 2](https://phpgrid.com/example/step-step-guide-building-donation-manager-scratch-php-part-ii/)
+- [PHP & MySQL](https://phpgrid.com/example/creating-custom-inventory-management-application-php-mysql/)
+- [WebSockets](https://phpgrid.com/example/clone-coinmarketcap-com-cryptocurrency-price-table-with-websockets/)
+- [PHP & MySQL](https://phpgrid.com/example/create-the-perfect-employee-timesheet-system-in-php-and-mysql/)
+- [Laravel](https://phpgrid.com/example/inventory-management-dashboard-user-management-laravel-10-bootstrap-5/)
+- [CodeIgniter](https://phpgrid.com/example/phpgrid-codeigniter-4-integration/)
+- [Datagrid Caption](https://phpgrid.com/example/datagrid-caption/)
+- [Datagrid Pagination](https://phpgrid.com/example/set-pagination/)
+- [Interactive Datagrid Resizing](https://phpgrid.com/example/resize-datagrid-with-the-mouse/)
+- [CRUD PHP Datagrid (Editable Datagrid)](https://phpgrid.com/example/edit-datagrid/) (paid editions)
+- [Grid Edit Types - Select, Checkbox, Textarea, Autocomplete, WYSIWYG, etc.](https://phpgrid.com/example/set_col_edittype-2/)
+- [Multiple Editable Grids](https://phpgrid.com/example/multiple-editable-php-datagrids/)
+- [Customize Edit Form Layout](https://phpgrid.com/example/customize-edit-form-layout/)
+- [Inline Edit Actions Column](https://phpgrid.com/example/inline-edit-actions-column/)
+- [Row-level Edit Permission](https://phpgrid.com/example/row-level-permission-edit-condtion/)
+- [Composite Primary Key Support](https://phpgrid.com/example/composite-primary-key-support/) (paid editions)
+- [Nested/Cascade/Dependent Dropdown](https://phpgrid.com/example/nested-dropdown/)
+- [Working with Complex Query](https://phpgrid.com/example/complex-query/)
+- [Copy Row](https://phpgrid.com/example/copy-row/)
+- [WYSIWYG editor with font colorpicker](https://phpgrid.com/example/wysiwyg/)
+- [Enhance Edit Form](https://phpgrid.com/example/enhance-form-group-header-tooltips/)
+- [Bulk Edit, Select Multiple Rows](https://phpgrid.com/example/select-multiple-records/)
+- [Drag & Drop Rows Between Grids](https://phpgrid.com/example/drag-drop-rows-grids/)
+- [Show Remaining Characters in Textarea/Input](https://phpgrid.com/example/show-remaining-characters-textareainput/)
+- [Tagging with autocomplete](https://phpgrid.com/example/tagging-with-autocomplete/)
+- [Excel Editing](https://phpgrid.com/example/excel-editing/)
+- [CELL edit with Add, Delete and Export buttons](https://phpgrid.com/example/cell-edit-with-add-new-and-delete-buttons/)
+- [Descriptive Column Header](https://phpgrid.com/example/example-descriptive-column-headers/)
+- [Hide Column](https://phpgrid.com/example/hide-column/)
+- [Set Grid Height and Width](https://phpgrid.com/example/set-height-and-width/)
+- [Hyperlink Display](https://phpgrid.com/example/display-hyperlink/)
+- [Display Dynamic URL](https://phpgrid.com/example/display-dynamic-url/)
+- [Data Format Display](https://phpgrid.com/example/data-format-display/)
+- [Image Display](https://phpgrid.com/example/image-display/)
+- [Read only fields](https://phpgrid.com/example/read-only-fields/)
+- [Required fields](https://phpgrid.com/example/required-fields/)
+- [Hyperlink to Call JavaScript Function](https://phpgrid.com/example/call-javascript-function-on-hyperlink-click/)
+- [Column Freeze](https://phpgrid.com/example/column-freeze/)
+- [Display Hyperlink From Another Field of The Same Row](https://phpgrid.com/example/display-hyperlink-from-another-field-of-the-same-row/)
+- [How to display data from other columns?](https://phpgrid.com/example/how-to-display-data-from-other-columns/)
+- [Master Detail Grid](https://phpgrid.com/example/master-detail-grid/) (paid editions)
+- [Master Detail with Column Alias](https://phpgrid.com/example/master-detail-with-column-alias/)
+- [Subgrid](https://phpgrid.com/example/subgrid/) (paid editions)
+- [Master with Multiple Detail Grids](https://phpgrid.com/example/masterdetail-master-grid-with-multiple-detail-grids/) (paid editions)
+- [Nested Master Detail Datagrid](https://phpgrid.com/example/nested-master-detail-datagrid/) (paid editions)
+- [Change Master Detail Grids Layout Using CSS](https://phpgrid.com/example/change-master-detail-grids-layout-using-css/)
+- [Export Data to Excel, PDF, CSV, and HTML](https://phpgrid.com/example/export-datagrid-to-excel-or-html/)
+- [Integrated Search](https://phpgrid.com/example/integrated-search/)
+- [Advanced Search](https://phpgrid.com/example/advanced-search/)
+- [Externalize Search](https://phpgrid.com/example/externalize-search/)
+- [Multiple Fields Global Search](https://phpgrid.com/example/multiple-fields-global-search/) (paid editions)
+- [Advanced Search with Date & Number Range Filter](https://phpgrid.com/example/advanced-search-date-number-range-filter/)
+- [Load Data with Vertical Scroll](https://phpgrid.com/example/load-data-with-vertical-scroll/)
+- [Theme Roller](https://phpgrid.com/example/theme-roller/) (paid editions)
+- [Create Excel-Like, Responsive Grid](https://phpgrid.com/example/grid-auto-width/)
+- [Horizontal Scroll](https://phpgrid.com/example/horizontal-scroll/)
+- [One Table, Multiple Datagrids](https://phpgrid.com/example/multiple-datagrid-instances-from-the-same-table/)
+- [Column Chooser & Sortable Row](https://phpgrid.com/example/column-chooser-sortable-row/)
+- [Mobile Device Optimized](https://phpgrid.com/example/mobile-device-optimized/)
+- [Tabbed Grid - Build a DataGrid With Tabs](https://phpgrid.com/example/tabbed-datagrid/)
+- [Form-Only Edit Mode](https://phpgrid.com/example/form-only-mode/)
+- [Load Existing Record into Form (Form-Only Mode)](https://phpgrid.com/example/load-existing-record-form-form-mode/)
+- [Conditional Value](https://phpgrid.com/example/conditional-value/) (paid editions)
+- [Conditional Format](https://phpgrid.com/example/conditional-format-2/) (paid editions)
+- [Conditional Formatting with Custom Javascript](https://phpgrid.com/example/conditional-formatting-custom-javascript/)
+- [Column Grouping with Summary](https://phpgrid.com/example/column-grouping-with-summary/) (paid editions)
+- [Column Methods](https://phpgrid.com/example/column-methods/)
+- [Header Grouping](https://phpgrid.com/example/header-grouping/)
+- [Math (e.g. Sum, Avg, Count) Operation](https://phpgrid.com/example/math-e-g-sum-avg-count-operation/)
+- [Drag and Drop Grouping](https://phpgrid.com/example/drag-drop-grouping/)
+- [PHP Datagrid AJAX File Upload](https://phpgrid.com/example/php-datagrid-ajax-file-upload/)
+- [Custom Event Handler](https://phpgrid.com/example/custom-event-handler/)
+- [Column Property](https://phpgrid.com/example/column-property/)
+- [Virtual/Calculated Column](https://phpgrid.com/example/virtual-column-aka-calculated-column/)
+- [Custom Data Validation](https://phpgrid.com/example/custom-data-validation/)
+- [Save Data in Virtual Column](https://phpgrid.com/example/save-data-in-calculatedvirtual-column-to-database/)
+- [Simple Shopping Cart Using the Action Column](https://phpgrid.com/example/simple-shopping-cart-using-the-action-column/)
+- [phpGrid, Twitter Bootstrap Integration](https://phpgrid.com/example/phpgrid-twitter-bootstrap-integration/)
+- [phpGrid Laravel Integration (version 1)](https://phpgrid.com/example/phpgrid-laravel-integration/)
+- [phpGrid, Laravel and Bootstrap (version 2)](https://phpgrid.com/example/phpgrid-laravel-5-twitter-bootstrap-3-integration/)
+- [phpGrid and CodeIgniter Integration](https://phpgrid.com/example/phpgrid-and-codeigniter-integration/)
+- [Integrate with .CSV or Google Spreadsheets](https://phpgrid.com/example/google-spreadsheet-datagrid-integration/)
+- [phpGrid and Zend Framework Integration](https://phpgrid.com/example/phpgrid-and-zend-framework-integration/)
+- [phpGrid Symfony Integration](https://phpgrid.com/example/phpgrid-symfony-integration/)
+- [Bootstrap Grid Layout](https://phpgrid.com/example/bootstrap-grid-layout/)
+- [Install phpGrid using cPanel](https://phpgrid.com/example/install-phpgrid-in-cpanel/)
+- [Set Start Day of the Week in Datepicker](https://phpgrid.com/example/set-start-day-week-monday-datepicker/)
+- [Timepicker Only Support](https://phpgrid.com/example/timepicker-only-support/)
+- [set_col_datetime()](https://phpgrid.com/documentation/set_col_datetime/)
+- [Complete Date Format Demo (Updated)](https://phpgrid.com/example/complete-date-format-demo/)
+- [Advanced Search Date Comparison](https://phpgrid.com/knowledgebase/knowledgebase/articles/483936-advanced-search-date-comparison.html)
+- [Nested grid relationship by date field](https://phpgrid.com/knowledgebase/knowledgebase/articles/460899-nested-grid-relationship-by-date-field.html)
+- [Pivot Grid](https://phpgrid.com/example/pivot-grid/)
+- [Persist State of the Sort Order and Page On Page Reload](https://phpgrid.com/example/persist-state-current-sort-order-page-page-reload/)
+- [Locale Setting](https://phpgrid.com/example/locale-setting/)
+- [Display Non-English Characters](https://phpgrid.com/example/display-foreign-language-characters/)
+- [CRUD success/error status display](https://phpgrid.com/example/crud-successerror-status-display/)
+- [phpGrid Now Has Improved IBM DB2 Support!](https://phpgrid.com/example/ibm-db2-support/)
+- [Access DB2 through "ibm_db2" extension](https://phpgrid.com/example/access-db2-ibm_db2-extension/)
+
+## Optional
+
+- [llms-full.txt](https://phpgrid.com/llms-full.txt): every method's full documentation, the editions table and the install guide in one file
+- [Pricing and downloads](https://phpgrid.com/download/)

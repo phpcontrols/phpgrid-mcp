@@ -1,0 +1,36 @@
+{
+  "source": "phpgrid.com pricing table, December 2026. Lite: the open-source build (github.com/phpcontrols/phpgrid-lite).",
+  "editions": [
+    { "id": "lite", "name": "phpGrid Lite", "price": "free (MIT)", "developers": "any", "domains": "any", "databases": "MySQL, PostgreSQL, SQL Server, Oracle, SQLite and others through ADOdb", "themes": "modern, bootstrap and the jQuery UI themes" },
+    { "id": "basic", "name": "Basic", "price": "$95", "developers": "1", "domains": "1", "databases": "MySQL only", "themes": "1" },
+    { "id": "professional", "name": "Professional", "price": "$195", "developers": "1", "domains": "3", "databases": "All databases except DB2", "themes": "10" },
+    { "id": "premium", "name": "Premium", "price": "$295", "developers": "5", "domains": "10", "databases": "All databases", "themes": "20" },
+    { "id": "ultimate", "name": "Ultimate", "price": "$695", "developers": "unlimited", "domains": "unlimited", "databases": "All databases", "themes": "20" }
+  ],
+  "features": [
+    { "id": "edit", "label": "Saving edits (add, edit, delete)", "editions": ["basic", "professional", "premium", "ultimate"],
+      "match": [{ "method": "enable_edit" }],
+      "note": "Lite shows edit forms, but saving needs a paid edition." },
+    { "id": "subgrid", "label": "Subgrid", "editions": ["lite", "basic", "professional", "premium", "ultimate"], "match": [{ "method": "set_subgrid" }] },
+    { "id": "grouping", "label": "Grouping", "editions": ["lite", "basic", "professional", "premium", "ultimate"], "match": [{ "method": "set_group_properties" }, { "method": "set_group_summary" }] },
+    { "id": "conditional-output", "label": "Conditional output", "editions": ["professional", "premium", "ultimate"],
+      "match": [{ "method": "set_conditional_format" }, { "method": "set_conditional_value" }, { "method": "set_databar" }] },
+    { "id": "master-detail", "label": "Master/detail", "editions": ["professional", "premium", "ultimate"], "match": [{ "method": "set_masterdetail" }] },
+    { "id": "wysiwyg", "label": "WYSIWYG editor", "editions": ["professional", "premium", "ultimate"], "match": [{ "method": "set_col_wysiwyg" }] },
+    { "id": "pdf-csv-export", "label": "PDF & CSV export", "editions": ["professional", "premium", "ultimate"],
+      "match": [{ "method": "enable_export", "arg": 0, "values": ["PDF", "CSV"] }],
+      "note": "Excel and HTML export are in every edition. In Basic, export works only on tables without lookup columns." },
+    { "id": "file-upload", "label": "AJAX file upload", "editions": ["premium", "ultimate"], "match": [{ "method": "set_col_fileupload" }] },
+    { "id": "local-array", "label": "Local array data source", "editions": ["lite", "premium", "ultimate"],
+      "match": [{ "method": "__construct", "arg": 0, "kind": "array" }] },
+    { "id": "composite-key", "label": "Composite primary key", "editions": ["premium", "ultimate"],
+      "match": [{ "method": "__construct", "arg": 1, "kind": "array" }] },
+    { "id": "multiple-databases", "label": "Multiple databases", "editions": ["lite", "premium", "ultimate"],
+      "match": [{ "method": "__construct", "arg": 3, "kind": "present" }] },
+    { "id": "premium-themes", "label": "Premium themes", "editions": ["premium", "ultimate"],
+      "match": [{ "method": "set_theme", "arg": 0, "values": ["cobalt-flat", "aristo", "cobalt"] }] },
+    { "id": "db2", "label": "IBM i DB2 / AS400", "editions": ["premium", "ultimate"], "match": [] },
+    { "id": "oem", "label": "Distribution in your own product (OEM)", "editions": ["ultimate"], "match": [] }
+  ],
+  "unlisted_note": "A paid-edition feature that the pricing table does not list. Check https://phpgrid.com/download/ for which edition includes it."
+}

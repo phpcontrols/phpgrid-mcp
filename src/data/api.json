@@ -1,0 +1,2551 @@
+{
+    "version": "7.7",
+    "methods": [
+        {
+            "name": "__construct",
+            "signature": "__construct($sql, $sql_key = array(), $sql_table = '', $db_connection = array())",
+            "params": [
+                {
+                    "name": "sql",
+                    "default": null
+                },
+                {
+                    "name": "sql_key",
+                    "default": "array()"
+                },
+                {
+                    "name": "sql_table",
+                    "default": "''"
+                },
+                {
+                    "name": "db_connection",
+                    "default": "array()"
+                }
+            ],
+            "required": 1,
+            "comment": "our constructor\n*** Note ***\nkey and table are not technically required for ready-only grid\nNext version, the sql_key, table, and foriegn are array to support composite keys\nand CRUD over mutiple tables",
+            "lite": true,
+            "line": 183,
+            "examples": []
+        },
+        {
+            "name": "add_column",
+            "signature": "add_column($col_name, $property = array(), $title = '', $insert_pos = -1)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "property",
+                    "default": "array()"
+                },
+                {
+                    "name": "title",
+                    "default": "''"
+                },
+                {
+                    "name": "insert_pos",
+                    "default": "-1"
+                }
+            ],
+            "required": 1,
+            "comment": "create virtual column\nNote position rather than the last column could pose problem in conditional format",
+            "lite": true,
+            "line": 4152,
+            "examples": [
+                "custom_buttons.php",
+                "custom_edit_condition.php",
+                "inline_edit_action_column.php",
+                "phpgrid-shopping-cart.php",
+                "phpgrid_shopping_cart.php",
+                "virtual_column.php"
+            ]
+        },
+        {
+            "name": "add_event",
+            "signature": "add_event($event_name, $js_event_handler)",
+            "params": [
+                {
+                    "name": "event_name",
+                    "default": null
+                },
+                {
+                    "name": "js_event_handler",
+                    "default": null
+                }
+            ],
+            "required": 2,
+            "comment": "advanced function\nset event. new event model in jqgrid 4.3.2 will not overwrite previous handler of the same event",
+            "lite": true,
+            "line": 4047,
+            "examples": [
+                "card_view.php",
+                "conditional_formatting.php",
+                "conditional_formatting_custom_js.php",
+                "custom_edit_condition.php",
+                "data_format.php",
+                "date-format-mon-start-day.php",
+                "edit_char_count.php",
+                "file_upload.php",
+                "html_edit_control.php",
+                "json_source.php",
+                "main_test.php",
+                "master_detail.php",
+                "math_operation.php",
+                "multiple-empty-rows.php",
+                "phpgrid_phpchart_integration.php",
+                "set_custom_event_handler.php",
+                "subgrid.php",
+                "virtual_column.php"
+            ]
+        },
+        {
+            "name": "add_form_group_header",
+            "signature": "add_form_group_header($before_col, $caption)",
+            "params": [
+                {
+                    "name": "before_col",
+                    "default": null
+                },
+                {
+                    "name": "caption",
+                    "default": null
+                }
+            ],
+            "required": 2,
+            "comment": "@lite-remove-begin form-only",
+            "lite": false,
+            "line": 4511,
+            "examples": [
+                "json_source.php",
+                "load_form.php"
+            ]
+        },
+        {
+            "name": "add_form_tooltip",
+            "signature": "add_form_tooltip($col, $tooltip, $symbol = ' <span class=\\'tooltip_sym\\'>(?)</span> ')",
+            "params": [
+                {
+                    "name": "col",
+                    "default": null
+                },
+                {
+                    "name": "tooltip",
+                    "default": null
+                },
+                {
+                    "name": "symbol",
+                    "default": "' <span class=\\'tooltip_sym\\'>(?)</span> '"
+                }
+            ],
+            "required": 2,
+            "comment": "",
+            "lite": false,
+            "line": 4517,
+            "examples": [
+                "form_only.php",
+                "load_form.php"
+            ]
+        },
+        {
+            "name": "display",
+            "signature": "display($render_content = true)",
+            "params": [
+                {
+                    "name": "render_content",
+                    "default": "true"
+                }
+            ],
+            "required": 0,
+            "comment": "display finally",
+            "lite": true,
+            "line": 2908,
+            "examples": [
+                "advanced_search.php",
+                "auto_fit_to_screen.php",
+                "auto_scroll.php",
+                "basic_phpgrid.php",
+                "basic_phpgrid_Oracle_only.php",
+                "basic_phpgrid_accessdb.php",
+                "bootstrap-theme-integration.php",
+                "bootstrap_grid_layout.php",
+                "card_view.php",
+                "cell_edit_mode.php",
+                "change_column_names.php",
+                "clone_toolbar_to_top.php",
+                "coinmarket_clone.php",
+                "column_alias.php",
+                "column_align.php",
+                "column_freeze.php",
+                "column_property.php",
+                "column_text_edit_dimension.php",
+                "column_width.php",
+                "complex_mysql_query.php",
+                "complex_query.php",
+                "composite_pk.php",
+                "conditional_formatting.php",
+                "conditional_formatting_custom_js.php",
+                "conditional_value.php",
+                "copy_row.php",
+                "custom_buttons.php",
+                "custom_edit_condition.php",
+                "custom_edit_conditon2.php",
+                "custom_edit_in_iframe.php",
+                "custom_formatter.php",
+                "custom_validation.php",
+                "data_bar.php",
+                "data_filter.php",
+                "data_format.php",
+                "date-format-mon-start-day.php",
+                "date-format.php",
+                "display_hyperlink.php",
+                "display_hyperlink_gotourl.php",
+                "dnd_between_grids.php",
+                "drag_and_drop_grouping.php",
+                "dynamic_hyperlink.php",
+                "edit_char_count.php",
+                "edit_form_layout.php",
+                "employee.php",
+                "enable_columnchooser_sortablerow.php",
+                "enable_edit_datagrid.php",
+                "excel-edit.php",
+                "externalize_search.php",
+                "file_upload.php",
+                "filter_grid_on_pageload.php",
+                "foreign_language_characters.php",
+                "form_only.php",
+                "global_search.php",
+                "google-spreadsheet-to-phpgrid.php",
+                "grid_caption.php",
+                "grid_export.php",
+                "grid_pagination.php",
+                "group_grid.php",
+                "grouping_header.php",
+                "hide_columns.php",
+                "horizontal_scroll.php",
+                "html_edit_control.php",
+                "hyperlink_click_event.php",
+                "image_display.php",
+                "inline_edit_action_column.php",
+                "integrated_search.php",
+                "integrated_search_prefilled_filter.php",
+                "json_source.php",
+                "large_dataset with 3M records.php",
+                "load_form.php",
+                "load_on_scroll.php",
+                "local_array.php",
+                "local_array_from_db.php",
+                "locale_setting.php",
+                "main_test.php",
+                "master_detail.php",
+                "master_detail_aliasfk.php",
+                "master_detail_layout.php",
+                "master_detail_layout_css.php",
+                "master_detail_multiple.php",
+                "master_detail_multiple_tabbed.php",
+                "master_detail_nested.php",
+                "math_operation.php",
+                "missing_pk_tablename.php",
+                "modify_js_edit.php",
+                "multiple-empty-rows.php",
+                "multiple_database.php",
+                "multiple_datagrids.php",
+                "multiple_datagrids_sidebyside.php",
+                "multiple_grids_single_dbtable.php",
+                "nested_dropdown.php",
+                "persist_grid_state.php",
+                "php-datagrid-mobile.php",
+                "phpgrid-shopping-cart.php",
+                "phpgrid_phpchart_integration.php",
+                "phpgrid_shopping_cart.php",
+                "pivot-grid.php",
+                "readonly_fields.php",
+                "required_fields.php",
+                "resize_by_mouse.php",
+                "select_multiple_rows.php",
+                "set_custom_event_handler.php",
+                "set_dimension.php",
+                "simple_style_change.php",
+                "single_level_multiple_subgrids.php",
+                "sqlite_demo.php",
+                "stored_proc_in_param.php",
+                "stored_proc_out_param.php",
+                "subgrid.php",
+                "subgrid2.php",
+                "tabbed_grid.php",
+                "tabbed_grid_loader.php",
+                "tabbed_grid_same_table.php",
+                "tagging-with-autocomplete.php",
+                "theme_roller.php",
+                "theme_switcher.php",
+                "tooltip.php",
+                "virtual_column.php",
+                "wysiwyg.php"
+            ]
+        },
+        {
+            "name": "display_properties_main",
+            "signature": "display_properties_main()",
+            "params": [],
+            "required": 0,
+            "comment": "",
+            "lite": true,
+            "line": 1407,
+            "examples": []
+        },
+        {
+            "name": "display_script_includeonce",
+            "signature": "display_script_includeonce()",
+            "params": [],
+            "required": 0,
+            "comment": "only include the scripts once. foriegn key indicates a detail grid. Dont' include script again",
+            "lite": true,
+            "line": 1052,
+            "examples": [
+                "tabbed_grid.php",
+                "tabbed_grid_same_table.php"
+            ]
+        },
+        {
+            "name": "enable_advanced_search",
+            "signature": "enable_advanced_search($has_adsearch)",
+            "params": [
+                {
+                    "name": "has_adsearch",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "",
+            "lite": true,
+            "line": 3359,
+            "examples": [
+                "advanced_search.php",
+                "html_edit_control.php"
+            ]
+        },
+        {
+            "name": "enable_autoheight",
+            "signature": "enable_autoheight($autoheight = false)",
+            "params": [
+                {
+                    "name": "autoheight",
+                    "default": "false"
+                }
+            ],
+            "required": 0,
+            "comment": "jq_autoheight is set to false by default\ndo not use this method when multiple grids present on a single page\nSizes the grid body so the whole grid ends at the bottom of the window, measured on every resize.",
+            "lite": true,
+            "line": 3983,
+            "examples": [
+                "auto_fit_to_screen.php",
+                "excel-edit.php",
+                "group_grid.php",
+                "php-datagrid-mobile.php",
+                "subgrid.php"
+            ]
+        },
+        {
+            "name": "enable_autoresizeOnLoad",
+            "signature": "enable_autoresizeOnLoad($autoresizeonload = false)",
+            "params": [
+                {
+                    "name": "autoresizeonload",
+                    "default": "false"
+                }
+            ],
+            "required": 0,
+            "comment": "support of auto-adjustment of the column width based on the content of data in the column\nand the content of the column header. To use the feature one should specify\nautoResizable: true property in the column\n@param boolean $autoresizeonload whether to autoresize during page load",
+            "lite": true,
+            "line": 4379,
+            "examples": [
+                "column_freeze.php"
+            ]
+        },
+        {
+            "name": "enable_autowidth",
+            "signature": "enable_autowidth($autowidth = false)",
+            "params": [
+                {
+                    "name": "autowidth",
+                    "default": "false"
+                }
+            ],
+            "required": 0,
+            "comment": "jq_autowidth is set to false by default, use this method to enable, the default width is 800",
+            "lite": true,
+            "line": 3960,
+            "examples": [
+                "auto_fit_to_screen.php",
+                "card_view.php",
+                "coinmarket_clone.php",
+                "excel-edit.php",
+                "externalize_search.php",
+                "image_display.php",
+                "master_detail_multiple_tabbed.php",
+                "multiple_datagrids.php",
+                "php-datagrid-mobile.php",
+                "single_level_multiple_subgrids.php",
+                "tabbed_grid_same_table.php",
+                "theme_switcher.php"
+            ]
+        },
+        {
+            "name": "enable_columnchooser",
+            "signature": "enable_columnchooser($enable = false)",
+            "params": [
+                {
+                    "name": "enable",
+                    "default": "false"
+                }
+            ],
+            "required": 0,
+            "comment": "column chooser\nref1: http://stackoverflow.com/questions/5901210/is-there-a-full-working-example-for-a-jqgrid-columnchooser/5901459#5901459\nIt's also possible to save the column state using remapColumns and javascript\nref2: http://stackoverflow.com/questions/10236351/where-can-i-use-jqgrid-remapcolumns-function",
+            "lite": true,
+            "line": 2524,
+            "examples": [
+                "enable_columnchooser_sortablerow.php"
+            ]
+        },
+        {
+            "name": "enable_copyrow",
+            "signature": "enable_copyrow($copyrow = false)",
+            "params": [
+                {
+                    "name": "copyrow",
+                    "default": "false"
+                }
+            ],
+            "required": 0,
+            "comment": "@lite-remove-begin copy-row",
+            "lite": false,
+            "line": 4467,
+            "examples": [
+                "copy_row.php"
+            ]
+        },
+        {
+            "name": "enable_dnd_grouping",
+            "signature": "enable_dnd_grouping($dnd)",
+            "params": [
+                {
+                    "name": "dnd",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "@lite-remove-begin dnd-grouping",
+            "lite": false,
+            "line": 3939,
+            "examples": [
+                "drag_and_drop_grouping.php"
+            ]
+        },
+        {
+            "name": "enable_edit",
+            "signature": "enable_edit($edit_mode = 'FORM', $options = 'CRUD', $edit_file = 'edit.php')",
+            "params": [
+                {
+                    "name": "edit_mode",
+                    "default": "'FORM'"
+                },
+                {
+                    "name": "options",
+                    "default": "'CRUD'"
+                },
+                {
+                    "name": "edit_file",
+                    "default": "'edit.php'"
+                }
+            ],
+            "required": 0,
+            "comment": "enable edit (cell, inline, form), default to FORM mode",
+            "lite": true,
+            "line": 3248,
+            "examples": [
+                "auto_fit_to_screen.php",
+                "bootstrap-theme-integration.php",
+                "cell_edit_mode.php",
+                "clone_toolbar_to_top.php",
+                "column_alias.php",
+                "column_freeze.php",
+                "column_property.php",
+                "column_text_edit_dimension.php",
+                "complex_mysql_query.php",
+                "complex_query.php",
+                "composite_pk.php",
+                "conditional_formatting.php",
+                "conditional_formatting_custom_js.php",
+                "conditional_value.php",
+                "copy_row.php",
+                "custom_edit_condition.php",
+                "custom_edit_conditon2.php",
+                "custom_edit_in_iframe.php",
+                "custom_formatter.php",
+                "custom_validation.php",
+                "data_bar.php",
+                "data_format.php",
+                "date-format-mon-start-day.php",
+                "date-format.php",
+                "dnd_between_grids.php",
+                "drag_and_drop_grouping.php",
+                "edit_char_count.php",
+                "edit_form_layout.php",
+                "employee.php",
+                "enable_edit_datagrid.php",
+                "excel-edit.php",
+                "externalize_search.php",
+                "file_upload.php",
+                "foreign_language_characters.php",
+                "form_only.php",
+                "grouping_header.php",
+                "html_edit_control.php",
+                "inline_edit_action_column.php",
+                "integrated_search.php",
+                "json_source.php",
+                "large_dataset with 3M records.php",
+                "load_form.php",
+                "local_array.php",
+                "local_array_from_db.php",
+                "locale_setting.php",
+                "master_detail.php",
+                "master_detail_aliasfk.php",
+                "master_detail_layout.php",
+                "master_detail_multiple.php",
+                "master_detail_multiple_tabbed.php",
+                "master_detail_nested.php",
+                "math_operation.php",
+                "missing_pk_tablename.php",
+                "modify_js_edit.php",
+                "multiple-empty-rows.php",
+                "multiple_database.php",
+                "multiple_datagrids.php",
+                "multiple_datagrids_sidebyside.php",
+                "multiple_grids_single_dbtable.php",
+                "nested_dropdown.php",
+                "persist_grid_state.php",
+                "php-datagrid-mobile.php",
+                "phpgrid-shopping-cart.php",
+                "phpgrid_phpchart_integration.php",
+                "phpgrid_shopping_cart.php",
+                "readonly_fields.php",
+                "required_fields.php",
+                "select_multiple_rows.php",
+                "set_custom_event_handler.php",
+                "simple_style_change.php",
+                "single_level_multiple_subgrids.php",
+                "sqlite_demo.php",
+                "subgrid.php",
+                "subgrid2.php",
+                "tabbed_grid.php",
+                "tabbed_grid_loader.php",
+                "tabbed_grid_same_table.php",
+                "tagging-with-autocomplete.php",
+                "theme_switcher.php",
+                "virtual_column.php",
+                "wysiwyg.php"
+            ]
+        },
+        {
+            "name": "enable_export",
+            "signature": "enable_export($type = 'EXCEL', $pdf_logo = array())",
+            "params": [
+                {
+                    "name": "type",
+                    "default": "'EXCEL'"
+                },
+                {
+                    "name": "pdf_logo",
+                    "default": "array()"
+                }
+            ],
+            "required": 0,
+            "comment": "Enable export. PDF export can take one array parameter for its logo. The second parameter is only opitonal\nand used for PDF export type. The second parameter have file path to logo, and optional width and height.\nWhen width and height are not defined, their values are based on 1/4 of actual logo image integer dimension.\n@param  string $type     Type of export: EXCEL, PDF, HTML, CSV\n@param  array  $pdf_logo PDF logo property: realpath(logo file path), width (optional), height (optional)\n@return current phpGrid objec",
+            "lite": true,
+            "line": 3736,
+            "examples": [
+                "advanced_search.php",
+                "auto_scroll.php",
+                "cell_edit_mode.php",
+                "clone_toolbar_to_top.php",
+                "foreign_language_characters.php",
+                "grid_export.php",
+                "grid_pagination.php",
+                "hide_columns.php",
+                "horizontal_scroll.php",
+                "integrated_search.php",
+                "large_dataset with 3M records.php",
+                "load_on_scroll.php",
+                "local_array.php",
+                "master_detail.php",
+                "master_detail_multiple.php",
+                "master_detail_multiple_tabbed.php",
+                "master_detail_nested.php",
+                "set_dimension.php",
+                "theme_roller.php",
+                "theme_switcher.php"
+            ]
+        },
+        {
+            "name": "enable_global_search",
+            "signature": "enable_global_search($gsearch = true)",
+            "params": [
+                {
+                    "name": "gsearch",
+                    "default": "true"
+                }
+            ],
+            "required": 0,
+            "comment": "@lite-remove-begin global-search",
+            "lite": false,
+            "line": 4308,
+            "examples": [
+                "global_search.php"
+            ]
+        },
+        {
+            "name": "enable_kb_nav",
+            "signature": "enable_kb_nav($is_enabled = false)",
+            "params": [
+                {
+                    "name": "is_enabled",
+                    "default": "false"
+                }
+            ],
+            "required": 0,
+            "comment": "Beta. only work with a single datagrid in read only mode, or FORM edit mode.",
+            "lite": true,
+            "line": 3945,
+            "examples": [
+                "excel-edit.php",
+                "externalize_search.php",
+                "integrated_search.php",
+                "php-datagrid-mobile.php"
+            ]
+        },
+        {
+            "name": "enable_pagecount",
+            "signature": "enable_pagecount($has_pagecount = true)",
+            "params": [
+                {
+                    "name": "has_pagecount",
+                    "default": "true"
+                }
+            ],
+            "required": 0,
+            "comment": "@lite-remove-begin pagecount\nThe grid height is set in the 2nd param of set_scroll(). See method for more info",
+            "lite": false,
+            "line": 3863,
+            "examples": [
+                "large_dataset with 3M records.php"
+            ]
+        },
+        {
+            "name": "enable_persist_state",
+            "signature": "enable_persist_state($persist = false)",
+            "params": [
+                {
+                    "name": "persist",
+                    "default": "false"
+                }
+            ],
+            "required": 0,
+            "comment": "@lite-remove-begin persist-state",
+            "lite": false,
+            "line": 4459,
+            "examples": [
+                "persist_grid_state.php"
+            ]
+        },
+        {
+            "name": "enable_resize",
+            "signature": "enable_resize($is_resizable, $min_w = 350, $min_h = 80)",
+            "params": [
+                {
+                    "name": "is_resizable",
+                    "default": null
+                },
+                {
+                    "name": "min_w",
+                    "default": "350"
+                },
+                {
+                    "name": "min_h",
+                    "default": "80"
+                }
+            ],
+            "required": 1,
+            "comment": "enable resizable grid(through jquery UI. Experimental feature)",
+            "lite": true,
+            "line": 3638,
+            "examples": [
+                "json_source.php",
+                "local_array.php",
+                "resize_by_mouse.php"
+            ]
+        },
+        {
+            "name": "enable_rownumbers",
+            "signature": "enable_rownumbers($has_rownumbers)",
+            "params": [
+                {
+                    "name": "has_rownumbers",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "boolean whether display sequence number to each row",
+            "lite": true,
+            "line": 3875,
+            "examples": [
+                "coinmarket_clone.php",
+                "excel-edit.php",
+                "main_test.php"
+            ]
+        },
+        {
+            "name": "enable_search",
+            "signature": "enable_search($can_search, $auto_filters = array())",
+            "params": [
+                {
+                    "name": "can_search",
+                    "default": null
+                },
+                {
+                    "name": "auto_filters",
+                    "default": "array()"
+                }
+            ],
+            "required": 1,
+            "comment": "Enable integrated toolbar search\n@param  boolean $can_search      Enable integrated toolbar search\n@param  Array $auto_filter     Excel-like auto filter\n@return grid object",
+            "lite": true,
+            "line": 3351,
+            "examples": [
+                "auto_scroll.php",
+                "clone_toolbar_to_top.php",
+                "column_alias.php",
+                "column_freeze.php",
+                "filter_grid_on_pageload.php",
+                "google-spreadsheet-to-phpgrid.php",
+                "grid_pagination.php",
+                "horizontal_scroll.php",
+                "html_edit_control.php",
+                "integrated_search.php",
+                "integrated_search_prefilled_filter.php",
+                "load_on_scroll.php",
+                "local_array.php",
+                "master_detail.php",
+                "persist_grid_state.php",
+                "phpgrid_phpchart_integration.php",
+                "set_dimension.php",
+                "tabbed_grid.php",
+                "tabbed_grid_loader.php",
+                "tagging-with-autocomplete.php",
+                "theme_roller.php",
+                "theme_switcher.php"
+            ]
+        },
+        {
+            "name": "form_only",
+            "signature": "form_only($add = true)",
+            "params": [
+                {
+                    "name": "add",
+                    "default": "true"
+                }
+            ],
+            "required": 0,
+            "comment": "@lite-remove-begin form-only",
+            "lite": false,
+            "line": 4174,
+            "examples": [
+                "form_only.php",
+                "load_form.php"
+            ]
+        },
+        {
+            "name": "get_colModel",
+            "signature": "get_colModel()",
+            "params": [],
+            "required": 0,
+            "comment": "",
+            "lite": true,
+            "line": 852,
+            "examples": []
+        },
+        {
+            "name": "get_colNames",
+            "signature": "get_colNames()",
+            "params": [],
+            "required": 0,
+            "comment": "",
+            "lite": true,
+            "line": 508,
+            "examples": []
+        },
+        {
+            "name": "get_col_align",
+            "signature": "get_col_align()",
+            "params": [],
+            "required": 0,
+            "comment": "get coulmn width",
+            "lite": true,
+            "line": 3900,
+            "examples": []
+        },
+        {
+            "name": "get_col_hiddens",
+            "signature": "get_col_hiddens()",
+            "params": [],
+            "required": 0,
+            "comment": "",
+            "lite": true,
+            "line": 3141,
+            "examples": []
+        },
+        {
+            "name": "get_col_readonly",
+            "signature": "get_col_readonly()",
+            "params": [],
+            "required": 0,
+            "comment": "",
+            "lite": true,
+            "line": 3159,
+            "examples": []
+        },
+        {
+            "name": "get_col_titles",
+            "signature": "get_col_titles()",
+            "params": [],
+            "required": 0,
+            "comment": "get column titles",
+            "lite": true,
+            "line": 3400,
+            "examples": []
+        },
+        {
+            "name": "get_col_width",
+            "signature": "get_col_width()",
+            "params": [],
+            "required": 0,
+            "comment": "get coulmn width",
+            "lite": true,
+            "line": 3889,
+            "examples": []
+        },
+        {
+            "name": "get_db_connection",
+            "signature": "get_db_connection()",
+            "params": [],
+            "required": 0,
+            "comment": "get the currently set database",
+            "lite": true,
+            "line": 3169,
+            "examples": []
+        },
+        {
+            "name": "get_display",
+            "signature": "get_display($add_script_includeonce = true)",
+            "params": [
+                {
+                    "name": "add_script_includeonce",
+                    "default": "true"
+                }
+            ],
+            "required": 0,
+            "comment": "return the grid script include and body. It can be useful for MVC framework integration such as Drupal.",
+            "lite": true,
+            "line": 4005,
+            "examples": [
+                "tabbed_grid.php",
+                "tabbed_grid_same_table.php"
+            ]
+        },
+        {
+            "name": "get_jq_datatype",
+            "signature": "get_jq_datatype()",
+            "params": [],
+            "required": 0,
+            "comment": "",
+            "lite": true,
+            "line": 3118,
+            "examples": []
+        },
+        {
+            "name": "get_jq_gridName",
+            "signature": "get_jq_gridName()",
+            "params": [],
+            "required": 0,
+            "comment": "get grid name",
+            "lite": true,
+            "line": 3716,
+            "examples": []
+        },
+        {
+            "name": "get_num_rows",
+            "signature": "get_num_rows()",
+            "params": [],
+            "required": 0,
+            "comment": "get number of rows",
+            "lite": true,
+            "line": 3212,
+            "examples": []
+        },
+        {
+            "name": "get_sql",
+            "signature": "get_sql()",
+            "params": [],
+            "required": 0,
+            "comment": "get sql string",
+            "lite": true,
+            "line": 3164,
+            "examples": []
+        },
+        {
+            "name": "get_sql_fkey",
+            "signature": "get_sql_fkey()",
+            "params": [],
+            "required": 0,
+            "comment": "get sql Master key",
+            "lite": true,
+            "line": 3207,
+            "examples": []
+        },
+        {
+            "name": "get_sql_key",
+            "signature": "get_sql_key()",
+            "params": [],
+            "required": 0,
+            "comment": "get sql PK",
+            "lite": true,
+            "line": 3182,
+            "examples": []
+        },
+        {
+            "name": "get_sql_mfkey",
+            "signature": "get_sql_mfkey()",
+            "params": [],
+            "required": 0,
+            "comment": "get sql Master foreign key - used by master detail",
+            "lite": true,
+            "line": 3196,
+            "examples": []
+        },
+        {
+            "name": "get_sql_table",
+            "signature": "get_sql_table()",
+            "params": [],
+            "required": 0,
+            "comment": "",
+            "lite": true,
+            "line": 3077,
+            "examples": []
+        },
+        {
+            "name": "has_multiselect",
+            "signature": "has_multiselect()",
+            "params": [],
+            "required": 0,
+            "comment": "",
+            "lite": true,
+            "line": 3376,
+            "examples": []
+        },
+        {
+            "name": "load_form",
+            "signature": "load_form($k = 0, $singleOnly = true)",
+            "params": [
+                {
+                    "name": "k",
+                    "default": "0"
+                },
+                {
+                    "name": "singleOnly",
+                    "default": "true"
+                }
+            ],
+            "required": 0,
+            "comment": "@lite-remove-begin form-only\nLoad an existing entry from DB.\n@param int $k - A database table primary key value. Zero to load the very entry.\n@return $this",
+            "lite": false,
+            "line": 4481,
+            "examples": [
+                "form_only.php",
+                "load_form.php"
+            ]
+        },
+        {
+            "name": "prepare_grid",
+            "signature": "prepare_grid()",
+            "params": [],
+            "required": 0,
+            "comment": "Intializing all necessary properties\nMust call this method before display",
+            "lite": true,
+            "line": 432,
+            "examples": []
+        },
+        {
+            "name": "redirect_after_submit",
+            "signature": "redirect_after_submit($url)",
+            "params": [
+                {
+                    "name": "url",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "Redirect form after submit. It does not check whether the submit is successful.\n@param $url - Redirect URL\n@return $this",
+            "lite": false,
+            "line": 4503,
+            "examples": []
+        },
+        {
+            "name": "setCallbackString",
+            "signature": "setCallbackString($string)",
+            "params": [
+                {
+                    "name": "string",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "",
+            "lite": true,
+            "line": 3951,
+            "examples": []
+        },
+        {
+            "name": "set_caption",
+            "signature": "set_caption($caption)",
+            "params": [
+                {
+                    "name": "caption",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "set caption text",
+            "lite": true,
+            "line": 3845,
+            "examples": [
+                "auto_scroll.php",
+                "coinmarket_clone.php",
+                "externalize_search.php",
+                "grid_caption.php",
+                "grid_export.php",
+                "grid_pagination.php",
+                "group_grid.php",
+                "horizontal_scroll.php",
+                "image_display.php",
+                "integrated_search.php",
+                "load_on_scroll.php",
+                "local_array.php",
+                "math_operation.php",
+                "multiple_grids_single_dbtable.php",
+                "set_dimension.php",
+                "simple_style_change.php",
+                "stored_proc_out_param.php",
+                "tabbed_grid.php",
+                "tabbed_grid_same_table.php",
+                "theme_roller.php",
+                "theme_switcher.php"
+            ]
+        },
+        {
+            "name": "set_colModel",
+            "signature": "set_colModel($results)",
+            "params": [
+                {
+                    "name": "results",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "",
+            "lite": true,
+            "line": 512,
+            "examples": []
+        },
+        {
+            "name": "set_colNames",
+            "signature": "set_colNames($results)",
+            "params": [
+                {
+                    "name": "results",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "",
+            "lite": true,
+            "line": 473,
+            "examples": []
+        },
+        {
+            "name": "set_col_align",
+            "signature": "set_col_align($col_name, $align = 'left')",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "align",
+                    "default": "'left'"
+                }
+            ],
+            "required": 1,
+            "comment": "set coulmn width",
+            "lite": true,
+            "line": 3894,
+            "examples": [
+                "coinmarket_clone.php",
+                "column_align.php",
+                "excel-edit.php",
+                "image_display.php",
+                "local_array.php",
+                "stored_proc_out_param.php"
+            ]
+        },
+        {
+            "name": "set_col_currency",
+            "signature": "set_col_currency($col_name, $prefix = '$', $suffix = '', $thousandsSeparator = ',', $decimalSeparator = '.', $decimalPlaces = '2', $defaultValue = '0.00')",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "prefix",
+                    "default": "'$'"
+                },
+                {
+                    "name": "suffix",
+                    "default": "''"
+                },
+                {
+                    "name": "thousandsSeparator",
+                    "default": "','"
+                },
+                {
+                    "name": "decimalSeparator",
+                    "default": "'.'"
+                },
+                {
+                    "name": "decimalPlaces",
+                    "default": "'2'"
+                },
+                {
+                    "name": "defaultValue",
+                    "default": "'0.00'"
+                }
+            ],
+            "required": 1,
+            "comment": "set column as currency when displayed",
+            "lite": true,
+            "line": 3450,
+            "examples": [
+                "card_view.php",
+                "coinmarket_clone.php",
+                "composite_pk.php",
+                "data_format.php",
+                "image_display.php",
+                "local_array.php",
+                "master_detail.php",
+                "resize_by_mouse.php"
+            ]
+        },
+        {
+            "name": "set_col_customrule",
+            "signature": "set_col_customrule($col_name, $customrule_func)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "customrule_func",
+                    "default": null
+                }
+            ],
+            "required": 2,
+            "comment": "custom validation",
+            "lite": true,
+            "line": 4161,
+            "examples": [
+                "custom_validation.php"
+            ]
+        },
+        {
+            "name": "set_col_date",
+            "signature": "set_col_date($col_name, $srcformat = 'Y-m-d', $newformat = 'Y-m-d', $datePickerFormat = 'Y-m-d')",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "srcformat",
+                    "default": "'Y-m-d'"
+                },
+                {
+                    "name": "newformat",
+                    "default": "'Y-m-d'"
+                },
+                {
+                    "name": "datePickerFormat",
+                    "default": "'Y-m-d'"
+                }
+            ],
+            "required": 1,
+            "comment": "set column value as date;",
+            "lite": true,
+            "line": 3417,
+            "examples": [
+                "date-format-mon-start-day.php",
+                "date-format.php",
+                "php-datagrid-mobile.php"
+            ]
+        },
+        {
+            "name": "set_col_datetime",
+            "signature": "set_col_datetime($col_name, $srcformat = 'Y-m-d H:i', $newformat = 'Y-m-d H:i', $datePickerFormat = 'Y-m-d H:i')",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "srcformat",
+                    "default": "'Y-m-d H:i'"
+                },
+                {
+                    "name": "newformat",
+                    "default": "'Y-m-d H:i'"
+                },
+                {
+                    "name": "datePickerFormat",
+                    "default": "'Y-m-d H:i'"
+                }
+            ],
+            "required": 1,
+            "comment": "Set column value as date time\n@param [type] $col_name         Column name\n@param string $srcformat        Date source display format\n@param string $newformat        Date new display format\n@param string $datePickerFormat Datepicker displya format",
+            "lite": true,
+            "line": 3435,
+            "examples": [
+                "date-format-mon-start-day.php",
+                "date-format.php"
+            ]
+        },
+        {
+            "name": "set_col_default",
+            "signature": "set_col_default($col_name, $default = '')",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "default",
+                    "default": "''"
+                }
+            ],
+            "required": 1,
+            "comment": "set default column default value. This option is valid only in adding new record in Form Editing",
+            "lite": true,
+            "line": 4032,
+            "examples": []
+        },
+        {
+            "name": "set_col_dynalink",
+            "signature": "set_col_dynalink($col_name, $baseLinkUrl = '', $dynaParam = 'id', $staticParam = '', $target = '_new', $prefix = '')",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "baseLinkUrl",
+                    "default": "''"
+                },
+                {
+                    "name": "dynaParam",
+                    "default": "'id'"
+                },
+                {
+                    "name": "staticParam",
+                    "default": "''"
+                },
+                {
+                    "name": "target",
+                    "default": "'_new'"
+                },
+                {
+                    "name": "prefix",
+                    "default": "''"
+                }
+            ],
+            "required": 1,
+            "comment": "formats a url with id from another column\nbaseLinkUrl: A links begins with 'http', or it is considered a column name\ndynaParam: can be a string or an array width dynamic value\nstaticParam: are parameters with static value\nprefix: prefix to URL",
+            "lite": true,
+            "line": 3484,
+            "examples": [
+                "composite_pk.php",
+                "data_format.php",
+                "dynamic_hyperlink.php",
+                "local_array.php",
+                "master_detail.php",
+                "resize_by_mouse.php"
+            ]
+        },
+        {
+            "name": "set_col_edit_dimension",
+            "signature": "set_col_edit_dimension($col_name, $width = 30, $height = 6)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "width",
+                    "default": "30"
+                },
+                {
+                    "name": "height",
+                    "default": "6"
+                }
+            ],
+            "required": 1,
+            "comment": "set column edit size, form edit only, workings with text type only\nfor column type text, the width is translated to \"size\", height is ignored\nfor text area, the width is translated to \"cols\" and height to \"rows\"",
+            "lite": true,
+            "line": 4118,
+            "examples": [
+                "column_text_edit_dimension.php"
+            ]
+        },
+        {
+            "name": "set_col_edittype",
+            "signature": "set_col_edittype($col_name, $ctrl_type, $keyvalue_data = null, $multiple = false, $dataUrl = null)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "ctrl_type",
+                    "default": null
+                },
+                {
+                    "name": "keyvalue_data",
+                    "default": "null"
+                },
+                {
+                    "name": "multiple",
+                    "default": "false"
+                },
+                {
+                    "name": "dataUrl",
+                    "default": "null"
+                }
+            ],
+            "required": 2,
+            "comment": "set control used during editing\n### Note: The function can probably be improved using the cls_control.php later ###\nkeybalue_pair is currently used by select, checkbox and autocomplete\ndataUrl is only valid when type equal to 'select'\nmultiple indicates whether it's a multi-value data",
+            "lite": true,
+            "line": 3750,
+            "examples": [
+                "complex_mysql_query.php",
+                "custom_buttons.php",
+                "externalize_search.php",
+                "file_upload.php",
+                "form_only.php",
+                "html_edit_control.php",
+                "inline_edit_action_column.php",
+                "integrated_search.php",
+                "integrated_search_prefilled_filter.php",
+                "load_form.php",
+                "nested_dropdown.php",
+                "tagging-with-autocomplete.php",
+                "wysiwyg.php"
+            ]
+        },
+        {
+            "name": "set_col_fileupload",
+            "signature": "set_col_fileupload($col_name, $baseUrl = null)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "baseUrl",
+                    "default": "null"
+                }
+            ],
+            "required": 1,
+            "comment": "@lite-remove-begin file-upload\nNote only a single fileupload per form is allow in v5\nphysical_path is automatically obtained if PHP running in Apache module, or MUST be provided as fallback",
+            "lite": false,
+            "line": 4128,
+            "examples": [
+                "file_upload.php"
+            ]
+        },
+        {
+            "name": "set_col_format",
+            "signature": "set_col_format($col_name, $format, $formatoptions = array())",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "format",
+                    "default": null
+                },
+                {
+                    "name": "formatoptions",
+                    "default": "array()"
+                }
+            ],
+            "required": 2,
+            "comment": "jqGrid formatter: integer, number, currency, date, link, showlink, email, select (special case)",
+            "lite": true,
+            "line": 3472,
+            "examples": [
+                "composite_pk.php",
+                "data_format.php",
+                "display_hyperlink_gotourl.php",
+                "form_only.php",
+                "html_edit_control.php",
+                "hyperlink_click_event.php",
+                "load_form.php",
+                "local_array.php",
+                "master_detail.php",
+                "math_operation.php",
+                "resize_by_mouse.php",
+                "tagging-with-autocomplete.php"
+            ]
+        },
+        {
+            "name": "set_col_frozen",
+            "signature": "set_col_frozen($col_name, $value = true)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "value",
+                    "default": "true"
+                }
+            ],
+            "required": 1,
+            "comment": "set column frozen",
+            "lite": true,
+            "line": 4039,
+            "examples": [
+                "column_freeze.php"
+            ]
+        },
+        {
+            "name": "set_col_headerTooltip",
+            "signature": "set_col_headerTooltip($col, $tooltip)",
+            "params": [
+                {
+                    "name": "col",
+                    "default": null
+                },
+                {
+                    "name": "tooltip",
+                    "default": null
+                }
+            ],
+            "required": 2,
+            "comment": "@lite-remove-begin header-tooltip",
+            "lite": false,
+            "line": 4451,
+            "examples": [
+                "tooltip.php"
+            ]
+        },
+        {
+            "name": "set_col_hidden",
+            "signature": "set_col_hidden($col_name, $edithidden = true)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "edithidden",
+                    "default": "true"
+                }
+            ],
+            "required": 1,
+            "comment": "set a hidden column OR array of string separated by comma\nthe 2nd parameter indicates whether it's also hidden during add/edit, applicalbe ONLY to form",
+            "lite": true,
+            "line": 3125,
+            "examples": [
+                "advanced_search.php",
+                "auto_scroll.php",
+                "coinmarket_clone.php",
+                "conditional_formatting_custom_js.php",
+                "custom_buttons.php",
+                "custom_edit_condition.php",
+                "custom_edit_conditon2.php",
+                "dnd_between_grids.php",
+                "edit_form_layout.php",
+                "externalize_search.php",
+                "grid_caption.php",
+                "grid_export.php",
+                "grid_pagination.php",
+                "grouping_header.php",
+                "hide_columns.php",
+                "horizontal_scroll.php",
+                "html_edit_control.php",
+                "inline_edit_action_column.php",
+                "integrated_search.php",
+                "json_source.php",
+                "load_on_scroll.php",
+                "local_array.php",
+                "master_detail_multiple.php",
+                "master_detail_multiple_tabbed.php",
+                "readonly_fields.php",
+                "required_fields.php",
+                "select_multiple_rows.php",
+                "set_custom_event_handler.php",
+                "set_dimension.php",
+                "single_level_multiple_subgrids.php",
+                "subgrid2.php",
+                "tagging-with-autocomplete.php",
+                "theme_roller.php",
+                "theme_switcher.php",
+                "wysiwyg.php"
+            ]
+        },
+        {
+            "name": "set_col_img",
+            "signature": "set_col_img($col_name, $baseUrl = '')",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "baseUrl",
+                    "default": "''"
+                }
+            ],
+            "required": 1,
+            "comment": "set image column. Also set baseUrl for image.\nOnly a single image base Url is supported per datagrid",
+            "lite": true,
+            "line": 3463,
+            "examples": [
+                "card_view.php",
+                "file_upload.php",
+                "image_display.php",
+                "resize_by_mouse.php"
+            ]
+        },
+        {
+            "name": "set_col_link",
+            "signature": "set_col_link($col_name, $target = '_new')",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "target",
+                    "default": "'_new'"
+                }
+            ],
+            "required": 1,
+            "comment": "*************************** formatter helper functions ********************************  */\nAll can be replaced by set_col_format() with specific 3rd format options parameter       */\n******************************************************************************************/\nDesc: set column value as hyper link",
+            "lite": true,
+            "line": 3409,
+            "examples": [
+                "data_format.php",
+                "display_hyperlink.php",
+                "dynamic_hyperlink.php",
+                "resize_by_mouse.php"
+            ]
+        },
+        {
+            "name": "set_col_property",
+            "signature": "set_col_property($col_name, $property = array())",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "property",
+                    "default": "array()"
+                }
+            ],
+            "required": 1,
+            "comment": "advanced function\nset colModel property manually. Use this method when there's no exposed methods for some column properties.e.g. size\nthis method can now be called multiple time with property merge",
+            "lite": true,
+            "line": 4088,
+            "examples": [
+                "advanced_search.php",
+                "coinmarket_clone.php",
+                "column_property.php",
+                "composite_pk.php",
+                "custom_formatter.php",
+                "date-format-mon-start-day.php",
+                "date-format.php",
+                "edit_form_layout.php",
+                "html_edit_control.php",
+                "local_array.php",
+                "locale_setting.php",
+                "phpgrid_phpchart_integration.php"
+            ]
+        },
+        {
+            "name": "set_col_readonly",
+            "signature": "set_col_readonly($arr)",
+            "params": [
+                {
+                    "name": "arr",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "set read only columns.",
+            "lite": true,
+            "line": 3149,
+            "examples": [
+                "externalize_search.php",
+                "integrated_search.php",
+                "load_form.php",
+                "master_detail.php",
+                "master_detail_aliasfk.php",
+                "readonly_fields.php",
+                "select_multiple_rows.php",
+                "subgrid.php",
+                "subgrid2.php"
+            ]
+        },
+        {
+            "name": "set_col_required",
+            "signature": "set_col_required($arr)",
+            "params": [
+                {
+                    "name": "arr",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "set require column when edit",
+            "lite": true,
+            "line": 3381,
+            "examples": [
+                "master_detail.php",
+                "required_fields.php",
+                "select_multiple_rows.php"
+            ]
+        },
+        {
+            "name": "set_col_time",
+            "signature": "set_col_time($col_name)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "",
+            "lite": true,
+            "line": 3443,
+            "examples": [
+                "date-format.php"
+            ]
+        },
+        {
+            "name": "set_col_title",
+            "signature": "set_col_title($col_name, $new_title)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "new_title",
+                    "default": null
+                }
+            ],
+            "required": 2,
+            "comment": "set column title",
+            "lite": true,
+            "line": 3393,
+            "examples": [
+                "auto_scroll.php",
+                "card_view.php",
+                "change_column_names.php",
+                "clone_toolbar_to_top.php",
+                "coinmarket_clone.php",
+                "conditional_value.php",
+                "custom_buttons.php",
+                "custom_edit_in_iframe.php",
+                "data_bar.php",
+                "data_format.php",
+                "display_hyperlink.php",
+                "display_hyperlink_gotourl.php",
+                "dynamic_hyperlink.php",
+                "edit_form_layout.php",
+                "enable_edit_datagrid.php",
+                "excel-edit.php",
+                "externalize_search.php",
+                "form_only.php",
+                "google-spreadsheet-to-phpgrid.php",
+                "grid_caption.php",
+                "grid_export.php",
+                "grid_pagination.php",
+                "hide_columns.php",
+                "horizontal_scroll.php",
+                "html_edit_control.php",
+                "hyperlink_click_event.php",
+                "image_display.php",
+                "inline_edit_action_column.php",
+                "integrated_search.php",
+                "json_source.php",
+                "load_form.php",
+                "load_on_scroll.php",
+                "local_array.php",
+                "master_detail.php",
+                "master_detail_multiple.php",
+                "master_detail_multiple_tabbed.php",
+                "master_detail_nested.php",
+                "php-datagrid-mobile.php",
+                "readonly_fields.php",
+                "required_fields.php",
+                "resize_by_mouse.php",
+                "select_multiple_rows.php",
+                "set_dimension.php",
+                "single_level_multiple_subgrids.php",
+                "stored_proc_out_param.php",
+                "tagging-with-autocomplete.php",
+                "theme_roller.php",
+                "theme_switcher.php",
+                "wysiwyg.php"
+            ]
+        },
+        {
+            "name": "set_col_width",
+            "signature": "set_col_width($col_name, $width)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "width",
+                    "default": null
+                }
+            ],
+            "required": 2,
+            "comment": "set coulmn width",
+            "lite": true,
+            "line": 3882,
+            "examples": [
+                "column_width.php",
+                "data_filter.php",
+                "excel-edit.php",
+                "externalize_search.php",
+                "image_display.php",
+                "local_array.php",
+                "stored_proc_out_param.php",
+                "tagging-with-autocomplete.php"
+            ]
+        },
+        {
+            "name": "set_col_wysiwyg",
+            "signature": "set_col_wysiwyg($col_name, $extra_param = 'xxx')",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "extra_param",
+                    "default": "'xxx'"
+                }
+            ],
+            "required": 1,
+            "comment": "@lite-remove-begin wysiwyg\nset column wysiwyg. Must be a textarea",
+            "lite": false,
+            "line": 4023,
+            "examples": [
+                "edit_form_layout.php",
+                "local_array.php",
+                "master_detail_multiple.php",
+                "master_detail_multiple_tabbed.php",
+                "single_level_multiple_subgrids.php",
+                "subgrid.php",
+                "wysiwyg.php"
+            ]
+        },
+        {
+            "name": "set_conditional_format",
+            "signature": "set_conditional_format($col_name, $type, $formatoptions = array())",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "type",
+                    "default": null
+                },
+                {
+                    "name": "formatoptions",
+                    "default": "array()"
+                }
+            ],
+            "required": 2,
+            "comment": "@lite-remove-begin conditional-format\nDesc : formats a cell or row based on the specified condition",
+            "lite": false,
+            "line": 3615,
+            "examples": [
+                "conditional_formatting.php",
+                "local_array.php",
+                "subgrid.php"
+            ]
+        },
+        {
+            "name": "set_conditional_value",
+            "signature": "set_conditional_value($col_name, $condition = '', $formatoptions = array())",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "condition",
+                    "default": "''"
+                },
+                {
+                    "name": "formatoptions",
+                    "default": "array()"
+                }
+            ],
+            "required": 1,
+            "comment": "@lite-remove-begin conditional-value",
+            "lite": false,
+            "line": 3593,
+            "examples": [
+                "conditional_value.php",
+                "local_array.php"
+            ]
+        },
+        {
+            "name": "set_databar",
+            "signature": "set_databar($col_name, $formatoptions = array(), $max = 100)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "formatoptions",
+                    "default": "array()"
+                },
+                {
+                    "name": "max",
+                    "default": "100"
+                }
+            ],
+            "required": 1,
+            "comment": "@lite-remove-begin databar\nDesc: Creates a data bar on the specified column\nIt was planned to set other type of chart render options.\nHowever, the PHP Chart replaces this functions for interactive and complex charting capability required.",
+            "lite": false,
+            "line": 3566,
+            "examples": [
+                "conditional_value.php",
+                "data_bar.php",
+                "local_array.php"
+            ]
+        },
+        {
+            "name": "set_dimension",
+            "signature": "set_dimension($w, $h = '100%', $shrinkToFit = true)",
+            "params": [
+                {
+                    "name": "w",
+                    "default": null
+                },
+                {
+                    "name": "h",
+                    "default": "'100%'"
+                },
+                {
+                    "name": "shrinkToFit",
+                    "default": "true"
+                }
+            ],
+            "required": 1,
+            "comment": "set grid height and width, the default height is 100%",
+            "lite": true,
+            "line": 3628,
+            "examples": [
+                "auto_scroll.php",
+                "bootstrap-theme-integration.php",
+                "column_freeze.php",
+                "conditional_value.php",
+                "data_bar.php",
+                "foreign_language_characters.php",
+                "grid_pagination.php",
+                "grouping_header.php",
+                "horizontal_scroll.php",
+                "large_dataset with 3M records.php",
+                "load_on_scroll.php",
+                "local_array.php",
+                "master_detail.php",
+                "master_detail_layout_css.php",
+                "master_detail_multiple.php",
+                "master_detail_multiple_tabbed.php",
+                "master_detail_nested.php",
+                "nested_dropdown.php",
+                "set_custom_event_handler.php",
+                "set_dimension.php",
+                "stored_proc_out_param.php",
+                "subgrid.php",
+                "tabbed_grid.php",
+                "tabbed_grid_loader.php",
+                "theme_roller.php"
+            ]
+        },
+        {
+            "name": "set_direction",
+            "signature": "set_direction($dir = 'ltr')",
+            "params": [
+                {
+                    "name": "dir",
+                    "default": "'ltr'"
+                }
+            ],
+            "required": 0,
+            "comment": "@lite-remove-begin direction",
+            "lite": false,
+            "line": 4300,
+            "examples": []
+        },
+        {
+            "name": "set_edit_condition",
+            "signature": "set_edit_condition($conditions = array())",
+            "params": [
+                {
+                    "name": "conditions",
+                    "default": "array()"
+                }
+            ],
+            "required": 0,
+            "comment": "Set row-level edit condition for edition permission.\nNote:\n1. that this works for INLINE ONLY by hiding the edit icons using javascript, CSS\n2. For that reason, developers should still validate user permission at the database or on the server side.\n3. In more complicate condition, it's recommended to create your condition at run-time\nParameter:\narray(column => compare_operand, '&& OR ||', column2 => compare_operand, '&& OR ||'.....)\nUsage example:\n$dg->enable_edit('INLINE', 'CRUD')->set_edit_condition(array('status'=>'!=\"Shipped\"', '&&', 'customerNumber'=>'==129' ));\nExample of generated javascript conditon:\nif $column = \"status\", $compare_operand = \" == 'Shipped'\", then it ouputs: if($(\"#orders\").jqGrid(\"getCell\", rowId, \"status\") == \"Shipped\"){",
+            "lite": true,
+            "line": 3307,
+            "examples": [
+                "custom_edit_conditon2.php"
+            ]
+        },
+        {
+            "name": "set_form_dimension",
+            "signature": "set_form_dimension($f_width, $f_height = '100%')",
+            "params": [
+                {
+                    "name": "f_width",
+                    "default": null
+                },
+                {
+                    "name": "f_height",
+                    "default": "'100%'"
+                }
+            ],
+            "required": 1,
+            "comment": "set form dimension",
+            "lite": true,
+            "line": 4014,
+            "examples": [
+                "edit_form_layout.php"
+            ]
+        },
+        {
+            "name": "set_grid_method",
+            "signature": "set_grid_method()",
+            "params": [],
+            "required": 0,
+            "comment": "set jqgrid methods by method name and method options.\nNote the method takes a variable number of arguments. Much more flexible as jqGrid methods have different number of params\nImportant Developer Note:s\n1.    The methods is injected AFTER navGrid BEFORE end of $(document).ready(...)\n2.    To modify grid property, call set_grid_properties instead",
+            "lite": true,
+            "line": 2502,
+            "examples": [
+                "grouping_header.php"
+            ]
+        },
+        {
+            "name": "set_grid_property",
+            "signature": "set_grid_property($property = array())",
+            "params": [
+                {
+                    "name": "property",
+                    "default": "array()"
+                }
+            ],
+            "required": 0,
+            "comment": "advanced function\nset custom grid property",
+            "lite": true,
+            "line": 4109,
+            "examples": [
+                "card_view.php",
+                "custom_edit_condition.php",
+                "custom_edit_conditon2.php",
+                "excel-edit.php",
+                "filter_grid_on_pageload.php",
+                "html_edit_control.php",
+                "local_array.php",
+                "math_operation.php"
+            ]
+        },
+        {
+            "name": "set_grid_style",
+            "signature": "set_grid_style($hBgColor, $hFontColor = 'initial', $hFontSize = 'initial', $bFontSize = 'initial')",
+            "params": [
+                {
+                    "name": "hBgColor",
+                    "default": null
+                },
+                {
+                    "name": "hFontColor",
+                    "default": "'initial'"
+                },
+                {
+                    "name": "hFontSize",
+                    "default": "'initial'"
+                },
+                {
+                    "name": "bFontSize",
+                    "default": "'initial'"
+                }
+            ],
+            "required": 1,
+            "comment": "@lite-remove-begin grid-style",
+            "lite": false,
+            "line": 4525,
+            "examples": [
+                "simple_style_change.php"
+            ]
+        },
+        {
+            "name": "set_group_properties",
+            "signature": "set_group_properties($feildname, $groupCollapsed = false, $showSummaryOnHide = true, $groupColumnShow = false, $hideSingle = false)",
+            "params": [
+                {
+                    "name": "feildname",
+                    "default": null
+                },
+                {
+                    "name": "groupCollapsed",
+                    "default": "false"
+                },
+                {
+                    "name": "showSummaryOnHide",
+                    "default": "true"
+                },
+                {
+                    "name": "groupColumnShow",
+                    "default": "false"
+                },
+                {
+                    "name": "hideSingle",
+                    "default": "false"
+                }
+            ],
+            "required": 1,
+            "comment": "",
+            "lite": true,
+            "line": 3904,
+            "examples": [
+                "group_grid.php"
+            ]
+        },
+        {
+            "name": "set_group_summary",
+            "signature": "set_group_summary($col_name, $summaryType)",
+            "params": [
+                {
+                    "name": "col_name",
+                    "default": null
+                },
+                {
+                    "name": "summaryType",
+                    "default": null
+                }
+            ],
+            "required": 2,
+            "comment": "",
+            "lite": true,
+            "line": 3931,
+            "examples": [
+                "group_grid.php"
+            ]
+        },
+        {
+            "name": "set_jq_datatype",
+            "signature": "set_jq_datatype($datatype)",
+            "params": [
+                {
+                    "name": "datatype",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "",
+            "lite": true,
+            "line": 3111,
+            "examples": []
+        },
+        {
+            "name": "set_jq_editurl",
+            "signature": "set_jq_editurl($url)",
+            "params": [
+                {
+                    "name": "url",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "edit url (edit.php)",
+            "lite": true,
+            "line": 3226,
+            "examples": []
+        },
+        {
+            "name": "set_jq_gridName",
+            "signature": "set_jq_gridName($gridName)",
+            "params": [
+                {
+                    "name": "gridName",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "set grid name",
+            "lite": true,
+            "line": 3706,
+            "examples": [
+                "bootstrap_grid_layout.php",
+                "multiple_grids_single_dbtable.php",
+                "tabbed_grid_same_table.php"
+            ]
+        },
+        {
+            "name": "set_jq_pagerName",
+            "signature": "set_jq_pagerName($pagerName, $add_quote = true)",
+            "params": [
+                {
+                    "name": "pagerName",
+                    "default": null
+                },
+                {
+                    "name": "add_quote",
+                    "default": "true"
+                }
+            ],
+            "required": 1,
+            "comment": "set pager name.\n*** Note ***\nThe 2nd parameter adds quote around the pager name\nIt should set to false when called by subgrid, which is a dynamic value using javascript",
+            "lite": true,
+            "line": 3699,
+            "examples": []
+        },
+        {
+            "name": "set_locale",
+            "signature": "set_locale($locale)",
+            "params": [
+                {
+                    "name": "locale",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "set locale",
+            "lite": true,
+            "line": 3838,
+            "examples": [
+                "locale_setting.php"
+            ]
+        },
+        {
+            "name": "set_masterdetail",
+            "signature": "set_masterdetail($obj_grid, $fkey, $m_fkey = -1)",
+            "params": [
+                {
+                    "name": "obj_grid",
+                    "default": null
+                },
+                {
+                    "name": "fkey",
+                    "default": null
+                },
+                {
+                    "name": "m_fkey",
+                    "default": "-1"
+                }
+            ],
+            "required": 2,
+            "comment": "master detail. This is different from subgrid\nModification - 01.26.2011 yuuki\nadded parameter : $mdNo -> Grid Detail Number to have a unique identity for each detail grid",
+            "lite": true,
+            "line": 3649,
+            "examples": [
+                "master_detail.php",
+                "master_detail_aliasfk.php",
+                "master_detail_layout_css.php",
+                "master_detail_multiple.php",
+                "master_detail_multiple_tabbed.php",
+                "master_detail_nested.php"
+            ]
+        },
+        {
+            "name": "set_multiselect",
+            "signature": "set_multiselect($multiselect, $multipage = true, $position = 'left')",
+            "params": [
+                {
+                    "name": "multiselect",
+                    "default": null
+                },
+                {
+                    "name": "multipage",
+                    "default": "true"
+                },
+                {
+                    "name": "position",
+                    "default": "'left'"
+                }
+            ],
+            "required": 1,
+            "comment": "sel multiselect\nNote when positioned to right, it could pose a problem in conditional formatting.",
+            "lite": true,
+            "line": 3367,
+            "examples": [
+                "conditional_formatting.php",
+                "conditional_value.php",
+                "select_multiple_rows.php",
+                "theme_switcher.php"
+            ]
+        },
+        {
+            "name": "set_nested_dropdown",
+            "signature": "set_nested_dropdown($col_m, $col_d, $md_data_name)",
+            "params": [
+                {
+                    "name": "col_m",
+                    "default": null
+                },
+                {
+                    "name": "col_d",
+                    "default": null
+                },
+                {
+                    "name": "md_data_name",
+                    "default": null
+                }
+            ],
+            "required": 3,
+            "comment": "",
+            "lite": false,
+            "line": 4289,
+            "examples": [
+                "nested_dropdown.php"
+            ]
+        },
+        {
+            "name": "set_pagesize",
+            "signature": "set_pagesize($pagesize)",
+            "params": [
+                {
+                    "name": "pagesize",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "set page size\nNote: pagination is disabled when set_scroll is set to true.\nThe grid height is set in the 2nd param of set_scroll(). See method for more info",
+            "lite": true,
+            "line": 3855,
+            "examples": [
+                "auto_fit_to_screen.php",
+                "auto_scroll.php",
+                "card_view.php",
+                "column_alias.php",
+                "excel-edit.php",
+                "grid_pagination.php",
+                "group_grid.php",
+                "horizontal_scroll.php",
+                "load_on_scroll.php",
+                "master_detail.php",
+                "master_detail_layout_css.php",
+                "math_operation.php",
+                "php-datagrid-mobile.php",
+                "theme_roller.php",
+                "theme_switcher.php"
+            ]
+        },
+        {
+            "name": "set_pivotgrid",
+            "signature": "set_pivotgrid($pivotoptions = array(), $ajaxoptions = array())",
+            "params": [
+                {
+                    "name": "pivotoptions",
+                    "default": "array()"
+                },
+                {
+                    "name": "ajaxoptions",
+                    "default": "array()"
+                }
+            ],
+            "required": 0,
+            "comment": "@lite-remove-begin pivot\n[set_pivotgrid description]\n@param array $pivotoptions [description]\n@param array $gridoptions  [description]\n@param array $ajaxoptions  [description]",
+            "lite": false,
+            "line": 4392,
+            "examples": [
+                "pivot-grid.php"
+            ]
+        },
+        {
+            "name": "set_query_filter",
+            "signature": "set_query_filter($where)",
+            "params": [
+                {
+                    "name": "where",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "For query filter",
+            "lite": true,
+            "line": 3056,
+            "examples": [
+                "data_filter.php",
+                "group_grid.php",
+                "master_detail.php",
+                "math_operation.php",
+                "tabbed_grid_same_table.php"
+            ]
+        },
+        {
+            "name": "set_row_color",
+            "signature": "set_row_color($hover_color, $highlight_color = null, $altrow_color = null)",
+            "params": [
+                {
+                    "name": "hover_color",
+                    "default": null
+                },
+                {
+                    "name": "highlight_color",
+                    "default": "null"
+                },
+                {
+                    "name": "altrow_color",
+                    "default": "null"
+                }
+            ],
+            "required": 1,
+            "comment": "",
+            "lite": true,
+            "line": 3812,
+            "examples": [
+                "coinmarket_clone.php",
+                "column_property.php",
+                "html_edit_control.php",
+                "local_array.php",
+                "tagging-with-autocomplete.php"
+            ]
+        },
+        {
+            "name": "set_scroll",
+            "signature": "set_scroll($scroll, $h = '400')",
+            "params": [
+                {
+                    "name": "scroll",
+                    "default": null
+                },
+                {
+                    "name": "h",
+                    "default": "'400'"
+                }
+            ],
+            "required": 1,
+            "comment": "vertical scroll to load data. pager is automatically disabled as a result\nThe height MUST NOT be 100%. The default height is 400 when scroll is true.",
+            "lite": true,
+            "line": 3218,
+            "examples": [
+                "auto_scroll.php",
+                "load_on_scroll.php",
+                "math_operation.php"
+            ]
+        },
+        {
+            "name": "set_sortablerow",
+            "signature": "set_sortablerow($sortable = false)",
+            "params": [
+                {
+                    "name": "sortable",
+                    "default": "false"
+                }
+            ],
+            "required": 0,
+            "comment": "reorder rows by mouse",
+            "lite": true,
+            "line": 2489,
+            "examples": [
+                "enable_columnchooser_sortablerow.php"
+            ]
+        },
+        {
+            "name": "set_sortname",
+            "signature": "set_sortname($sortname, $sortorder = 'ASC')",
+            "params": [
+                {
+                    "name": "sortname",
+                    "default": null
+                },
+                {
+                    "name": "sortorder",
+                    "default": "'ASC'"
+                }
+            ],
+            "required": 1,
+            "comment": "set sort name",
+            "lite": true,
+            "line": 3721,
+            "examples": [
+                "card_view.php",
+                "group_grid.php"
+            ]
+        },
+        {
+            "name": "set_sql_fkey",
+            "signature": "set_sql_fkey($sqlfkey)",
+            "params": [
+                {
+                    "name": "sqlfkey",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "set sql Foreign PK",
+            "lite": true,
+            "line": 3201,
+            "examples": []
+        },
+        {
+            "name": "set_sql_key",
+            "signature": "set_sql_key($sqlkey)",
+            "params": [
+                {
+                    "name": "sqlkey",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "set sql PK",
+            "lite": true,
+            "line": 3174,
+            "examples": [
+                "coinmarket_clone.php",
+                "master_detail_multiple.php",
+                "master_detail_multiple_tabbed.php",
+                "master_detail_nested.php"
+            ]
+        },
+        {
+            "name": "set_sql_mfkey",
+            "signature": "set_sql_mfkey($sqlmfkey)",
+            "params": [
+                {
+                    "name": "sqlmfkey",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "set sql master key - used by master detail only\nNote: it is not necessarily the same as the primary key",
+            "lite": true,
+            "line": 3189,
+            "examples": []
+        },
+        {
+            "name": "set_subgrid",
+            "signature": "set_subgrid($obj_grid, $d_fkey, $m_fkey = -1)",
+            "params": [
+                {
+                    "name": "obj_grid",
+                    "default": null
+                },
+                {
+                    "name": "d_fkey",
+                    "default": null
+                },
+                {
+                    "name": "m_fkey",
+                    "default": "-1"
+                }
+            ],
+            "required": 2,
+            "comment": "use a grid as subgrid. Must pass the foreign key as second parameter\n*** Note ***\nIt's very important to call prepara_grid() method first before make grid as a subgrid",
+            "lite": true,
+            "line": 3676,
+            "examples": [
+                "single_level_multiple_subgrids.php",
+                "subgrid.php",
+                "subgrid2.php"
+            ]
+        },
+        {
+            "name": "set_theme",
+            "signature": "set_theme($theme)",
+            "params": [
+                {
+                    "name": "theme",
+                    "default": null
+                }
+            ],
+            "required": 1,
+            "comment": "set jQuery theme",
+            "lite": true,
+            "line": 3822,
+            "examples": [
+                "bootstrap-theme-integration.php",
+                "bootstrap_grid_layout.php",
+                "coinmarket_clone.php",
+                "form_only.php",
+                "google-spreadsheet-to-phpgrid.php",
+                "grouping_header.php",
+                "json_source.php",
+                "local_array.php",
+                "multiple_datagrids.php",
+                "theme_roller.php",
+                "theme_switcher.php"
+            ]
+        },
+        {
+            "name": "set_ws_editurl",
+            "signature": "set_ws_editurl($ws_editurl, $ws_delurl = false, $tls = array())",
+            "params": [
+                {
+                    "name": "ws_editurl",
+                    "default": null
+                },
+                {
+                    "name": "ws_delurl",
+                    "default": "false"
+                },
+                {
+                    "name": "tls",
+                    "default": "array()"
+                }
+            ],
+            "required": 1,
+            "comment": "@lite-remove-begin ws-edit\nDesc: set web services edit url. The URLs stay server-side (session) - ws_edit.php\nnever takes them from the request, otherwise any visitor could point it at any host.\n$tls: TLS certificates are verified by default. For a self-signed service, trust its\ncertificate with array('ca_file' => '/path/to/cert.pem'); array('verify' => false)\nturns verification off entirely (not recommended).",
+            "lite": false,
+            "line": 3238,
+            "examples": []
+        }
+    ]
+}

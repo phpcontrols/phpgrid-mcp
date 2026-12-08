@@ -1,0 +1,49 @@
+{
+  "name": "phpgrid-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that helps AI assistants write phpGrid code: API reference, docs, examples, edition checks, grid generator.",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-data.mjs",
+    "test": "vitest run",
+    "start": "node dist/server.js",
+    "import-docs": "tsx scripts/import-docs.ts",
+    "sync-api": "bash scripts/sync-api.sh",
+    "llms-txt": "tsx scripts/build-llms-txt.ts"
+  },
+  "keywords": [
+    "phpgrid",
+    "mcp",
+    "model-context-protocol",
+    "php",
+    "datagrid"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "node-html-parser": "^9.0.15",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  },
+  "bin": {
+    "phpgrid-mcp": "dist/server.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phpcontrols/phpgrid-mcp.git"
+  }
+}

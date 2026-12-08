@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]> <html data-color="#217dff" class="no-js ie6 oldie btn-rounded btn-normal " lang="en-US"> <![endif]-->
+<!--[if IE 7]>    <html data-color="#217dff" class="no-js ie7 oldie btn-rounded btn-normal " lang="en-US"> <![endif]-->
+<!--[if IE 8]>    <html data-color="#217dff" class="no-js ie8 oldie btn-rounded btn-normal " lang="en-US"> <![endif]-->
+<!--[if IE 9]>    <html data-color="#217dff" class="no-js ie9 oldie btn-rounded btn-normal " lang="en-US"> <![endif]-->
+<!--[if gt IE 9]><!--> <html data-color="#217dff" class="no-js btn-rounded btn-normal " lang="en-US"> <!--<![endif]-->
+
+<!-- Mirrored from phpgrid.com/documentation/set_col_edittype/ by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 24 Aug 2026 00:44:25 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+
+	<!-- META TAGS -->
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<!-- LINK TAGS -->
+	<link rel="stylesheet" href="/phpgrid.wpenginepowered.com/wp-content/themes/kapital/style.css" type="text/css" media="screen" />
+	<link rel="pingback" href="../../xmlrpc.html" />
+	    	<link rel="shortcut icon" href="/phpgrid.wpenginepowered.com/wp-content/uploads/2013/10/phpgrid-favicon.png" type="image/x-icon" />
+		
+	<script src="https://maps.google.com/maps/api/js?sensor=true"></script>
+	                        <script>
+                            /* You can add more configuration options to webfontloader by previously defining the WebFontConfig with your options */
+                            if ( typeof WebFontConfig === "undefined" ) {
+                                WebFontConfig = new Object();
+                            }
+                            WebFontConfig['google'] = {families: ['Open+Sans:300,400,600,700,800,300italic,400italic,600italic,700italic,800italic', 'Lato:100,300,400,700,900,100italic,300italic,400italic,700italic,900italic']};
+
+                            (function() {
+                                var wf = document.createElement( 'script' );
+                                wf.src = '../../../ajax.googleapis.com/ajax/libs/webfont/1.5.3/webfont.js';
+                                wf.type = 'text/javascript';
+                                wf.async = 'true';
+                                var s = document.getElementsByTagName( 'script' )[0];
+                                s.parentNode.insertBefore( wf, s );
+                            })();
+                        </script>
+                    <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+
+<!-- Google Tag Manager for WordPress by gtm4wp.com -->
+<script data-cfasync="false" data-pagespeed-no-defer>
+	var gtm4wp_datalayer_name = "dataLayer";
+	var dataLayer = dataLayer || [];
+</script>
+<!-- End Google Tag Manager for WordPress by gtm4wp.com -->
+	<!-- This site is optimized with the Yoast SEO plugin v27.3 - https://yoast.com/product/yoast-seo-wordpress/ -->
+	<title>set_col_edittype() | phpGrid - PHP Datagrid</title>
+	<meta name="description" content="Set control of a specific phpGrid column used for grid editing. It displays HTML input tag of different type accordingly such as text box, input fields etc." />
+	<link rel="canonical" href="index.html" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="set_col_edittype() | phpGrid - PHP Datagrid" />
+	<meta property="og:description" content="Set control of a specific phpGrid column used for grid editing. It displays HTML input tag of different type accordingly such as text box, input fields etc." />
+	<meta property="og:url" content="index.html" />
+	<meta property="og:site_name" content="phpGrid - PHP Datagrid" />
+	<meta property="article:published_time" content="2010-09-15T01:39:41+00:00" />
+	<meta property="article:modified_time" content="2024-11-29T23:14:58+00:00" />
+	<meta name="author" content="Richard" />
+	<meta name="twitter:label1" content="Written by" />
+	<meta name="twitter:data1" content="" />
+	<meta name="twitter:label2" content="Est. reading time" />
+	<meta name="twitter:data2" content="3 minutes" />
+	<script type="application/ld+json" class="yoast-schema-graph">{"@context":"https:\/\/schema.org","@graph":[{"@type":"Article","@id":"https:\/\/phpgrid.com\/documentation\/set_col_edittype\/#article","isPartOf":{"@id":"https:\/\/phpgrid.com\/documentation\/set_col_edittype\/"},"author":{"name":"Richard","@id":"https:\/\/phpgrid.com\/#\/schema\/person\/213e96f86345a6174081260ee8d3a88d"},"headline":"set_col_edittype()","datePublished":"2010-09-15T01:39:41+00:00","dateModified":"2024-11-29T23:14:58+00:00","mainEntityOfPage":{"@id":"https:\/\/phpgrid.com\/documentation\/set_col_edittype\/"},"wordCount":576,"publisher":{"@id":"https:\/\/phpgrid.com\/#organization"},"keywords":["documentation","edit type"],"articleSection":["Docs"],"inLanguage":"en-US"},{"@type":"WebPage","@id":"https:\/\/phpgrid.com\/documentation\/set_col_edittype\/","url":"https:\/\/phpgrid.com\/documentation\/set_col_edittype\/","name":"set_col_edittype() | phpGrid - PHP Datagrid","isPartOf":{"@id":"https:\/\/phpgrid.com\/#website"},"datePublished":"2010-09-15T01:39:41+00:00","dateModified":"2024-11-29T23:14:58+00:00","description":"Set control of a specific phpGrid column used for grid editing. It displays HTML input tag of different type accordingly such as text box, input fields etc.","breadcrumb":{"@id":"https:\/\/phpgrid.com\/documentation\/set_col_edittype\/#breadcrumb"},"inLanguage":"en-US","potentialAction":[{"@type":"ReadAction","target":["https:\/\/phpgrid.com\/documentation\/set_col_edittype\/"]}]},{"@type":"BreadcrumbList","@id":"https:\/\/phpgrid.com\/documentation\/set_col_edittype\/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https:\/\/phpgrid.com\/"},{"@type":"ListItem","position":2,"name":"set_col_edittype()"}]},{"@type":"WebSite","@id":"https:\/\/phpgrid.com\/#website","url":"https:\/\/phpgrid.com\/","name":"phpGrid - PHP Datagrid","description":"Create PHP grids in minutes, not hours.","publisher":{"@id":"https:\/\/phpgrid.com\/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https:\/\/phpgrid.com\/?s={search_term_string}"},"query-input":{"@type":"PropertyValueSpecification","valueRequired":true,"valueName":"search_term_string"}}],"inLanguage":"en-US"},{"@type":"Organization","@id":"https:\/\/phpgrid.com\/#organization","name":"PHP Controls Inc.","url":"https:\/\/phpgrid.com\/","logo":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/phpgrid.com\/#\/schema\/logo\/image\/","url":"https:\/\/phpgrid.com\/wp-content\/uploads\/2015\/04\/phpcontrols-logo1.png","contentUrl":"https:\/\/phpgrid.com\/wp-content\/uploads\/2015\/04\/phpcontrols-logo1.png","width":665,"height":79,"caption":"PHP Controls Inc."},"image":{"@id":"https:\/\/phpgrid.com\/#\/schema\/logo\/image\/"}},{"@type":"Person","@id":"https:\/\/phpgrid.com\/#\/schema\/person\/213e96f86345a6174081260ee8d3a88d","name":"Richard","image":{"@type":"ImageObject","inLanguage":"en-US","@id":"https:\/\/secure.gravatar.com\/avatar\/611aff48e5d39b39bf421eff1737dd2c0ae2f9b4d3ce7486586ae26e7e9481f9?s=96&d=mm&r=g","url":"https:\/\/secure.gravatar.com\/avatar\/611aff48e5d39b39bf421eff1737dd2c0ae2f9b4d3ce7486586ae26e7e9481f9?s=96&d=mm&r=g","contentUrl":"https:\/\/secure.gravatar.com\/avatar\/611aff48e5d39b39bf421eff1737dd2c0ae2f9b4d3ce7486586ae26e7e9481f9?s=96&d=mm&r=g","caption":"Richard"}}]}</script>
+	<!-- / Yoast SEO plugin. -->
+
+
+<link rel='dns-prefetch' href='../../../stats.wp.com/index.html' />
+<link rel='dns-prefetch' href='../../../fonts.googleapis.com/index.html' />
+<link rel="alternate" type="application/rss+xml" title="phpGrid - PHP Datagrid &raquo; Feed" href="../../feed/index.html" />
+<link rel="alternate" type="application/rss+xml" title="phpGrid - PHP Datagrid &raquo; Comments Feed" href="../../comments/feed/index.html" />
+<link rel="alternate" type="application/rss+xml" title="phpGrid - PHP Datagrid &raquo; set_col_edittype() Comments Feed" href="feed/index.html" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="../../wp-json/oembed/1.0/embede324.json?url=https%3A%2F%2Fphpgrid.com%2Fdocumentation%2Fset_col_edittype%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="../../wp-json/oembed/1.0/embed30a3?url=https%3A%2F%2Fphpgrid.com%2Fdocumentation%2Fset_col_edittype%2F&amp;format=xml" />
+<style type="text/css">div.codecolorer-container > table{
+	margin:0px;
+}
+
+.codecolorer-container{
+	border:0px !important;
+margin-top:30px !important;
+margin-bottom:30px !important;
+}
+
+/* highlight color */
+.codecolorer .ln-xtra{background-color:#185591 !important}</style>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style*=border-color]){border-style:solid}html :where([style*=border-top-color]){border-top-style:solid}html :where([style*=border-right-color]){border-right-style:solid}html :where([style*=border-bottom-color]){border-bottom-style:solid}html :where([style*=border-left-color]){border-left-style:solid}html :where([style*=border-width]){border-style:solid}html :where([style*=border-top-width]){border-top-style:solid}html :where([style*=border-right-width]){border-right-style:solid}html :where([style*=border-bottom-width]){border-bottom-style:solid}html :where([style*=border-left-width]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
+/*wp_block_styles_on_demand_placeholder:6a8b80ed85050*/
+/*# sourceURL=wp-block-library-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="wp-block-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the block styles printed at wp_footer." }
+/*# sourceURL=wp-block-styles-placeholder-inline-css */
+</style>
+<style id="wp-global-styles-placeholder-inline-css">
+:root { --wp-internal-comment: "Placeholder for wp_hoist_late_printed_styles() to replace with the global-styles printed at wp_footer." }
+/*# sourceURL=wp-global-styles-placeholder-inline-css */
+</style>
+<link rel='stylesheet' id='welcomebar-front-css' href='/phpgrid.wpenginepowered.com/wp-content/plugins/mystickymenu-pro/css/welcomebar-front.css' media='all' />
+<link rel='stylesheet' id='welcomebar-animate-css' href='/phpgrid.wpenginepowered.com/wp-content/plugins/mystickymenu-pro/css/welcomebar-animate.css' media='all' />
+<link rel='stylesheet' id='google-fonts-css' href='../../../fonts.googleapis.com/css77b8.css?family=Poppins%3A400%2C500%2C600%2C700' media='all' />
+<link rel='stylesheet' id='codecolorer-css' href='/phpgrid.wpenginepowered.com/wp-content/plugins/codecolorer/codecolorer.css' media='screen' />
+<script id="jquery-core-js" src="/phpgrid.wpenginepowered.com/wp-includes/js/jquery/jquery.min.js"></script>
+<script id="jquery-migrate-js" src="/phpgrid.wpenginepowered.com/wp-includes/js/jquery/jquery-migrate.min.js"></script>
+<script id="itro-scripts-js" src="/phpgrid.wpenginepowered.com/wp-content/plugins/itro-popup/scripts/itro-scripts.js"></script>
+<script id="modernizr-js" src="/phpgrid.wpenginepowered.com/wp-content/themes/kapital/js/modernizr.js"></script>
+<link rel="https://api.w.org/" href="../../wp-json/index.html" /><link rel="alternate" title="JSON" type="application/json" href="../../wp-json/wp/v2/posts/412.json" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="../../xmlrpc0db0.html?rsd" />
+<link rel='shortlink' href='../../index5604.html?p=412' />
+<style>/* CSS added by WP Meta and Date Remover*/.entry-meta {display:none !important;}
+	.home .entry-meta { display: none; }
+	.entry-footer {display:none !important;}
+	.home .entry-footer { display: none; }</style><!-- algolia search -->
+
+<!-- Pixel Code for https://app.cuedd.com/ -->
+<!-- script async src="https://app.cuedd.com/pixel/zg2p3b0levpfutetdpwvqkf4awv7rjbo"></script -->
+<!-- END Pixel Code --><style id="mystickymenu" type="text/css">#mysticky-nav { width:100%; position: static; }#mysticky-nav.wrapfixed { position:fixed; left: 0px; margin-top:0px;  z-index: 99990; -webkit-transition: 0.3s; -moz-transition: 0.3s; -o-transition: 0.3s; transition: 0.3s; -ms-filter:"progid:DXImageTransform.Microsoft.Alpha(Opacity=90)"; filter: alpha(opacity=90); opacity:0.9; background-color: #f7f5e7;}#mysticky-nav.wrapfixed .myfixed{ background-color: #f7f5e7; position: relative;top: auto;left: auto;right: auto;}#mysticky-nav .myfixed { margin:0 auto; float:none; border:0px; background:none; max-width:100%; }</style>			<style type="text/css">
+																															</style>
+			<style type="text/css" media="screen"></style>	<style>img#wpstats{display:none}</style>
+		
+<!-- Google Tag Manager for WordPress by gtm4wp.com -->
+<!-- GTM Container placement set to manual -->
+<script data-cfasync="false" data-pagespeed-no-defer type="text/javascript">
+	var dataLayer_content = {"pageTitle":"set_col_edittype() | phpGrid - PHP Datagrid","pagePostType":"post","pagePostType2":"single-post","pageCategory":["documentation"],"pageAttributes":["documentation","edit-type"],"pagePostAuthor":"Richard"};
+	dataLayer.push( dataLayer_content );
+</script>
+<script data-cfasync="false">
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'//www.googletagmanager.com/gtm.'+'js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-54G52J6');
+</script>
+<!-- End Google Tag Manager -->
+<!-- End Google Tag Manager for WordPress by gtm4wp.com --><style type='text/css'>.rp4wp-related-posts{ margin-top:100px}
+.rp4wp-related-posts h3{ font-size:16px}
+.rp4wp-related-posts ul{width:100%;padding:0;margin:0;float:left}
+.rp4wp-related-posts ul>li{padding:0;margin:0;padding-bottom:0px;clear:both;}
+.rp4wp-related-posts ul>li>p{margin:0;padding:0;}
+.rp4wp-related-post-image{width:35%;padding-right:25px;-moz-box-sizing:border-box;-webkit-box-sizing:border-box;box-sizing:border-box;float:left;}
+
+.rp4wp-related-posts > ul > li p{padding-left:13px}</style>
+<meta name="generator" content="Powered by Visual Composer - drag and drop page builder for WordPress."/>
+<!--[if IE 8]><link rel="stylesheet" type="text/css" href="/phpgrid.wpenginepowered.com/wp-content/plugins/js_composer/assets/css/vc-ie8.css" media="screen"><![endif]--><noscript><style> .wpb_animate_when_almost_visible { opacity: 1; }</style></noscript><style id="wpforms-css-vars-root">
+				:root {
+					--wpforms-field-border-radius: 3px;
+--wpforms-field-background-color: #ffffff;
+--wpforms-field-border-color: rgba( 0, 0, 0, 0.25 );
+--wpforms-field-text-color: rgba( 0, 0, 0, 0.7 );
+--wpforms-label-color: rgba( 0, 0, 0, 0.85 );
+--wpforms-label-sublabel-color: rgba( 0, 0, 0, 0.55 );
+--wpforms-label-error-color: #d63637;
+--wpforms-button-border-radius: 3px;
+--wpforms-button-background-color: #066aab;
+--wpforms-button-text-color: #ffffff;
+--wpforms-field-size-input-height: 43px;
+--wpforms-field-size-input-spacing: 15px;
+--wpforms-field-size-font-size: 16px;
+--wpforms-field-size-line-height: 19px;
+--wpforms-field-size-padding-h: 14px;
+--wpforms-field-size-checkbox-size: 16px;
+--wpforms-field-size-sublabel-spacing: 5px;
+--wpforms-field-size-icon-size: 1;
+--wpforms-label-size-font-size: 16px;
+--wpforms-label-size-line-height: 19px;
+--wpforms-label-size-sublabel-font-size: 14px;
+--wpforms-label-size-sublabel-line-height: 17px;
+--wpforms-button-size-font-size: 17px;
+--wpforms-button-size-height: 41px;
+--wpforms-button-size-padding-h: 15px;
+--wpforms-button-size-margin-top: 10px;
+
+				}
+			</style>		
+
+<style>
+
+                                                        .desk-menu > ul > li.current-menu-item > a,
+.desk-menu > ul > li:hover > a{
+    border-radius: 0;
+}
+
+nav.desk-menu li.menu-item.current-menu-item > a {
+    color: white !important;
+    background-color: #0993DA !important;
+}
+
+nav.desk-menu li.menu-item > a,
+.fixed .desk-menu > ul > li > a{
+    color: #1576d1 !important;
+    font-family: Lato;
+    font-size: 16px;
+}
+
+.desk.effect-fill-boxed .desk-menu > ul > li:hover > a {
+    background-color: #0993DA !important;
+    color: white !important;
+}
+
+.striker:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12%;
+    height: 90%;
+    width: 101%;
+    white-space: nowrap;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2253%22%20height%3D%…001F%22%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+.desk .header-top {border-bottom:1px solid #eeeeee;}
+
+.desk .cart-toggle .cart-contents,
+.desk .search-toggle,
+.desk .desk-menu ul > li > a > .di {
+    color:#adadad !important;
+}
+
+.desk .desk-menu ul > li:hover > a > .di {
+    color:#ffffff !important;
+}
+
+.desk .sidebar-toggle span {
+    background-color:#adadad !important;
+}
+
+.button.nz-button-blue {background-color: #6ba1ef;}
+.button.nz-button-blue:hover {background-color: #1476c9!important;}
+
+.button.nz-button-green {background-color: #78c620;}
+.button.nz-button-green:hover {background-color: #67aa1c!important;}
+
+.testimonial-inner{
+    height:380px;
+}
+
+
+div.header-content div.logo img{
+    width:150px;
+    max-width: 150px !important; /* Fix Kapital bug that sets to 0 */
+    max-height: 150px !important;
+    -webkit-filter: drop-shadow(2px 0px 0 #eee) drop-shadow(0px 1px 0 #eee);
+    filter: drop-shadow(2px 0px 0 #eee) drop-shadow(0px 1px 0 #eee);
+}
+/* gray client image */
+#nz-clients-1 .client{
+    -webkit-filter: grayscale(100%);
+    filter: grayscale(100%);
+    opacity:0.8;
+}
+
+aside.widget-area .widget h6.widget_title {
+    border-bottom: 1px solid #b6b6b6;
+}
+aside.widget-area .widget .posts-by-tag-list li {
+    color: #44525f;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* fix overflow scroll */
+#listcategorypostswidget-5, #listcategorypostswidget-6{
+    height:1200px;
+    padding-bottom:500px;
+    margin-bottom:300px;
+    overflow-y:scroll;
+    font-size: 15px;
+}
+
+
+
+/* post by category custom style */
+/* not used - switched to post-by-tag plugin due to performence issue when set content=true */
+ul.lcp_catlist > li {
+    list-style: none;
+}
+ul.lcp_catlist > li > h2 {
+    font-size: 30px;
+    padding-bottom: 8px;
+    color: #1A8AF9;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+/* post by tags custom style */
+div#post-3409 li.posts-by-tag-item {
+    list-style:none;
+    margin-bottom:40px;
+}
+div#post-3409 li.posts-by-tag-item > a.posts-by-tag-item-title {
+  font-size: 35px;
+  padding-bottom: 10px;
+  color: #1A8AF9;
+  border-bottom: 1px dashed #e0e0e0;
+  margin-bottom: 20px;
+  display: block;
+  font-weight:600;
+  line-height: 1;
+}
+
+/* sidebar general */
+.sidebar li{
+    background: url(/phpgrid.wpenginepowered.com/wp-content/uploads/2015/02/phpgrid-icon-16.png) no-repeat 7px 7px transparent;
+    padding: 2px 0px 3px 28px;
+    list-style: none;
+    margin: 0;
+    position: relative;
+    left: -8px;
+    color: #1A8AF9;
+}
+
+/* sidebar examples page */
+.sidebar li h2{
+    font-size:inherit;
+    line-height:14px;
+    color:#1A8AF9;
+}
+
+.sidebar li a{
+    color:#1A8AF9 !important;
+}
+
+/* sidebar doc page */
+.sidebar #listcategorypostswidget-4 li, .sidebar #listcategorypostswidget-5 li{
+    background: url(/phpgrid.wpenginepowered.com/wp-content/uploads/2015/02/phpgrid-icon-16.png) no-repeat 7px 7px transparent;
+}
+.sidebar #listcategorypostswidget-4 li, .sidebar #listcategorypostswidget-5 li a{
+    color: #1A8AF9;
+}
+
+aside.sidebar aside.blog-widget-area.widget-area .widget_media_image {
+    text-align: center;
+}
+
+
+
+
+.post-meta{
+    visibility: hidden;
+}
+
+/* tagline call to action link button */
+.tagline-title + a{
+  color: white !important;
+  text-align: center;
+  font-siz: 16px;
+  color: #fff;
+  text-transform: uppercase;
+  background-image: -moz-linear-gradient(top,#ffc154,#F98000);
+  background-image: -ms-linear-gradient(top,#ffc154,#F98000);
+  background-image: -webkit-gradient(linear,0 0,0 100%,from(#ffc154),to(#F98000));
+  background-image: -webkit-linear-gradient(top,#ffc154,#F98000);
+  background-image: -o-linear-gradient(top,#ffc154,#F98000);
+  background-image: linear-gradient(top,#ffc154,#F98000);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffc154',endColorstr='#e47601',GradientType=0);
+  -webkit-text-shadow: #b94b00 0px 1px 0px;
+  -moz-text-shadow: #b94b00 0px 1px 0px;
+  -ms-text-shadow: #b94b00 0px 1px 0px;
+  -o-text-shadow: #b94b00 0px 1px 0px;
+  text-shadow: #b94b00 0px 1px 0px;
+  padding: 18px 26px;
+}
+
+#listcategorypostswidget-4, 
+#listcategorypostswidget-5, 
+#listcategorypostswidget-6 {
+    height: 1200px;
+    padding-bottom: 500px;
+    margin-bottom: 300px;
+    overflow-y: scroll;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* stroke around logo in fooer */
+#text-20 div.textwidget img{
+    -webkit-filter: drop-shadow(1px -1px 0 gray) drop-shadow(0px 1px 0 gray);
+    filter: drop-shadow(1px -1px 0 gray) drop-shadow(0px 1px 0 gray);
+}
+
+.nivo-lightbox-content{
+    background: rgb(255, 255, 255);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+
+/* sidebar call to action button */
+.sidebar_ctc, .buybtn_ctc{
+  color: white !important;
+  text-align: center;
+  font-siz:16px;
+  color: #fff;
+  text-transform: uppercase;
+  background-image: -moz-linear-gradient(top,#ffc154,#F98000);
+  background-image: -ms-linear-gradient(top,#ffc154,#F98000);
+  background-image: -webkit-gradient(linear,0 0,0 100%,from(#ffc154),to(#F98000));
+  background-image: -webkit-linear-gradient(top,#ffc154,#F98000);
+  background-image: -o-linear-gradient(top,#ffc154,#F98000);
+  background-image: linear-gradient(top,#ffc154,#F98000);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffc154',endColorstr='#e47601',GradientType=0);
+  -webkit-text-shadow: #b94b00 0px 1px 0px;
+  -moz-text-shadow: #b94b00 0px 1px 0px;
+  -ms-text-shadow: #b94b00 0px 1px 0px;
+  -o-text-shadow: #b94b00 0px 1px 0px;
+  text-shadow: #b94b00 0px 1px 0px;
+  padding: 3px 10px 0px;
+}
+
+.button.medium{
+    font-size:16px;  /* theme default is 14px */
+}
+
+.sidebar_ctc span, .buybtn_ctc span{
+    color: white;
+}
+.sidebar_ctc{
+    width: 100%;
+    padding:20px !important;
+}
+
+footer {
+    font-size:14px;
+    font-weight:600;
+}
+footer div#text-21 {
+  text-align: center;
+}
+
+footer img.rpwe-alignleft {
+  width: 30px;
+  background: #cde3ef;
+}
+
+footer .rpwe-block h3 {
+  line-height: 2.5em
+}
+
+footer .nz-row .widget {
+    padding: 0 40px;
+    margin-top: 45px;
+}
+
+
+
+
+
+
+.footer-widget-area  {
+    background-color: #0893da;
+}
+
+.footer-widget-area .textwidget {
+    color: #d5dbde
+}
+
+footer .rpwe-title {
+    color: #d5dbde;
+    
+}
+
+footer h6.widget_title {
+    text-transform: capitalize;
+    color: #2c3d4d !important;
+}
+
+footer .rpwe-block h3.rpwe-title {
+    color: #e2e2e2;
+    line-height:1.4;
+    overflow: auto;
+}
+
+footer .rpwe-time {
+    display:none;
+}
+
+.footer-menu ul li a {
+    text-transform: initial;
+    font-size:14px;
+}
+
+
+
+
+
+/* fix footer 2nd column margin */
+#nz-recent-posts-2{
+    padding-left:40px;
+}
+/* new browser update in 9/2015 no longer set div default to 100% */
+header.rich-header.page-header{
+  width:100%;
+}
+
+img.announcement-banner-image{
+   margin-right: 100% !important;
+    margin-bottom: 20px !important;
+}
+
+/* ul to intend long text and more margin */
+.post-body .post-content ul,
+.posts-by-tag-item ul{
+    line-height: 2;
+    list-style: disc outside none;
+    padding: 10px 10px 10px 25px;
+}
+
+/* remove bullets in first level in Docs */
+.post-body .post-content > ul > li {
+    list-style:none;
+}
+/* bold only the first level in Docs */
+.post-body .post-content > ul > li > strong,
+ul.lcp_catlist > li > ul > li > strong{
+    font-weight: 900;
+    font-size: 18px;
+}
+
+.single-post .blog-post .post-body h2,
+.lcp_catlist h2{
+    margin: 40px 0 20px 0;
+    font-weight: 600;
+    font-size: 2rem;
+}
+
+.single-post .blog-post .post-body h3,
+.lcp_catlist h3{
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.post-body .post-content,
+.posts-by-tag-list{
+    color: #44525f;
+    font-family: Lato;
+    font-size: 16px;
+}
+
+.post-title {
+    font-weight: 700;
+    font-family: lato, sans-serif;
+    font-size: 50px;
+    line-height: 1;
+    color: #2c3e4d;
+}
+
+.post-body .post-content p,
+ul.lcp_catlist p{
+    margin-bottom: 30px;
+}
+
+.post-body .post-content > ul li {
+    line-height: 1.5;
+    margin-top:15px;
+}
+
+/* START posts by category */
+ul.lcp_catlist > li > ul > li {
+    list-style: none;
+    line-height: 1.5;
+    margin: 15px 0;
+}
+ul.lcp_catlist > li > ul > li li {
+    line-height: 1.2;
+    margin: 15px 0;
+    text-indent: -1.4em;
+    padding-left: 2em;
+    list-style: inside;
+}
+/* EOF post by category */
+
+
+ul.sysreq {
+    margin: 20px;
+    line-height: 1.5;
+    font-weight: bold;
+}
+
+
+.rp4wp-related-posts ul > li {
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: -25px;
+}
+
+/* syntaxhighlighter plugin */
+.syntaxhighlighter {
+    padding: 10px;
+    font-size: 12px !important;
+}
+
+ul.sub-menu li a .txt {
+    color: black;
+}
+
+.rich-header-content h1 {
+    font-size: 36px;
+    font-weight: 300;
+    color:white;
+}
+
+.footer-content { 
+    font-size:12px;
+}
+.footer-widget-area .widget_title {
+    color: #2c3d4d;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* blog article to override UL list style */
+ul.blog {
+    padding-top: -15px;
+    margin-top: -30px;
+    margin-bottom: 15px;
+}
+ul.blog > li {
+    list-style: inside !important;
+    padding: 0 15px;
+}
+
+/* hide feature image post date overlay */
+.blog-post article .nz-thumbnail > .ninzio-overlay + .post-date {
+    display: none;
+}
+
+/* display blog title in the rich header with relative positoning */ 
+.single-post header.rich-header.blog-header + div.blog-layout-wrap h2.post-title {
+    position: relative;
+    top: -180px;
+    z-index: 2;
+    color: white;
+}
+
+/* timeline express */
+.blog-post article.te_announcements .post-social-share {
+    display: none;
+}
+
+/* force to show list bullet */
+ul.showListBullet li{
+    list-style-type: disc !important;
+    padding-top: 0 !important;
+    margin-left: 15px !important;
+}
+
+/* homepage feature image position */
+img.hp-feature {
+    position:relative; 
+    top:-50px;
+    left:-20px;
+}
+
+/* overwrite again so that li will show dot in posts */
+ul.show-dot li {
+    list-style-type: initial !important;
+}
+
+/* convert Markdown `variableName` css */
+span.code-inline {
+    background: #dedede;
+    padding: 0 0.3rem;
+    border-radius: 0.3rem;
+    font-family: "Courier";
+    color: #0000a2;
+}   
+
+/* overwrite li to show dot in blog posts via Markdown 
+since it cannot use class name like .show-dot above */
+article.category-blog 
+.post-body .post-content > ul li {
+    line-height: initial;
+    margin-top: initial;
+    list-style: initial;
+}                
+/*  MIX
+/*====================================================================*/
+
+	.widget_icl_lang_sel_widget a,
+	.widget_tag_cloud .tagcloud a,
+	.widget_product_tag_cloud .tagcloud a {
+		font-size: 17px !important;
+		font-family:Lato;
+	}
+
+	.social-links a span {
+		font-family:Lato;
+		font-size: 17px;
+		line-height: 22px;
+	}
+
+	.woocommerce .quantity input[type="button"].minus,
+	.woocommerce .quantity input[type="button"].plus,
+	.widget_nav_menu ul li a,
+	.nz-counter .count-title {
+		font-family:Lato;
+	}
+
+	.nz-content-box > .nz-box .box-title,
+	.nz-persons .person .name,
+	.nz-circle .title,
+	.post-meta > .post-author a:hover,
+	.post-meta > .post-category a:hover,
+	.post-meta > .post-comments a:hover,
+	.search-r .post-meta > .post-author a:hover,
+	.search-r .post-meta > .post-category a:hover,
+	.search-r .post-meta > .post-comments a:hover,
+	.post-comments-area a:hover,
+	.posted_in a:hover,
+	.tagged_as a:hover,
+	.product-name a:hover,
+	.toggle-title.active .toggle-title-header {
+		color: #333333;
+	}
+
+	#top{background-color: #217dff;}
+
+	.nz-pricing-table .column .title {
+		font-family:Lato;
+	}
+
+	.woocommerce .products .product h3 {
+		font-size: 18px; line-height: 28px;
+	}
+
+	
+	.rich-header .nz-breadcrumbs a,
+	.rich-header .nz-breadcrumbs {
+		color: #ffffff;
+	}
+
+	#ninzio-slider .controls {
+		border:2px solid  rgba(199,162,62,0.72);
+		color: rgba(199,162,62,0.72);
+	}
+
+	#ninzio-slider .controls:hover {
+		border:2px solid  #c7a23e;
+		color: #c7a23e;
+	}
+
+	.ninzio-slider-bullets span {
+		background-color:rgba(199,162,62,0.72);
+	}
+
+	.ninzio-slider-bullets span:hover {
+		background-color:#c7a23e;
+	}
+
+	#slider-arrow i {
+		border:2px solid  rgba(199,162,62,0.72);
+		color: rgba(199,162,62,0.72);
+	}
+
+	#slider-arrow i:hover {
+		border:2px solid  #c7a23e;
+		color: #c7a23e;
+	}
+
+/*  BACKGROUND
+/*====================================================================*/
+
+	html {
+		background-color:#ffffff;
+			}
+
+/*  COLOR
+/*====================================================================*/
+
+	a:not(.button) {color:#217dff;}
+
+	blockquote {
+		border-left-color:#217dff;
+	}
+	
+	::-moz-selection {
+		background-color:#217dff;
+		color: #ffffff;
+	}
+
+	::selection {
+		background-color:#217dff;
+		color: #ffffff;
+	}
+
+	.nz-testimonials .name:before,
+	.nz-highlight,
+	.nz-thumbnail .post-date,
+	.one-page-bullets .one-page-active a[href*="#"],
+	.one-page-bullets a[href*="#"]:hover,
+	.wp-caption .wp-caption-text,
+	.nz-media-slider .flex-direction-nav a:hover,
+	.post-gallery .flex-direction-nav a:hover,
+	.post-gallery .post-date,
+	.woocommerce .product .onsale,
+	.ui-slider .ui-slider-range,
+	.toggle-title.active .arrow:before,
+	.desk .cart-info,
+	.post-sticky,
+	.ninzio-slider-bullets span.current-bullet,
+	.nz-recent-portfolio.details-true .post:hover .project-details,
+	.loop .small .nz-portfolio-posts .portfolio:hover .project-details,
+	.loop .medium .nz-portfolio-posts .portfolio:hover .project-details,
+	.loop .large .nz-portfolio-posts .portfolio:hover .project-details,
+	.loop .full .nz-portfolio-posts .portfolio:hover .project-details,
+	.loop .no-gap-grid-3 .nz-portfolio-posts .portfolio .project-details,
+	.loop .no-gap-grid-4 .nz-portfolio-posts .portfolio .project-details,
+	.loop .masonry-3 .nz-portfolio-posts .portfolio .project-details,
+	.loop .masonry-4 .nz-portfolio-posts .portfolio .project-details,
+	.nz-recent-portfolio.details-false.masonry .project-details,
+	.nz-recent-portfolio.nogap-true .project-details,
+	.loop .blog-layout:not(.standard) .post:hover .post-body {
+		background-color:#217dff;
+	}
+
+	.desk .cart-info:after {
+		border-color:#217dff transparent transparent transparent;
+	}
+
+	.mejs-controls .mejs-time-rail .mejs-time-loaded {
+		background-color:#217dff !important;
+	}
+
+	.ninzio-overlay
+	{background-color: rgba(33,125,255,0.8);}
+
+	.nz-tabs .tabset .tab.active,
+	.woocommerce-tabs .tabs > li.active  {
+		border-top-color:#217dff !important;
+		color: #333333;
+	}
+
+	.nz-testimonials .flex-control-nav li a.flex-active:before,
+	.nz-testimonials .flex-control-nav li a:hover:before {
+		box-shadow: inset 0 0 0 2px #217dff;
+	}
+
+	.comment-author,
+	.woocommerce .product .amount,
+	.nz-testimonials .name,
+	.nz-persons .person .name,
+	.single-details .nz-i-list span.icon {
+		color:#217dff;
+	}
+
+	.post-author-info-title a,
+	.loop .port-cat a:hover,
+	.single-details .nz-i-list a:hover,
+	.loop .blog-post .post .post-body .post-title:hover a
+	{color: #217dff !important;}
+
+	.post-author-info-title a:hover
+	{color: #333333 !important;}
+
+	button,
+	input[type="reset"],
+	input[type="submit"],
+	input[type="button"],
+	.button {
+		font-family: Open Sans;
+		font-weight: 700;
+	}
+
+	.btn-normal button,
+	.btn-normal input[type="reset"],
+	.btn-normal input[type="submit"],
+	.btn-normal input[type="button"],
+	.button-normal,
+	.btn-normal .project-link,
+	.btn-normal .search-button,
+	.btn-normal .wc-forward,
+	.search-r .post-indication {
+		background-color: #217dff;
+		color: #ffffff;
+	}
+
+	.btn-ghost button,
+	.btn-ghost input[type="reset"],
+	.btn-ghost input[type="submit"],
+	.btn-ghost input[type="button"],
+	.button-ghost,
+	.btn-ghost .project-link,
+	.btn-ghost .search-button,
+	.btn-ghost .wc-forward {
+		box-shadow:inset 0 0 0 2px #217dff;
+		color: #ffffff;
+	}
+
+	.btn-3d button,
+	.btn-3d input[type="reset"],
+	.btn-3d input[type="submit"],
+	.btn-3d input[type="button"],
+	.button-3d,
+	.btn-3d .project-link,
+	.btn-3d .search-button,
+	.btn-3d .wc-forward {
+		background-color: #217dff;
+		box-shadow: 0 4px rgb(13,105,235);
+		color: #ffffff;
+	}
+
+	.btn-ghost .wc-forward {color: #ffffff !important;}
+
+	.btn-ghost button:hover,
+	.btn-ghost input[type="reset"]:hover,
+	.btn-ghost input[type="submit"]:hover,
+	.btn-ghost input[type="button"]:hover,
+	.animate-false.button-ghost:hover,
+	.btn-ghost .project-link:hover,
+	.btn-ghost .search-button:hover,
+	.btn-ghost .wc-forward:hover {
+		background-color: #217dff;
+	}
+
+	.nz-portfolio-filter .filter:hover,
+	.nz-portfolio-filter .filter.active {
+		border-color:#217dff !important;
+		background-color: #217dff !important;
+	}
+
+	.btn-3d button:hover,
+	.btn-3d input[type="reset"]:hover,
+	.btn-3d input[type="submit"]:hover,
+	.btn-3d input[type="button"]:hover,
+	.button-3d.animate-false:hover,
+	.btn-3d .project-link:hover,
+	.btn-3d .search-button:hover,
+	.btn-3d .wc-forward:hover
+	{box-shadow: 0 2px rgb(13,105,235);}
+
+	.nz-mailchimp input[type="submit"]:hover
+	{background-color:rgb(13,105,235);}
+
+	.ninzio-navigation li a:hover,
+	.ninzio-navigation li span.current,
+	.woocommerce-pagination li a:hover,
+	.woocommerce-pagination li span.current {
+		background-color: #217dff;
+		box-shadow: inset 0 0 0 1px #217dff;
+	}
+
+	.woocommerce .product .onsale:before {
+		border-color: #217dff transparent transparent transparent;
+	}
+
+	.woocommerce .product .onsale:after {
+		border-color: transparent #217dff transparent transparent;
+	}
+
+/*  TYPOGRAPHY
+/*====================================================================*/
+	
+	body, button, input, pre, code, kbd, samp, dt {
+		font-size: 17px;
+		line-height: 22px;
+		font-family:Lato;
+		color: #44525f;
+	}
+
+	textarea {
+		color: #44525f;
+	}
+
+	h1,h2,h3,h4,h5,h6 {
+		font-family:Lato;
+		color: #333333;
+		text-transform: none;
+	}
+
+	h1 {font-size: 24px; line-height: 34px;}
+	h2 {font-size: 22px; line-height: 32px;}
+	h3 {font-size: 20px; line-height: 30px;}
+	h4 {font-size: 18px; line-height: 28px;}
+	h5 {font-size: 16px; line-height: 26px;}
+	h6 {font-size: 14px; line-height: 24px;}
+
+/*  HEADER
+/*====================================================================*/
+
+	.mob-header {background-color: #ffffff;}
+	.mob-header .logo-toggle {height: 90px;}
+
+	.mob-header .menu-toggle span,
+	.mob-header .sidebar-toggle span
+	{background-color: #1e2229;}
+
+	.mob-menu li a,
+	.mob-ls-true .ls li a {
+		color: #ffffff;
+		background-color: #1e2229;
+		text-transform: uppercase;
+		font-weight: 400;
+		font-size: 14px;
+		line-height: 24px;
+		font-family: Open Sans;
+		border-bottom: 1px solid rgba(255,255,255,0.1);
+	}
+
+	.mob-ls-true .ls li a {
+		border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+	}
+
+	.mob-menu ul ul > li > a {
+		text-transform: uppercase;
+		font-weight: 400;
+		font-size: 13px;
+		line-height: 22px;
+		font-family: Open Sans;
+	}
+	
+	.mob-menu li a:hover,
+	.mob-ls-true .ls li a:hover {
+		color: #ffffff;
+		background-color: #1a1d23;
+	}
+
+	.mob-int-true .mob-menu ul li > a > .di,
+	.mob-ls-true .ls .lang_sel_sel:before {
+		background-color: rgba(255,255,255,0.1);
+	}
+
+	.mob-search-true .search {
+		background-color: #1e2229;
+	}
+
+	.mob-search-true .search,
+	.mob-search-true .search .icon-search2 {
+		color: #ffffff;
+	}
+
+	.mob-search-true .search input[type="text"] {
+		border-color: rgba(255,255,255,0.1);
+		color: #ffffff;
+	}
+
+	.mob-search-true .search input[type="text"]:focus {
+		background-color: #1a1d23;
+	}
+
+/*  WIDGET AREAS
+/*====================================================================*/
+
+	.widget_title,
+	.widget_rss .widget_title a
+	{color: #333333;}
+
+	.sidebar:not(.single-details) a
+	{color: #44525f;}
+
+	.sidebar:not(.single-details) a:hover,
+	.widget_nav_menu ul li a:hover,
+	.widget_rss a:hover,
+	.widget_nz_recent_entries a:hover,
+	.widget_recent_entries a:hover,
+	.widget_recent_comments a:hover,
+	.widget_twitter ul li a:hover,
+	.widget_categories ul li a:hover,
+	.widget_pages ul li a:hover,
+	.widget_archive ul li a:hover,
+	.widget_mailchimp #mc-embedded-subscribe:hover + .icon-plus,
+	.widget_search #searchsubmit:hover + .icon-search2,
+	.widget_product_search form:hover:after
+	{color: #217dff;}
+
+	.widget_icl_lang_sel_widget li a:hover 
+	{color: #217dff !important;}
+
+	.widget_icl_lang_sel_widget a
+	{color: #44525f !important;}
+
+	.widget_categories ul li a:before,
+	.widget_pages ul li a:before,
+	.widget_archive ul li a:before,
+	.widget_product_categories ul li a:before,
+	.widget_layered_nav ul li a:before,
+	.widget_layered_nav_filters ul li a:before
+	{background-color: rgba(68,82,95,0.5);}
+
+	.widget_calendar td#today 
+	{background-color:rgba(68,82,95,0.1);}
+
+	.widget_twitter ul li:before 
+	{color: rgba(68,82,95,0.3);}
+
+	.main-widget-area 
+	{background-color: rgba(33,43,58,0.98);}
+	
+	.ps-container .ps-scrollbar-y 
+	{background-color: rgba(168,173,179,0.6);}
+	.ps-container .ps-scrollbar-y-rail:hover,
+	.ps-container .ps-scrollbar-y-rail.hover,
+	.ps-container .ps-scrollbar-y-rail.in-scrolling
+	{background-color: rgba(168,173,179,0.4);}
+	.ps-container .ps-scrollbar-y-rail:hover .ps-scrollbar-y,
+	.ps-container .ps-scrollbar-y-rail.hover .ps-scrollbar-y
+	{background-color: rgba(168,173,179,0.7);}
+
+	.main-widget-area .widget_title {
+		color: #5573d2;
+	}
+
+	.sidebar-close span {
+		background-color:#a8adb3;
+	}
+
+	.main-widget-area .widget_nav_menu ul li a {
+		border-bottom-color: rgba(168,173,179,0.3);
+	}
+
+	.main-widget-area .widget_nav_menu ul.menu > li:first-child > a {
+		border-top-color: rgba(168,173,179,0.3);
+	}
+
+	.main-widget-area .widget_icl_lang_sel_widget a 
+	{color: #a8adb3 !important;}
+
+	.main-widget-area .widget_rss .widget_title a 
+	{color: #5573d2;}
+
+	.main-widget-area,
+	.main-widget-area a
+	{color: #a8adb3;}
+
+	.main-widget-area a:hover,
+	.main-widget-area .widget_nav_menu ul li a:hover,
+	.main-widget-area .widget_rss a:hover,
+	.main-widget-area .widget_nz_recent_entries a:hover,
+	.main-widget-area .widget_recent_entries a:hover,
+	.main-widget-area .widget_recent_comments a:hover,
+	.main-widget-area .widget_twitter ul li a:hover,
+	.main-widget-area .widget_categories ul li a:hover,
+	.main-widget-area .widget_pages ul li a:hover,
+	.main-widget-area .widget_archive ul li a:hover,
+	.main-widget-area .widget_mailchimp #mc-embedded-subscribe:hover + .icon-plus,
+	.main-widget-area .widget_search .icon-search2:hover,
+	.main-widget-area .widget_search #searchsubmit:hover + .icon-search,
+	.main-widget-area .widget_product_search form:hover:after,
+	.main-widget-area .woocommerce .star-rating
+	{color: #000528;}
+
+	.main-widget-area .widget_icl_lang_sel_widget li a:hover 
+	{color: #000528 !important;}
+
+	.main-widget-area .widget_icl_lang_sel_widget a
+	{color: #a8adb3 !important;}
+
+	.main-widget-area .widget_tag_cloud .tagcloud a,
+	.main-widget-area .widget_product_tag_cloud .tagcloud a {
+		color: #a8adb3 !important;
+		background-color:rgba(168,173,179,0.1);
+	}
+
+	.main-widget-area .widget_tag_cloud .tagcloud a:hover,
+	.main-widget-area .widget_product_tag_cloud .tagcloud a:hover {
+		color: #000528 !important;
+		background-color:rgba(168,173,179,0.3);
+	}
+
+	.main-widget-area textarea,
+	.main-widget-area select,
+	.main-widget-area input[type="date"],
+	.main-widget-area input[type="datetime"],
+	.main-widget-area input[type="datetime-local"],
+	.main-widget-area input[type="email"],
+	.main-widget-area input[type="month"],
+	.main-widget-area input[type="number"],
+	.main-widget-area input[type="password"],
+	.main-widget-area input[type="search"],
+	.main-widget-area input[type="tel"],
+	.main-widget-area input[type="text"],
+	.main-widget-area input[type="time"],
+	.main-widget-area input[type="url"],
+	.main-widget-area input[type="week"],
+	.main-widget-area .widget_icl_lang_sel_widget > div > ul > li:first-child,
+	.main-widget-area .widget_price_filter .price_slider_amount .price_label {
+		border-color: rgba(168,173,179,0.3);
+		color: #a8adb3;
+	}
+
+	.main-widget-area textarea:focus,
+	.main-widget-area select:focus,
+	.main-widget-area input[type="date"]:focus,
+	.main-widget-area input[type="datetime"]:focus,
+	.main-widget-area input[type="datetime-local"]:focus,
+	.main-widget-area input[type="email"]:focus,
+	.main-widget-area input[type="month"]:focus,
+	.main-widget-area input[type="number"]:focus,
+	.main-widget-area input[type="password"]:focus,
+	.main-widget-area input[type="search"]:focus,
+	.main-widget-area input[type="tel"]:focus,
+	.main-widget-area input[type="text"]:focus,
+	.main-widget-area input[type="time"]:focus,
+	.main-widget-area input[type="url"]:focus,
+	.main-widget-area input[type="week"]:focus
+	{border-color: #a8adb3;}
+
+	.main-widget-area .widget_categories ul li a:before,
+	.main-widget-area .widget_pages ul li a:before,
+	.main-widget-area .widget_archive ul li a:before
+	{background-color: rgba(168,173,179,0.5);}
+
+	.main-widget-area .widget_calendar th:first-child 
+	{border-left-color:rgba(168,173,179,0.3);}
+	.main-widget-area .widget_calendar th:last-child 
+	{border-right-color:rgba(168,173,179,0.3);}
+		
+	.main-widget-area .widget_calendar td,
+	.main-widget-area .widget_calendar td#prev,
+	.main-widget-area .widget_calendar td#next,
+	.main-widget-area .widget_calendar caption,
+	.main-widget-area .widget_nz_recent_entries .post-date,
+	.main-widget-area .widget_tag_cloud .tagcloud a,
+	.main-widget-area .widget_twitter ul li:before,
+	.main-widget-area .widget_shopping_cart .cart_list > li,
+	.main-widget-area .widget_products .product_list_widget > li,
+	.main-widget-area .widget_recently_viewed_products .product_list_widget > li,
+	.main-widget-area .widget_recent_reviews .product_list_widget > li,
+	.main-widget-area .widget_top_rated_products .product_list_widget > li
+	{border-color: rgba(168,173,179,0.2);}
+
+	.main-widget-area .widget_calendar td#today 
+	{background-color:rgba(0,5,40,0.1);}
+
+	.main-widget-area .widget_rss ul li,
+	.main-widget-area .widget_nz_recent_entries ul li,
+	.main-widget-area .widget_recent_entries ul li,
+	.main-widget-area .widget_recent_comments ul li,
+	.main-widget-area .widget_twitter ul li 
+	{border-bottom-color: rgba(168,173,179,0.3);}
+
+	.main-widget-area .widget_twitter ul li:before,
+	.main-widget-area .widget_nz_recent_entries .post-date
+	{color: rgba(168,173,179,0.5);}
+
+	.main-widget-area .widget_facebook .fb-like-box,
+	.main-widget-area .widget_facebook .fb-like-box span,
+	.main-widget-area .widget_facebook .fb-like-box span iframe
+	{background-color: #212b3a;}
+
+	.main-widget-area .widget_recent_reviews .star-rating:before,
+	.main-widget-area .widget_top_rated_products .star-rating:before 
+	{color: rgba(168,173,179,0.5);}
+
+	.footer {
+		background-color: #0893da;
+		color: #d5dbde;
+	}
+
+	.footer .footer-content {
+		border-top:1px solid #007bb9;
+	}
+
+	.footer .social-links a,
+	.footer .footer-menu ul li:after
+	{color: rgba(213,219,222,0.5) !important;}
+
+	.footer .footer-menu ul li a
+	{color: #d5dbde !important;}
+
+	.footer .footer-menu a:hover
+	{color:#5573d2 !important;}
+
+	.footer .social-links a {box-shadow:inset 0 0 0 2px rgba(213,219,222,0.2);}
+	.footer .social-links a:hover {box-shadow:inset 0 0 0 40px #5573d2;}
+
+	.footer-widget-area 
+	{background-color: #0893da;}
+
+	.footer-widget-area .widget_title {
+		color: #ffffff;
+	}
+
+	.footer-widget-area .widget_nav_menu ul li a {
+		border-bottom-color: rgba(125,131,142,0.3);
+	}
+
+	.footer-widget-area .widget_nav_menu ul.menu > li:first-child > a {
+		border-top-color: rgba(125,131,142,0.3);
+	}
+
+	.footer-widget-area .widget_rss .widget_title a 
+	{color: #ffffff;}
+
+	.footer-widget-area,
+	.footer-widget-area a:not(.button)
+	{color: #7d838e;}
+
+	.footer-widget-area a:not(.button):hover,
+	.footer-widget-area .widget_nav_menu ul li a:hover 
+	{color: #217dff;}
+
+	.footer-widget-area .widget_rss a:hover,
+	.footer-widget-area .widget_nz_recent_entries a:hover,
+	.footer-widget-area .widget_recent_entries a:hover,
+	.footer-widget-area .widget_recent_comments a:hover,
+	.footer-widget-area .widget_twitter ul li a:hover,
+	.footer-widget-area .widget_categories ul li a:hover,
+	.footer-widget-area .widget_pages ul li a:hover,
+	.footer-widget-area .widget_archive ul li a:hover,
+	.footer-widget-area .widget_mailchimp #mc-embedded-subscribe:hover + .icon-plus,
+	.footer-widget-area .widget_search .icon-search2:hover,
+	.footer-widget-area .widget_search #searchsubmit:hover + .icon-search,
+	.footer-widget-area .widget_product_search form:hover:after,
+	.footer-widget-area .woocommerce .star-rating
+	{color: #217dff;}
+
+	.footer-widget-area .widget_icl_lang_sel_widget li a:hover 
+	{color: #217dff !important;}
+
+	.footer-widget-area .widget_icl_lang_sel_widget a
+	{color: #7d838e !important;}
+
+	.footer-widget-area .widget_tag_cloud .tagcloud a,
+	.footer-widget-area .widget_product_tag_cloud .tagcloud a {
+		color: #7d838e !important;
+		background-color:rgba(168,173,179,0.1);
+	}
+
+	.footer-widget-area .widget_tag_cloud .tagcloud a:hover,
+	.footer-widget-area .widget_product_tag_cloud .tagcloud a:hover {
+		color: #217dff !important;
+		background-color:rgba(125,131,142,0.3);
+	}
+
+	.footer-widget-area textarea,
+	.footer-widget-area select,
+	.footer-widget-area input[type="date"],
+	.footer-widget-area input[type="datetime"],
+	.footer-widget-area input[type="datetime-local"],
+	.footer-widget-area input[type="email"],
+	.footer-widget-area input[type="month"],
+	.footer-widget-area input[type="number"],
+	.footer-widget-area input[type="password"],
+	.footer-widget-area input[type="search"],
+	.footer-widget-area input[type="tel"],
+	.footer-widget-area input[type="text"],
+	.footer-widget-area input[type="time"],
+	.footer-widget-area input[type="url"],
+	.footer-widget-area input[type="week"],
+	.footer-widget-area .widget_icl_lang_sel_widget > div > ul > li:first-child {
+		border-color: rgba(125,131,142,0.3);
+		color: #7d838e;
+	}
+
+	.footer-widget-area textarea:focus,
+	.footer-widget-area select:focus,
+	.footer-widget-area input[type="date"]:focus,
+	.footer-widget-area input[type="datetime"]:focus,
+	.footer-widget-area input[type="datetime-local"]:focus,
+	.footer-widget-area input[type="email"]:focus,
+	.footer-widget-area input[type="month"]:focus,
+	.footer-widget-area input[type="number"]:focus,
+	.footer-widget-area input[type="password"]:focus,
+	.footer-widget-area input[type="search"]:focus,
+	.footer-widget-area input[type="tel"]:focus,
+	.footer-widget-area input[type="text"]:focus,
+	.footer-widget-area input[type="time"]:focus,
+	.footer-widget-area input[type="url"]:focus,
+	.footer-widget-area input[type="week"]:focus
+	{border-color: #7d838e;}
+
+	.footer-widget-area .widget_categories ul li a:before,
+	.footer-widget-area .widget_pages ul li a:before,
+	.footer-widget-area .widget_archive ul li a:before
+	{background-color: rgba(125,131,142,0.5);}
+
+	.footer-widget-area .widget_calendar th:first-child 
+	{border-left-color:rgba(125,131,142,0.3);}
+	.footer-widget-area .widget_calendar th:last-child 
+	{border-right-color:rgba(125,131,142,0.3);}
+		
+	.footer-widget-area .widget_calendar td,
+	.footer-widget-area .widget_calendar td#prev,
+	.footer-widget-area .widget_calendar td#next,
+	.footer-widget-area .widget_calendar caption,
+	.footer-widget-area .widget_nz_recent_entries .post-date,
+	.footer-widget-area .widget_tag_cloud .tagcloud a,
+	.footer-widget-area .widget_twitter ul li:before,
+	.footer-widget-area .widget_shopping_cart .cart_list > li,
+	.footer-widget-area .widget_products .product_list_widget > li,
+	.footer-widget-area .widget_recently_viewed_products .product_list_widget > li,
+	.footer-widget-area .widget_recent_reviews .product_list_widget > li,
+	.footer-widget-area .widget_top_rated_products .product_list_widget > li
+	{border-color: rgba(125,131,142,0.3);}
+
+	.footer-widget-area .widget_calendar td#today 
+	{background-color:rgba(33,125,255,0.1);}
+
+	.footer-widget-area .widget_rss ul li,
+	.footer-widget-area .widget_nz_recent_entries ul li,
+	.footer-widget-area .widget_recent_entries ul li,
+	.footer-widget-area .widget_recent_comments ul li,
+	.footer-widget-area .widget_twitter ul li 
+	{border-bottom-color: rgba(125,131,142,0.3);}
+
+	.footer-widget-area .widget_twitter ul li:before 
+	{color: rgba(125,131,142,0.3);}
+
+	.footer-widget-area .widget_facebook .fb-like-box,
+	.footer-widget-area .widget_facebook .fb-like-box span,
+	.footer-widget-area .widget_facebook .fb-like-box span iframe
+	{background-color: #0893da;}
+
+	.footer-widget-area .widget_recent_reviews .star-rating:before,
+	.footer-widget-area .widget_top_rated_products .star-rating:before 
+	{color: rgba(125,131,142,0.3);}
+
+/* RESPONSIVE
+/*====================================================================*/
+
+			@media only screen and (max-width: 320px) {
+			                    #home-slider2-text{
+    display:none;
+}
+#home-slider2-features{
+    display:none;
+}
+
+#ninzio-layer-65-5{
+    display:none;
+}
+.slider-canvas.container .layer-wrap > a {
+font-size: 40px; position:relative;top:-150px;
+}                		}
+	
+			@media only screen and (min-width: 321px) and (max-width: 480px) {
+			                    #home-slider2-text{
+    display:none;
+}
+#home-slider2-features{
+    display:none;
+}
+
+#ninzio-layer-65-5{
+    display:none;
+}
+.slider-canvas.container .layer-wrap > a {
+font-size: 40px; position:relative;top:-150px;
+}                		}
+	
+			@media only screen and (min-width: 481px) and (max-width: 768px) {
+			                    #home-slider2-text{
+    display:none;
+}
+#home-slider2-features{
+    display:none;
+}
+
+#ninzio-layer-65-5{
+    display:none;
+}
+.slider-canvas.container .layer-wrap > a {
+font-size: 40px; position:relative;top:-150px;
+}                		}
+	
+	@media only screen and (min-width: 768px)  {
+
+		.nz-row .col6 .nz-tabs.vertical .tab.active,
+		.nz-row .col7 .nz-tabs.vertical .tab.active,
+		.nz-row .col8 .nz-tabs.vertical .tabset .tab.active,
+		.nz-row .col9 .nz-tabs.vertical .tabset .tab.active,
+		.nz-row .col10 .nz-tabs.vertical .tabset .tab.active,
+		.nz-row .col11 .nz-tabs.vertical .tabset .tab.active,
+		.nz-row .col12 .nz-tabs.vertical .tabset .tab.active {
+			border-left-color:#217dff !important;
+		}
+
+	}
+
+			@media only screen and (min-width: 769px) and (max-width: 1024px) {
+			                    #home-slider2-text{
+    display:none;
+}
+#home-slider2-features{
+    display:none;
+}
+
+#ninzio-layer-65-5{
+    display:none;
+}
+.slider-canvas.container .layer-wrap > a {
+font-size: 40px; position:relative;top:-150px;
+}                		}
+	
+	@media only screen and (max-width:1024px)  {
+
+		.mob-header + .desk + .rich-header .parallax-container {
+			-webkit-transform:translateY(-36px);
+			-moz-transform:translateY(-36px);
+			transform:translateY(-36px);
+		}
+
+	}
+	
+	@media only screen and (min-width:1025px)  {
+
+		/*STATIC
+		===========*/
+
+			.desk .header-top {background-color:rgba(30,50,78,1);}
+			.desk-slogan {color: #ffffff;}
+			
+			.desk .social-links a,
+			.desk .ls a {
+				color: #999999 !important;
+			}
+
+			.desk .social-links a,
+			.desk .ls > div > ul > li > a,
+			.desk .ls > div.lang_sel_list_vertical > ul > li:last-child > a,
+			.desk .ls > div.lang_sel_list_horizontal > ul > li:last-child > a {
+				border-color: rgba(153,153,153,0.1) !important;
+			}
+
+			.desk .ls a {
+				font-size: 17px !important;
+				font-family:Lato;
+			}
+
+			.desk .ls ul ul a {
+				border-bottom-color: rgba(153,153,153,0.1) !important;
+				border-left-color: rgba(153,153,153,0.1) !important;
+				border-right-color: rgba(153,153,153,0.1) !important;
+			}
+
+			.desk .ls ul ul li:first-child a {
+				border-top-color: rgba(153,153,153,0.1) !important;
+			}
+
+							.desk .ls ul ul a,
+				.desk #lang_sel_click .lang_sel_sel {background-color:rgba(30,50,78,1) !important;}
+			
+			.desk .ls li:hover > a,
+			.desk #lang_sel_click li:hover > .lang_sel_sel {
+				color: #777777 !important;
+				background-color:#f9f9f9 !important;
+			}
+
+			.desk .ls ul ul {width: 150px !important;}
+
+			.desk {height: 60px;}
+			.stuck-false.desk.top-true {height: 100px;}
+
+			.desk .search {
+				top:60px;
+				background-color: #ffffff;
+			}
+
+			.desk .search form {border-color:#eeeeee;}
+
+			.desk .search input[type="text"] {border-color: #eeeeee;}
+			.desk .search input[type="text"]:focus {background-color: rgba(153,153,153,0.05);}
+			.desk .search span:before,.desk .search input[type="text"] {color:#999999;}
+
+			.desk .header-content {
+				background-color: rgba(255,255,255,1.00);
+				height: 60px;
+			}
+
+			.desk:not(.stuck-true) + .rich-header .parallax-container {
+				-webkit-transform:translateY(-24px);
+				-moz-transform:translateY(-24px);
+				transform:translateY(-24px);
+			}
+
+			.desk.top-true:not(.stuck-true) + .rich-header .parallax-container {
+				-webkit-transform:translateY(-40px);
+				-moz-transform:translateY(-40px);
+				transform:translateY(-40px);
+			}
+
+			.desk-menu > ul > li,
+			.desk .cart-toggle {
+				line-height: 60px;
+				height: 60px;
+			}
+
+			.desk-menu > ul > li > a,
+			.desk .cart-toggle .cart-contents {
+				color: #000000;
+				text-transform: none;
+				font-weight: 400;
+				font-size: 14px;
+				font-family: Open Sans;
+				padding-right:15px;
+				padding-left:15px;
+			}
+
+			.sidebar-toggle span {background-color: #000000;}
+
+			.desk-menu > ul > li:hover > a,
+			.desk-menu > ul > li.one-page-active > a,
+			.desk-menu > ul > li.current-menu-item > a,
+			.desk-menu > ul > li.current-menu-parent > a,
+			.desk-menu > ul > li.current-menu-ancestor > a
+			{color: #ffffff;}
+
+			.desk-di-true .desk-menu > ul > li > a:not(:only-child) {
+				padding-right:30px;
+				padding-left:15px;
+			}
+
+			.desk-menu > ul > li > a > .di {right: 13px;}
+			.desk-menu > ul > li {margin-right:3px;}
+
+			.desk .cart-toggle .cart-contents,
+			.desk .search-toggle 
+			{margin-left:3px;}
+
+			.desk .search-toggle 
+			{color: #000000;}
+
+			.desk.effect-underline .desk-menu > ul > li > a:after,
+			.desk.effect-fill .desk-menu > ul > li:hover,
+			.desk.effect-fill .desk-menu > ul > li.one-page-active,
+			.desk.effect-fill .desk-menu > ul > li.current-menu-item,
+			.desk.effect-fill .desk-menu > ul > li.current-menu-parent,
+			.desk.effect-fill .desk-menu > ul > li.current-menu-ancestor,
+			.desk.effect-fill-boxed .desk-menu > ul > li:hover > a,
+			.desk.effect-fill-boxed .desk-menu > ul > li.one-page-active > a,
+			.desk.effect-fill-boxed .desk-menu > ul > li.current-menu-item > a,
+			.desk.effect-fill-boxed .desk-menu > ul > li.current-menu-parent > a,
+			.desk.effect-fill-boxed .desk-menu > ul > li.current-menu-ancestor > a,
+			.desk.effect-line .desk-menu > ul > li > a:after
+			{background-color: #0c71ff;}
+
+			.desk.effect-outline .desk-menu > ul > li > a:after 
+			{border-color: #0c71ff;}
+
+			.desk-menu > ul > li > .sub-menu,
+			.desk .cart-dropdown 
+			{top:60px;}
+
+			.desk-menu .sub-menu li {line-height: 22px;}
+
+			.desk-menu .sub-menu li > a {
+				color: #999999;
+				background-color: #ffffff;
+				border-color:#eeeeee;
+				text-transform: none;
+				font-weight: 400;
+				font-size: 13px;
+				font-family: Open Sans;
+				line-height: 22px;
+			}
+
+			.desk-menu > ul > .megamenu > ul {
+				border-color:#eeeeee;
+				background-color: #ffffff;
+			}
+
+			.desk-menu .megamenu .sub-menu li:hover > a {
+				color: #999999;
+				background-color: #ffffff;
+			}
+
+			.desk-menu .sub-menu li:hover > a,
+			.desk-menu .megamenu .sub-menu li > a:hover {
+				color: #777777;
+				background-color: #f9f9f9;
+			}
+
+			.desk-menu > ul > .megamenu > ul > li 
+			{border-right-color: #eeeeee;}
+
+			.desk-menu .megamenu > .sub-menu > li:last-child > a 
+			{border-bottom-color:#eeeeee !important;}
+
+			.desk-menu .megamenu > .sub-menu > li > a {
+				text-transform: none;
+				font-weight: 400;
+				color:#999999			}
+
+			.desk-menu .megamenu > .sub-menu .sub-menu > li > a {
+				text-transform: none;
+				font-weight: 400;
+			}
+
+							.desk .sub-menu > li:first-child,
+				.desk .search,
+				.desk-menu .megamenu > .sub-menu,
+				.desk .cart-dropdown {
+					border-top:2px solid #78c620;
+				}
+
+				.desk .cart-dropdown {
+					border-top:2px solid #78c620 !important;
+				}
+
+				.desk .sub-menu > li:first-child > a,
+				.desk .search form,
+				.desk .cart-dropdown .widget_shopping_cart
+				{border-top: none !important;}
+
+				.desk-menu > ul > .megamenu > ul:after,
+				.desk-menu > ul > .megamenu > ul:before {
+					background-color: #78c620;
+				}
+			
+			.desk .cart-dropdown {
+				background-color: #ffffff;
+				color: #999999;
+				font-weight: 400;
+				font-size: 13px;
+				font-family: Open Sans;
+				line-height: 22px;
+			}
+
+			.desk .cart-dropdown .widget_shopping_cart {
+				border-color:#eeeeee;
+			}
+
+			.desk .cart-dropdown .widget_shopping_cart .cart_list > li:not(.empty) {
+				border-bottom-color:#eeeeee;
+			}
+
+			.desk .cart-dropdown .widget_shopping_cart .cart_list > li > a {
+				color: #999999;
+			}
+
+		/*STUCKED
+		===========*/
+
+			.stuck-true .header-top {background-color:rgba(30,50,78,1);}
+			.stuck-true .desk-slogan {color: #ffffff;}
+			
+			.stuck-true .social-links a,
+			.stuck-true .ls a {
+				color: #999999 !important;
+			}
+
+			.stuck-true .ls a:hover {color: #777777 !important;}
+
+			.stuck-true .social-links a,
+			.stuck-true .ls > div > ul > li > a,
+			.stuck-true .ls > div.lang_sel_list_vertical > ul > li:last-child > a,
+			.stuck-true .ls > div.lang_sel_list_horizontal > ul > li:last-child > a {
+				border-color: rgba(153,153,153,0.1) !important;
+			}
+			.stuck-true .ls ul ul a {
+				border-bottom-color: rgba(153,153,153,0.1) !important;
+				border-left-color: rgba(153,153,153,0.1) !important;
+				border-right-color: rgba(153,153,153,0.1) !important;
+			}
+			.stuck-true .ls ul ul li:first-child a {
+				border-top-color: rgba(153,153,153,0.1) !important;
+			}
+							.stuck-true .ls ul ul a,
+				.stuck-true #lang_sel_click .lang_sel_sel {background-color:rgba(30,50,78,1) !important;}
+						.stuck-true .ls li:hover > a,
+			.stuck-true #lang_sel_click li:hover > .lang_sel_sel {
+				color: #777777 !important;
+				background-color:#f9f9f9 !important;
+			}
+			.stuck-true {height: 90px;}
+			.stuck-true.stuck-top-true {height: 130px;}
+
+			.stuck-true .search {
+				top:90px;
+				background-color: #ffffff;
+			}
+
+			.stuck-true .search form {border-color:#eeeeee;}
+
+			.stuck-true .search input[type="text"] {border-color: #eeeeee;}
+			.stuck-true .search input[type="text"]:focus {background-color: rgba(153,153,153,0.05);}
+			.stuck-true .search span:before,.stuck-true .search input[type="text"] {color:#999999;}
+
+			.stuck-true .header-content {
+				background-color: rgba(255,255,255,1.00);
+				height: 90px;
+			}
+
+			.stuck-true + .rich-header .page-title-content,
+			.stuck-true + .rich-header .nz-breadcrumbs {
+				margin-top:45px; 
+			}
+
+			.stuck-true .desk-menu > ul > li,
+			.stuck-true .cart-toggle {
+				line-height: 90px;
+				height: 90px;
+			}
+
+			.stuck-true .sidebar-toggle span {background-color: #000000;}
+
+			.stuck-true .desk-menu > ul > li > a,
+			.stuck-true .cart-toggle .cart-contents 
+			{color: #000000;}
+
+			.stuck-true .desk-menu > ul > li:hover > a,
+			.stuck-true .desk-menu > ul > li.one-page-active > a 
+			{color: #ffffff;}
+			
+			.stuck-true .search-toggle
+			{color: #000000;}
+			
+			.stuck-true.effect-underline .desk-menu > ul > li > a:after,
+			.stuck-true.effect-fill .desk-menu > ul > li:hover,
+			.stuck-true.effect-fill .desk-menu > ul > li.one-page-active,
+			.stuck-true.effect-fill .desk-menu > ul > li.current-menu-item,
+			.stuck-true.effect-fill .desk-menu > ul > li.current-menu-parent,
+			.stuck-true.effect-fill .desk-menu > ul > li.current-menu-ancestor,
+			.stuck-true.effect-fill-boxed .desk-menu > ul > li:hover > a,
+			.stuck-true.effect-fill-boxed .desk-menu > ul > li.one-page-active > a,
+			.stuck-true.effect-fill-boxed .desk-menu > ul > li.current-menu-item > a,
+			.stuck-true.effect-fill-boxed .desk-menu > ul > li.current-menu-parent > a,
+			.stuck-true.effect-fill-boxed .desk-menu > ul > li.current-menu-ancestor > a,
+			.stuck-true.effect-line .desk-menu > ul > li > a:after
+			{background-color: #0c71ff;}
+
+			.stuck-true.effect-outline .desk-menu > ul > li > a:after
+			{border-color: #0c71ff;}
+
+			.stuck-true .desk-menu > ul > li > .sub-menu,
+			.stuck-true .cart-dropdown 
+			{top:90px;}
+
+			.stuck-true .desk-menu .sub-menu li > a {
+				color: #999999;
+				background-color: #ffffff;
+				border-color:#eeeeee;
+			}
+
+			.stuck-true .desk-menu > ul > .megamenu > ul {
+				border-color:#eeeeee;
+				background-color: #ffffff;
+			}
+
+			.stuck-true .desk-menu .megamenu .sub-menu li:hover > a {
+				color: #999999;
+				background-color: #ffffff;
+			}
+
+			.stuck-true .desk-menu .sub-menu li:hover > a,
+			.stuck-true .desk-menu .megamenu .sub-menu li > a:hover {
+				color: #777777;
+				background-color: #f9f9f9;
+			}
+
+			.stuck-true .desk-menu > ul > .megamenu > ul > li 
+			{border-right-color: #eeeeee;}
+
+			.stuck-true .desk-menu .megamenu > .sub-menu > li:last-child > a 
+			{border-bottom-color:#eeeeee !important;}
+
+			.stuck-true .desk-menu .megamenu > .sub-menu > li > a {
+				color:#999999			}
+
+							.stuck-true .sub-menu > li:first-child,
+				.stuck-true .search,
+				.stuck-true .desk-menu .megamenu > .sub-menu,
+				.stuck-true .cart-dropdown {
+					border-top:2px solid #78c620;
+				}
+
+				.stuck-true .cart-dropdown {
+					border-top:2px solid #78c620 !important;
+				}
+
+				.stuck-true .sub-menu > li:first-child > a,
+				.stuck-true .search form,
+				.stuck-true .cart-dropdown .widget_shopping_cart
+				{border-top: none !important;}
+
+				.stuck-true .desk-menu > ul > .megamenu > ul:after,
+				.stuck-true .desk-menu > ul > .megamenu > ul:before {
+					background-color: #78c620;
+				}
+			
+			.stuck-true .cart-dropdown {
+				background-color: #ffffff;
+				color: #999999;
+			}
+
+			.stuck-true .cart-dropdown .widget_shopping_cart {
+				border-color:#eeeeee;
+			}
+
+			.stuck-true .cart-dropdown .widget_shopping_cart .cart_list > li:not(.empty) {border-bottom-color:#eeeeee;}
+			.stuck-true .cart-dropdown .widget_shopping_cart .cart_list > li > a {color: #999999;}
+
+			.blank-false .stuck-false + #ninzio-slider[data-autoheight="true"] {
+				height:calc(100% - 60px);
+				height: calc(100vh - 60px);
+			}
+			.blank-false .stuck-false + .admin-bar #ninzio-slider[data-autoheight="true"] {
+				height:calc(100% - 92px);
+			}
+
+			.blank-false .stuck-false.top-true + #ninzio-slider[data-autoheight="true"] {
+				height:calc(100% - 100px);
+				height: calc(100vh - 100px);
+			}
+			.blank-false .stuck-false.top-true + .admin-bar #ninzio-slider[data-autoheight="true"] {
+				height:calc(100% - 132px);
+			}
+
+		/*FIXED
+		===========*/
+
+			.fixed {height: 70px !important;}
+
+			.fixed .search {
+				top:70px;
+				background-color: #ffffff;
+			}
+
+			.fixed .search form {border-color:#eeeeee;}
+
+			.fixed .search input[type="text"] {border-color: #eeeeee;}
+			.fixed .search input[type="text"]:focus {background-color: rgba(153,153,153,0.05);}
+			.fixed .search span:before,.fixed .search input[type="text"] {color:#999999;}
+
+			.fixed .header-content {
+				background-color: rgba(0,);
+				height: 70px;
+			}
+
+			.fixed .desk-menu > ul > li,
+			.fixed .cart-toggle {
+				line-height: 70px;
+				height: 70px;
+			}
+
+			.fixed .desk-menu > ul > li > a,
+			.fixed .cart-toggle .cart-contents 
+			{color: #000000;}
+
+			.fixed .sidebar-toggle span {background-color: #000000;}
+
+			.fixed .desk-menu > ul > li:hover > a,
+			.fixed .desk-menu > ul > li.one-page-active > a
+			{color: #ffffff;}
+
+			.fixed .search-toggle
+			{color: #000000;}
+			
+			.fixed.effect-underline .desk-menu > ul > li > a:after,
+			.fixed.effect-fill .desk-menu > ul > li:hover,
+			.fixed.effect-fill .desk-menu > ul > li.one-page-active,
+			.fixed.effect-fill .desk-menu > ul > li.current-menu-item,
+			.fixed.effect-fill .desk-menu > ul > li.current-menu-parent,
+			.fixed.effect-fill .desk-menu > ul > li.current-menu-ancestor,
+			.fixed.effect-fill-boxed .desk-menu > ul > li:hover > a,
+			.fixed.effect-fill-boxed .desk-menu > ul > li.one-page-active > a,
+			.fixed.effect-fill-boxed .desk-menu > ul > li.current-menu-item > a,
+			.fixed.effect-fill-boxed .desk-menu > ul > li.current-menu-parent > a,
+			.fixed.effect-fill-boxed .desk-menu > ul > li.current-menu-ancestor > a,
+			.fixed.effect-line .desk-menu > ul > li > a:after
+			{background-color: #0c71ff;}
+
+			.fixed.effect-outline .desk-menu > ul > li > a:after
+			{border-color: #0c71ff;}
+
+			.fixed .desk-menu > ul > li > .sub-menu,
+			.fixed .cart-dropdown 
+			{top:70px;}
+
+			.fixed .desk-menu .sub-menu li > a {
+				color: #999999;
+				background-color: #ffffff;
+				border-bottom-color:#eeeeee;
+			}
+
+			.fixed .desk-menu > ul > .megamenu > ul {
+				border-color:#eeeeee;
+				background-color: #ffffff;
+			}
+
+			.fixed .desk-menu .megamenu .sub-menu li:hover > a {
+				color: #999999;
+				background-color: #ffffff;
+			}
+
+			.fixed .desk-menu .sub-menu li:hover > a,
+			.fixed .desk-menu .megamenu .sub-menu li > a:hover {
+				color: #777777;
+				background-color: #f9f9f9;
+			}
+
+			.fixed .desk-menu > ul > .megamenu > ul > li 
+			{border-right-color: #eeeeee;}
+
+			.fixed .desk-menu .megamenu > .sub-menu > li:last-child > a 
+			{border-bottom-color:#eeeeee !important;}
+
+			.fixed .desk-menu .megamenu > .sub-menu > li > a {
+				color:#999999			}
+
+							.fixed .sub-menu > li:first-child,
+				.fixed .search,
+				.fixed .desk-menu .megamenu > .sub-menu,
+				.fixed .cart-dropdown {
+					border-top:2px solid #78c620;
+				}
+
+				.fixed .cart-dropdown {
+					border-top:2px solid #78c620 !important;
+				}
+
+				.fixed .sub-menu > li:first-child > a,
+				.fixed .search form,
+				.fixed .cart-dropdown .widget_shopping_cart
+				{border-top: none !important;}
+
+				.fixed .desk-menu > ul > .megamenu > ul:after,
+				.fixed .desk-menu > ul > .megamenu > ul:before {
+					background-color: #78c620;
+				}
+			
+			.fixed .cart-dropdown {
+				background-color: #ffffff;
+				color: #999999;
+			}
+
+			.fixed .cart-dropdown .widget_shopping_cart {
+				border-color:#eeeeee;
+			}
+
+			.fixed .cart-dropdown .widget_shopping_cart .cart_list > li:not(.empty) {border-bottom-color:#eeeeee;}
+			.fixed .cart-dropdown .widget_shopping_cart .cart_list > li > a {color: #999999;}
+	
+	}
+
+</style>
+
+	
+	<!-- Added missing Easy pricing table premium CSS style sheet after it turned off for not activating it -->
+	<link rel="stylesheet" id="ept-font-awesome-css" href="/phpgrid.wpenginepowered.com/wp-content/plugins/easy-pricing-tables-premium/assets/pricing-tables/font-awesome/css/font-awesome.min.css" type="text/css" media="all"/>
+	<link rel="stylesheet" id="ept-foundation-css" href="/phpgrid.wpenginepowered.com/wp-content/plugins/easy-pricing-tables-premium/assets/ui/foundation/foundation.css" type="text/css" media="all"/>
+	<link rel="stylesheet" id="fancy-flat-table-style-css" href="/phpgrid.wpenginepowered.com/wp-content/plugins/easy-pricing-tables-premium/assets/pricing-tables/fancy-flat/pricingtable.min.css" type="text/css" media="all"/>
+
+	<!-- pg-site-assets -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+	<link rel="stylesheet" href="/assets/css/site.css?v=6">
+	<link rel="stylesheet" href="/assets/css/legacy.css?v=7">
+	<script defer src="/assets/js/site.js?v=8"></script>
+</head>
+<body class="wp-singular post-template-default single single-post postid-412 single-format-standard wp-theme-kapital wpb-js-composer js-comp-ver-4.5.3 vc_responsive">
+
+
+<!-- GTM Container placement set to manual -->
+<!-- Google Tag Manager (noscript) -->
+				<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54G52J6" height="0" width="0" style="display:none;visibility:hidden" aria-hidden="true"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- general wrap start -->
+<div id="gen-wrap">
+	<!-- wrap start -->
+	<div id="wrap" class="nz-wide">
+
+		<a class="skip-link" href="#pg-main">Skip to content</a>
+<!-- pg-site-header -->
+<header class="site-header">
+	<div class="site-header__inner">
+		<a class="brand" href="/" aria-label="phpGrid home">
+			<svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><rect x="8" y="8" width="7" height="7" rx="1.5"/><rect x="17" y="8" width="7" height="7" rx="1.5" opacity=".7"/><rect x="8" y="17" width="7" height="7" rx="1.5" opacity=".7"/><rect x="17" y="17" width="7" height="7" rx="1.5"/></svg>
+			<span>phpGrid</span>
+		</a>
+		<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+			<span class="sr-only">Menu</span>
+			<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+		</button>
+		<nav id="site-nav" class="site-nav" aria-label="Main navigation">
+			<ul class="site-nav__links">
+				<li><a href="/#features">Features</a></li>
+				<li class="has-menu">
+					<button class="site-nav__menu-btn" type="button" aria-expanded="false" aria-controls="nav-demos">
+						Demos
+						<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+					</button>
+					<ul id="nav-demos" class="site-nav__menu">
+						<li><a href="https://demo.phpcontrols.com/lib/phpGrid/examples/">Demo Explorer</a></li>
+						<li><a href="/example/">Examples &amp; tutorials</a></li>
+						<li><a href="https://www.loom.com/share/folder/6831fd6e97274cc6b7b36249b1fef156">Video tutorials</a></li>
+					</ul>
+				</li>
+				<li class="has-menu">
+					<button class="site-nav__menu-btn" type="button" aria-expanded="false" aria-controls="nav-docs">
+						Docs
+						<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+					</button>
+					<ul id="nav-docs" class="site-nav__menu">
+						<li><a href="/documentation/">Documentation</a></li>
+						<li><a href="/knowledgebase/knowledgebase.html">Knowledge Base</a></li>
+					</ul>
+				</li>
+				<li><a href="/#gallery">Gallery</a></li>
+				<li><a href="/contactus/">Contact</a></li>
+			</ul>
+			<div class="site-nav__cta">
+				<a class="nav-btn nav-btn--outline" href="https://github.com/phpcontrols/phpgrid-lite/releases/">Free Lite</a>
+				<a class="nav-btn nav-btn--primary" href="/download/index3b85.html?ref=nav">Download 7.7</a>
+			</div>
+		</nav>
+	</div>
+</header>
+<!-- /pg-site-header -->
+<div id="pg-main" tabindex="-1"></div>
+
+		<div class="blog-layout-wrap">
+	
+					<div class="container">
+				<section class='content nz-clearfix'>
+					<div class="single-post-top">
+						                    <nav class="nz-clearfix ninzio-nav-single">  
+              <a href="../set_col_dynalink/index.html" rel="prev"></a>  
+              <a href="../set_col_format/index.html" rel="next"></a>            </nav>
+            
+	<h2 class="post-title">set_col_edittype()</h2>
+
+<div class="post-meta nz-clearfix">
+	<div class="post-author">Posted by <a href="../../author/richard/index.html" title="View all posts by "></a></div>
+	<div class="post-category nz-clearfix"><a href="../../category/documentation/index.html" rel="category tag">Docs</a></div>
+	</div>					</div>
+					
+						<section class="main-content left">
+							<div class="blog-post">
+	
+		
+			<article data-grid="ninzio_01" class="post-412 post type-post status-publish format-standard hentry category-documentation tag-documentation tag-edit-type" id="post-412">
+			
+				<div class="post-inner">
+					<div class="post-wrap nz-clearfix">
+						        
+    <div class="post-body">
+
+	
+		
+					
+		
+									<div class="post-content nz-clearfix">
+					<ul>
+<li><strong>Parameter(s):</strong>
+<ul>
+<li>$<strong>col_name</strong>: Column name</li>
+<li>$<strong>ctrl_type</strong>: HTML control type. A list of valid controls are:
+<div></div>
+<ul>
+<li><strong>text</strong></li>
+<li><strong>textarea</strong></li>
+<li><strong>select</strong></li>
+<li><strong>checkbox</strong></li>
+<li><strong>password</strong></li>
+<li><strong>button</strong></li>
+<li><strong>autocomplete</strong> &#8211; <span style="color: red;">New!</span></li>
+</ul>
+<p>For <a href="https://dev.mysql.com/doc/refman/5.6/en/constraint-enum.html" rel="noopener" target="_blank">enum</a> type, use select as edit type and pass hard coded key:value pair as 3rd parameter </p>
+<div></div>
+</li>
+<li>$<strong>keyvalue_pair</strong>: This parameter is only required when the $ctrl_type is type &#8220;select&#8221; or &#8220;checkbox&#8221;. It essentially represents list of value key pairs in the dropdown. e.g. &#8220;1:San Francisco;2:Boston;3:NYC&#8221;. It is ignored if the control type is not &#8220;select&#8221;.*
+<p>&nbsp;<br />
+<strong>Hint: add &#8220;<strong>:;</strong>&#8221; (colon semicolon) to the front of the the key value pairs to add a blank dropdown option. Make sure there is no trailing semi-colon. </strong></p>
+<div></div>
+<p><strong>v4.2 Update:</strong><br />
+<div class="alert success"><div class="alert-message">You can now use values from a database lookup table to bind the dropdown. Simply pass SELECT statement for the $keyvalue_pair when the $ctrl_type is &#8220;select&#8221;. For example: SELECT key, value FROM FOO</div><span class="close-alert">X</span></div>
+</ul>
+<ul>
+<li>$<strong>multiple</strong>: This parameter is only used when control type is &#8220;select&#8221;. It indicates whether multiple items can be selected in the list of options. The values are passed and stored as a comma delimited string. e.g. &#8220;1,2,3&#8221;. For single value &#8220;select&#8221;, this is not required.</li>
+<li>$<strong>dataUrl</strong>: If your lookup table has more than 100 elements (a hard limit set in function), it is recommended to use this parameter. This option is valid only for elements of type &#8220;autocomplete&#8221; and should be the URL to get the AJAX data for the select element. The data is obtained via an AJAX call and should be a valid HTML select element with the desired options &lt;select&gt;&lt;option value=&#8217;1&#8242;&gt;One&lt;/option&gt;…&lt;/select&gt;. You can use option group. The AJAX request is called only once when the element is created. In the inline edit or the cell edit module it is called every time when you edit a new row or cell. In the form edit module only once. </li>
+</ul>
+</li>
+<li><strong>Description:</strong>
+<ul>
+<li>Set control of a specific column used for grid editing. It displays HTML input tag of different type accordingly e.g. &lt;input type=&#8221;text&#8221; /&gt;, &lt;input type=&#8221;textarea&#8221; /&gt;&lt;</li>
+</ul>
+</li>
+<li><strong>Remark:</strong>
+<ul>
+<li>Text and textarea are set automatically based on the database access library <a href="https://adodb.org/dokuwiki/doku.php?id=v5:dictionary:metatype#:~:text=Description,to%20allow%20cross%2Ddatabase%20compatibility.">ADOdb metatype</a> as the default edit control. Users do not need to understand how ADOdb works since phpGrid took care all the plumbing work internally. Isn&#8217;t that nice?</li>
+</ul>
+</li>
+<li><strong>Example:</strong></li>
+</ul>
+<div class="codecolorer-container php blackboard" style="overflow:auto;white-space:nowrap;width:95%;"><table cellspacing="0" cellpadding="0"><tbody><tr><td class="line-numbers"><div>1<br />2<br />3<br />4<br /></div></td><td><div class="php codecolorer"><span class="re0">$dg</span> <span class="sy0">-&gt;</span> <span class="me1">set_col_edittype</span><span class="br0">&#40;</span><span class="st0">&quot;officeCode&quot;</span><span class="sy0">,</span> <span class="st0">&quot;select&quot;</span><span class="sy0">,</span> <span class="st0">&quot;1:San Francisco;2:Boston;3:NYC&quot;</span><span class="sy0">,</span> <span class="kw4">false</span><span class="br0">&#41;</span><span class="sy0">;</span><br />
+<span class="re0">$dg</span> <span class="sy0">-&gt;</span> <span class="me1">set_col_edittype</span><span class="br0">&#40;</span><span class="st0">&quot;isActive&quot;</span><span class="sy0">,</span> <span class="st0">&quot;checkbox&quot;</span><span class="sy0">,</span> <span class="st0">&quot;1:0&quot;</span><span class="br0">&#41;</span><span class="sy0">;</span><br />
+<span class="co1">// bind dropdown menu to a lookup table</span><br />
+<span class="re0">$dg</span> <span class="sy0">-&gt;</span> <span class="me1">set_col_edittype</span><span class="br0">&#40;</span><span class="st0">&quot;officeCode&quot;</span><span class="sy0">,</span> <span class="st0">&quot;select&quot;</span><span class="sy0">,</span> <span class="st0">&quot;Select officeCode,city from offices&quot;</span><span class="sy0">,</span><span class="kw4">false</span><span class="br0">&#41;</span><span class="sy0">;</span></div></td></tr></tbody></table></div>
+<p>An example that uses <strong>$dataUrl</strong> to filter potentially large sets of data in select options.</p>
+<div class="codecolorer-container php blackboard" style="overflow:auto;white-space:nowrap;width:95%;"><table cellspacing="0" cellpadding="0"><tbody><tr><td class="line-numbers"><div>1<br />2<br />3<br /></div></td><td><div class="php codecolorer"><span class="re0">$dg</span> <span class="sy0">-&gt;</span> <span class="me1">set_col_edittype</span><span class="br0">&#40;</span><span class="st0">&quot;officeCode&quot;</span><span class="sy0">,</span> <span class="st0">&quot;autocomplete&quot;</span><span class="sy0">,</span> <br />
+&nbsp; &nbsp; <a href="http://www.php.net/array"><span class="kw3">array</span></a><span class="br0">&#40;</span><span class="st_h">'sql'</span> <span class="sy0">=&gt;</span> <span class="st_h">'Select officeCode,city from offices150k'</span><span class="sy0">,</span> <br />
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; <span class="st_h">'ajaxDataUrl'</span> <span class="sy0">=&gt;</span> <span class="st_h">'sample-select-dataUrl.php'</span><span class="br0">&#41;</span><span class="sy0">,</span> <span class="kw4">false</span><span class="br0">&#41;</span><span class="sy0">;</span></div></td></tr></tbody></table></div>
+<p>An example of &#8220;<strong>sample-select-dataUrl.php</strong>&#8221;</p>
+<div class="codecolorer-container php blackboard" style="overflow:auto;white-space:nowrap;width:95%;"><table cellspacing="0" cellpadding="0"><tbody><tr><td class="line-numbers"><div>1<br />2<br />3<br />4<br />5<br />6<br />7<br />8<br />9<br />10<br />11<br />12<br />13<br />14<br />15<br />16<br />17<br /></div></td><td><div class="php codecolorer"><span class="kw2">use</span> phpCtrl\C_DataGrid<span class="sy0">;</span><br />
+<span class="kw2">use</span> phpCtrl\C_DataBase<span class="sy0">;</span><br />
+<br />
+<span class="kw1">require_once</span><span class="br0">&#40;</span><span class="st0">&quot;../conf.php&quot;</span><span class="br0">&#41;</span><span class="sy0">;</span><br />
+<br />
+<span class="re0">$db</span> <span class="sy0">=</span> <span class="kw2">new</span> C_DataBase<span class="br0">&#40;</span>PHPGRID_DB_HOSTNAME<span class="sy0">,</span> PHPGRID_DB_USERNAME<span class="sy0">,</span> PHPGRID_DB_PASSWORD<span class="sy0">,</span> PHPGRID_DB_NAME<span class="sy0">,</span> PHPGRID_DB_TYPE<span class="sy0">,</span>PHPGRID_DB_CHARSET<span class="br0">&#41;</span><span class="sy0">;</span><br />
+<br />
+<span class="re0">$result</span> <span class="sy0">=</span> <span class="re0">$db</span><span class="sy0">-&gt;</span><span class="me1">select_limit</span><span class="br0">&#40;</span><span class="st0">&quot;Select officeCode, city from offices150k WHERE city like '%&quot;</span><span class="sy0">.</span> <span class="re0">$_GET</span><span class="br0">&#91;</span><span class="st_h">'q'</span><span class="br0">&#93;</span> <span class="sy0">.</span><span class="st0">&quot;%'&quot;</span><span class="sy0">,</span> <span class="nu0">10</span><span class="sy0">,</span> <span class="nu0">0</span><span class="br0">&#41;</span><span class="sy0">;</span><br />
+<br />
+<span class="re0">$options</span> <span class="sy0">=</span> <a href="http://www.php.net/array"><span class="kw3">array</span></a><span class="br0">&#40;</span><span class="br0">&#41;</span><span class="sy0">;</span><br />
+<span class="kw1">while</span><span class="br0">&#40;</span><span class="re0">$row</span> <span class="sy0">=</span> <span class="re0">$db</span><span class="sy0">-&gt;</span><span class="me1">fetch_array_assoc</span><span class="br0">&#40;</span><span class="re0">$result</span><span class="br0">&#41;</span><span class="br0">&#41;</span><br />
+<span class="br0">&#123;</span><br />
+&nbsp; &nbsp; <span class="re0">$options</span><span class="br0">&#91;</span><span class="br0">&#93;</span> <span class="sy0">=</span> <span class="br0">&#40;</span>object<span class="br0">&#41;</span><a href="http://www.php.net/array"><span class="kw3">array</span></a><span class="br0">&#40;</span><span class="st_h">'id'</span><span class="sy0">=&gt;</span><span class="re0">$row</span><span class="br0">&#91;</span><span class="st_h">'officeCode'</span><span class="br0">&#93;</span><span class="sy0">,</span> <span class="st_h">'text'</span><span class="sy0">=&gt;</span><span class="re0">$row</span><span class="br0">&#91;</span><span class="st_h">'city'</span><span class="br0">&#93;</span><span class="br0">&#41;</span><span class="sy0">;</span><br />
+<span class="br0">&#125;</span><br />
+<span class="re0">$select_options</span><span class="br0">&#91;</span><span class="st_h">'results'</span><span class="br0">&#93;</span> <span class="sy0">=</span> <span class="re0">$options</span><span class="sy0">;</span> <br />
+<br />
+<span class="kw1">echo</span> <a href="http://www.php.net/json_encode"><span class="kw3">json_encode</span></a><span class="br0">&#40;</span><span class="re0">$select_options</span><span class="br0">&#41;</span><span class="sy0">;</span></div></td></tr></tbody></table></div>
+<div class='rp4wp-related-posts'>
+<h3>Related Posts</h3>
+<ul>
+<li><div class='rp4wp-related-post-content'>
+<a href='../../example/set_col_edittype-2/index.html'>Grid Edit Types - Select, Checkbox, Textarea, Autocomplete, WYSIWYG, etc.</a><p>After enabling edit, set types of data grid edit controls with set_col_edittype() for any editable column.&hellip;</p></div>
+</li>
+<li><div class='rp4wp-related-post-content'>
+<a href='../set_col_default/index.html'>set_col_default()</a><p>Parameters: $col_name: column name $default: column default value Description: Set column default value This option is only&hellip;</p></div>
+</li>
+<li><div class='rp4wp-related-post-content'>
+<a href='../../example/row-level-permission-edit-condtion/index.html'>Row-level Edit Permission</a><p>Using actions column in the earlier example, it's now possible to specify row-level edit permission for&hellip;</p></div>
+</li>
+</ul>
+</div>				</div>
+					
+		
+		
+		
+					<div class="post-tags"><a href="../../tag/documentation/index.html" rel="tag">documentation</a><a href="../../tag/edit-type/index.html" rel="tag">edit type</a></div>
+		
+	
+</div>
+
+			<div class="post-social-share social-links nz-clearfix left">
+		    <a class="post-facebook-share icon-facebook5" target="_blank" href="http://www.facebook.com/sharer.php?u=https://phpgrid.com/documentation/set_col_edittype/&amp;t=set_col_edittype()"><span class="bubble">Share on Facebook</span><span class="text">share</span></a>
+			<a class="post-twitter-share icon-twitter4" target="_blank" href="http://twitter.com/home/?status=set_col_edittype()%20-%20https://phpgrid.com/documentation/set_col_edittype/"><span class="bubble">Tweet this!</span><span class="text">tweet</span></a>
+		    <a class="post-linkedin-share icon-linkedin" target="_blank" href="http://www.linkedin.com/shareArticle?mini=true&amp;title=set_col_edittype()&amp;url=https://phpgrid.com/documentation/set_col_edittype/"><span class="bubble">Share on LinkedIn</span><span class="text">share</span></a>
+		    <a class="post-google-share icon-googleplus6" target="_blank" href="https://plus.google.com/share?url=https://phpgrid.com/documentation/set_col_edittype/" onclick="javascript:window.open(this.href,'', 'menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=600');return false;"><span class="bubble">Share on Google+</span><span class="text">+1</span></a>
+		    <a class="post-pinterest-share icon-pinterest" target="_blank" href="http://pinterest.com/pin/create/button/?url=https://phpgrid.com/documentation/set_col_edittype/&amp;media="><span class="bubble">Share on Pinterest</span><span class="text">pin it</span></a>
+		</div>
+						</div>
+				</div>
+
+			</article>
+
+			
+				
+				
+						
+		
+	</div>
+						</section>
+
+						<aside class="sidebar">
+							<aside class='blog-widget-area widget-area'>       
+	<div id="text-22" class="widget widget_text">			<div class="textwidget"><a class="button button-normal FDC73B medium rounded icon-true animate-true anim-type-ghost hover-fill sidebar_ctc" href="../../download/index.html" target="_self"><span class="txt">Get My Awesome Grid!</span><span class="btn-icon icon-arrow-right2"></span></a></div>
+		</div><div id="listcategorypostswidget-4" class="widget widget_listcategorypostswidget"><h6 class="widget_title">phpGrid Documentations</h6><ul class="lcp_catlist" id="lcp_instance_listcategorypostswidget-4"><li><a href="../technical-overview/index.html">System Requirements</a></li><li><a href="../example-1-a-basic-php-datagrid/index.html">Technical Overview</a></li><li><a href="../installation/index.html">Installation</a></li><li><a href="../construct-our-phpgrid/index.html">phpGrid Constructor</a></li><li><a href="../set_query_filterwhere/index.html">set_query_filter($WHERE)</a></li><li><a href="../enable_editedit/index.html">enable_edit() *</a></li><li><a href="../enable_export/index.html">enable_export() *</a></li><li><a href="../enable_resize/index.html">enable_resize()</a></li><li><a href="../display/index.html">display()</a></li><li><a href="../enable_debug/index.html">enable_debug()</a></li><li><a href="../enable_search/index.html">enable_search()</a></li><li><a href="../set_caption/index.html">set_caption()</a></li><li><a href="../set_col_currencycol_name-prefix-suffix-thousandsseparator-decimalseparator-decimalplaces2-defaultvalue0-00/index.html">set_col_currency()</a></li><li><a href="../set_col_dynalink/index.html">set_col_dynalink()</a></li><li class="current"><a href="index.html">set_col_edittype()</a></li><li><a href="../set_col_format/index.html">set_col_format()</a></li><li><a href="../set_col_hidden/index.html">set_col_hidden()</a></li><li><a href="../set_col_img/index.html">set_col_img()</a></li><li><a href="../set_col_link/index.html">set_col_link()</a></li><li><a href="../set_col_readonly/index.html">set_col_readonly()</a></li><li><a href="../set_col_required/index.html">set_col_required()</a></li><li><a href="../set_col_title/index.html">set_col_title()</a></li><li><a href="../set_dimension/index.html">set_dimension()</a></li><li><a href="../set_jq_datatype/index.html">set_jq_datatype()</a></li><li><a href="../set_jq_editurl/index.html">set_jq_editurl()</a></li><li><a href="../set_jq_gridname/index.html">set_jq_gridName()</a></li><li><a href="../set_masterdetail/index.html">set_masterdetail() *</a></li><li><a href="../set_multiselect/index.html">set_multiselect()</a></li><li><a href="../set_pagesize/index.html">set_pagesize()</a></li><li><a href="../set_row_color/index.html">set_row_color()</a></li><li><a href="../set_scroll/index.html">set_scroll()</a></li><li><a href="../set_sortname/index.html">set_sortname()</a></li><li><a href="../set_subgrid/index.html">set_subgrid()</a></li><li><a href="../set_theme/index.html">set_theme()</a></li><li><a href="../set_col_width/index.html">set_col_width()</a></li><li><a href="../set_group_properties/index.html">set_group_properties() *</a></li><li><a href="../set_group_summary/index.html">set_group_summary() *</a></li><li><a href="../enable_rownumbers/index.html">enable_rownumbers()</a></li><li><a href="../set_col_align/index.html">set_col_align()</a></li><li><a href="../enable_advanced_search/index.html">enable_advanced_search()</a></li><li><a href="../set_locale0/index.html">set_locale()</a></li><li><a href="../set_conditional_format/index.html">set_conditional_format() *</a></li><li><a href="../set_databar/index.html">set_databar() *</a></li><li><a href="../set_conditional_value/index.html">set_conditional_value() *</a></li><li><a href="../enable_autowidth/index.html">enable_autowidth()</a></li><li><a href="../get_display/index.html">get_display()</a></li><li><a href="../enable_kb_nav-beta/index.html">enable_kb_nav() &#8211; beta</a></li><li><a href="../set_form_dimension/index.html">set_form_dimension()</a></li><li><a href="../setcallback/index.html">setCallBack</a></li><li><a href="../set_col_wysiwyg/index.html">set_col_wysiwyg()</a></li><li><a href="../set_col_default/index.html">set_col_default()</a></li><li><a href="../set_col_fileupload/index.html">set_col_fileupload() *</a></li><li><a href="../set_col_date/index.html">set_col_date()</a></li><li><a href="../set_col_edit_dimension/index.html">set_col_edit_dimension()</a></li><li><a href="../set_col_property/index.html">set_col_property()</a></li><li><a href="../add_event/index.html">add_event()</a></li><li><a href="../display_script_includeonce/index.html">display_script_includeonce()</a></li><li><a href="../add_column/index.html">add_column()</a></li><li><a href="../set_col_customrule/index.html">set_col_customrule()</a></li><li><a href="../set_col_frozen/index.html">set_col_frozen()</a></li><li><a href="../set_grid_method/index.html">set_grid_method()</a></li><li><a href="../about-odbc_mssql/index.html">odbc_mssql</a></li><li><a href="../before_script_end/index.html">before_script_end</a></li><li><a href="../cust_prop_jsonstr/index.html">$cust_prop_jsonstr</a></li><li><a href="../set_grid_property/index.html">set_grid_property()</a></li><li><a href="../set_edit_condition/index.html">set_edit_condition()</a></li><li><a href="../debug/index.html">DEBUG global constant</a></li><li><a href="../theme-global-constant/index.html">THEME global constant</a></li><li><a href="../set_sortablerow/index.html">set_sortablerow()</a></li><li><a href="../enable_columnchooser/index.html">enable_columnchooser()</a></li><li><a href="../enable_autoheight/index.html">enable_autoheight()</a></li><li><a href="../enable_global_search/index.html">enable_global_search() *</a></li><li><a href="../set_pivotgrid/index.html">set_pivotgrid()</a></li><li><a href="../set_col_headertooltip/index.html">set_col_headerTooltip()</a></li><li><a href="../load_form/index.html">load_form()</a></li><li><a href="../redirect_after_submit/index.html">redirect_after_submit()</a></li><li><a href="../add_form_tooltip/index.html">add_form_tooltip()</a></li><li><a href="../add_form_group_header/index.html">add_form_group_header()</a></li><li><a href="../form_only/index.html">form_only() *</a></li><li><a href="../enable_pagecount/index.html">enable_pagecount()</a></li><li><a href="../set_col_time/index.html">set_col_time() *</a></li><li><a href="../set_col_datetime/index.html">set_col_datetime()</a></li><li><a href="../enable_dnd_grouping/index.html">enable_dnd_grouping()</a></li><li><a href="../set_grid_style/index.html">set_grid_style()</a></li><li><a href="../set_ws_editurl/index.html">set_ws_editurl()*</a></li><li><a href="../composer-install-common-issues/index.html">composer install common issues</a></li></ul></div>	</aside>
+						</aside>
+
+						
+				</section>
+			</div>
+					
+</div>	
+		<!-- footer start -->
+		<!-- pg-site-footer -->
+<footer class="site-footer">
+	<div class="site-footer__grid">
+		<div>
+			<a class="site-footer__brand" href="/">phpGrid</a>
+			<address>Kayson Group Inc.<br>Oakland, CA</address>
+			<p>North America: <a href="tel:+18774743666">(877) GRID-666</a><br>Hong Kong: <a href="tel:+85230184061">852-30184061</a></p>
+		</div>
+		<nav aria-label="Product">
+			<h2>Product</h2>
+			<ul>
+				<li><a href="/download/index3b85.html?ref=nav_footer">Download</a></li>
+				<li><a href="https://demo.phpcontrols.com/lib/phpGrid/examples/">Demo Explorer</a></li>
+				<li><a href="/screenshots/">Gallery</a></li>
+				<li><a href="/announcements-and-release-history/">Version history</a></li>
+				<li><a href="/phpgrid-oem/">OEM</a></li>
+			</ul>
+		</nav>
+		<nav aria-label="Learn">
+			<h2>Learn</h2>
+			<ul>
+				<li><a href="/documentation/">Documentation</a></li>
+				<li><a href="/example/">Examples &amp; tutorials</a></li>
+				<li><a href="https://www.loom.com/share/folder/6831fd6e97274cc6b7b36249b1fef156">Video tutorials</a></li>
+				<li><a href="/category/blog/">Blog</a></li>
+			</ul>
+		</nav>
+		<nav aria-label="More products">
+			<h2>More products</h2>
+			<ul>
+				<li><a href="https://phpchart.com/">phpChart</a></li>
+				<li><a href="https://phpautocomplete.com/">phpAutocomplete</a></li>
+				<li><a href="https://phpeventcalendar.com/">phpEventCalendar</a></li>
+				<li><a href="https://phpdatabaseform.com/">phpDatabaseForm</a></li>
+			</ul>
+		</nav>
+	</div>
+	<div class="site-footer__base">
+		<p>&copy; 2026 Kayson Group Inc.</p>
+		<ul>
+			<li><a href="/tac/">Terms</a></li>
+			<li><a href="/privacy/">Privacy</a></li>
+			<li><a href="/phpgrid-end-user-license-agreement-eula/">EULA</a></li>
+		</ul>
+	</div>
+</footer>
+<!-- /pg-site-footer -->
+		<!-- footer end -->
+
+	</div>
+	<!-- wrap end -->
+
+</div>
+<!-- general wrap end -->
+<a class="icon-arrow-up2" id="top" href="#wrap"></a>
+<script>                                    </script><script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/kapital/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<!-- algolia search -->
+		<div class="mysticky-welcomebar-fixed front-site mysticky-welcomebar-notpresent mysticky-welcomebar-widget-1 mysticky-welcomebar-position-top mysticky-welcomebar-showx-desktop mysticky-welcomebar-showx-mobile mysticky-welcomebar-btn-desktop mysticky-welcomebar-btn-mobile mysticky-welcomebar-display-desktop mysticky-welcomebar-display-mobile mysticky-welcomebar-attention-swing mysticky-welcomebar-entry-effect-fade"  data-after-triger="after_a_few_seconds" data-triger-sec="3" data-position="top" data-height="60" data-rediect="redirect_to_url" data-aftersubmission="show_welcomebar_next_visit" data-automatically-enabled="" data-automatically-triggersec="0" data-welcomebar-widget="1"  data-isenablecoupon="0" data-btn-click-action="redirect_to_url">
+			
+			<div class="mysticky-welcomebar-fixed-wrap">
+				
+				
+				<div class="mysticky-welcomebar-content" style="margin-right:20px;" >
+					
+					<p>🎉 <strong>phpGrid is now open source!</strong> – Free under the MIT license • Download the latest release on GitHub</p>
+					
+					<div class="mysticky-welcomebar-thankyou-content" style="display: none;">
+						<p>Thank You 🙌</p>
+					</div>
+				</div>
+				
+								
+				
+					<div class="mysticky-welcomebar-btn">
+					
+					<a href="https://github.com/phpcontrols/phpgrid-lite/releases/"  target="_blank"   rel="noopener"  data-welcomebar-widget="1" data-isenable-coupon="0"> Get it on GitHub </a>
+
+				</div>
+				
+				<span class="mysticky-welcomebar-close close-btn-widget-1" data-welcomebar-widget="1">X</span>
+			</div>
+		</div>
+				<style>
+		.mysticky-welcomebar-fixed.mysticky-welcomebar-widget-1 {
+			background-color: #4a4fc4;
+			font-family: Poppins;
+			height:60px		}
+		.mysticky-welcomebar-widget-1 .mysticky-welcomebar-fixed-wrap {
+			min-height: 60px;
+		}
+		.mysticky-welcomebar-fixed.mysticky-welcomebar-widget-1 .mysticky-welcomebar-content p a,
+		.mysticky-welcomebar-fixed.mysticky-welcomebar-widget-1 .mysticky-welcomebar-content p {
+			color: #ffffff;
+			font-size: 16px;
+			font-family:Poppins		}	
+
+
+		.mysticky-welcomebar-fixed.mysticky-welcomebar-widget-1 .mysticky-couponbar-content .coupon-text  p {
+			color: #ffffff;
+			font-size: 16px;
+			font-family:Poppins		}	
+
+
+		.mysticky-welcomebar-fixed.mysticky-welcomebar-widget-1 .mysticky-welcomebar-btn a {
+			background-color: #000000;
+			color: #ffffff;
+			font-size: 16px;
+		}
+		.mysticky-welcomebar-fixed.mysticky-welcomebar-widget-1 .mysticky-welcomebar-thankyou-content p {
+			color: #000000;
+			font-size: 16px;
+		}
+
+		.mysticky-welcomebar-fixed .mysticky-welcomebar-close.close-btn-widget-1{
+			color : #000000		}
+		
+		.mysticky-welcomebar-widget-1 .mysticky-coupon-btn a{
+			background-color : #553882;
+			color : #eeeeed;
+		}
+		
+		.mysticky-welcomebar-widget-1 .vector path{
+			fill: #6d7374;
+		}
+		.mysticky-welcomebar-widget-1 .coupon-text-sp{
+			border-color : #6d7374;
+		}
+		
+	</style>
+		<script id="custom-script-js-extra">
+var wpdata = {"object_id":"412","site_url":"https://phpgrid.com"};
+//# sourceURL=custom-script-js-extra
+</script>
+<script id="custom-script-js" src="/phpgrid.wpenginepowered.com/wp-content/plugins/wp-meta-and-date-remover/assets/js/inspector.js"></script>
+<script id="gtm4wp-form-move-tracker-js" src="/phpgrid.wpenginepowered.com/wp-content/plugins/duracelltomi-google-tag-manager/js/gtm4wp-form-move-tracker.js"></script>
+<script id="shuffle-js" src="/phpgrid.wpenginepowered.com/wp-content/themes/kapital/js/jquery.shuffle.js"></script>
+<script id="controller-js" src="/phpgrid.wpenginepowered.com/wp-content/themes/kapital/js/controller.js"></script>
+<script id="jetpack-stats-js-before">
+_stq = window._stq || [];
+_stq.push([ "view", JSON.parse("{\"v\":\"ext\",\"blog\":\"129966043\",\"post\":\"412\",\"tz\":\"-7\",\"srv\":\"phpgrid.com\",\"j\":\"1:14.4.1\"}") ]);
+_stq.push([ "clickTrackerInit", "129966043", "412" ]);
+//# sourceURL=jetpack-stats-js-before
+</script>
+<script data-wp-strategy="defer" defer id="jetpack-stats-js" src="../../../stats.wp.com/e-202634.js"></script>
+<script data-wp-strategy="defer" defer id="morphext-js-js" src="/phpgrid.wpenginepowered.com/wp-content/plugins/mystickymenu-pro/js/morphext/morphext.min.js"></script>
+<script id="welcomebar-frontjs-js-extra">
+var welcomebar_frontjs = {"ajaxurl":"https://phpgrid.com/wp-admin/admin-ajax.php","days":"Days","hours":"Hours","minutes":"Minutes","seconds":"Seconds","ajax_nonce":"0008d1d597"};
+//# sourceURL=welcomebar-frontjs-js-extra
+</script>
+<script data-wp-strategy="defer" defer id="welcomebar-frontjs-js" src="/phpgrid.wpenginepowered.com/wp-content/plugins/mystickymenu-pro/js/welcomebar-front.js"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"/wp-includes/js/wp-emoji-release.min.js"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://phpgrid.com/wp-includes/js/wp-emoji-loader.min.js
+</script>
+<script async data-id="66360088" src="//static.getclicky.com/js"></script>
+</body>
+
+<!-- Mirrored from phpgrid.com/documentation/set_col_edittype/ by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 24 Aug 2026 00:44:25 GMT -->
+</html>

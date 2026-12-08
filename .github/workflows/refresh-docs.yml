@@ -1,0 +1,45 @@
+# Weekly: re-import the docs from phpgrid.com. If anything changed, run the tests and open a PR.
+# On merge to main: bump the patch version and publish to npm (needs the NPM_TOKEN secret).
+name: Refresh docs
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+      - run: npm ci
+      - run: npm run import-docs
+      - name: Stop if the docs are unchanged
+        id: diff
+        run: |
+          # The import date always changes; compare everything else.
+          if git diff --quiet -I '"imported":' -- src/data/docs.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.diff.outputs.changed == 'true'
+        run: npm run llms-txt && npm run build && npm test
+      - if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/refresh-docs
+          commit-message: 'chore: refresh docs from phpgrid.com'
+          title: 'chore: refresh docs from phpgrid.com'
+          body: Weekly re-import of the phpgrid.com documentation. Tests pass with the new data; merging publishes a new patch version to npm.

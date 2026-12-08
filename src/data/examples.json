@@ -1,0 +1,1654 @@
+[
+    {
+        "file": "advanced_search.php",
+        "title": "PHP Datagrid - Advanced Search",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n$dg -> set_col_property(\"orderDate\",\r\n                        array(\"formatter\"=>\"date\",\r\n                            \"sorttype\"=>\"date\",\r\n                            \"searchoptions\"=>\r\n                                array(\"dataInit\"=>\"###datePick###\")));\r\n\r\n$dg->enable_advanced_search(true);\r\n$dg -> set_col_property(\"customerNumber\",\r\n                        array(\"formatter\"=>\"integer\",\r\n                            \"sorttype\"=>\"integer\"));\r\n\r\n$dg->set_col_hidden('comments');\r\n$dg -> set_col_property(\"comments\", array(\"searchoptions\"=> array(\"searchhidden\" => true)));\r\n\r\n\r\n$dg->enable_export('EXCEL');\r\n$dg -> display();  \r\n?>",
+        "calls": [
+            "set_col_property",
+            "enable_advanced_search",
+            "set_col_hidden",
+            "enable_export",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "auto_fit_to_screen.php",
+        "title": "Auto-resize PHP Datagrid Like Excel Spreadsheet",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg->enable_autowidth(true)->enable_autoheight(true);\r\n$dg->set_pagesize(100); // need to be a large number\r\n$dg->enable_edit('INLINE');\r\n/* // uncomment to set width to parent DIV instead\r\n$dg->before_script_end .= 'setTimeout(function(){$(window).bind(\"resize\", function() {\r\n        phpGrid_orders.setGridWidth($(\"#mydiv\").width());\r\n    }).trigger(\"resize\");}, 0)';\r\n*/\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "enable_autowidth",
+            "enable_autoheight",
+            "set_pagesize",
+            "enable_edit",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "auto_scroll.php",
+        "title": "Auto vertical scroll",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\",  \"Customer No.\");\r\n\r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// change default caption\r\n$dg -> set_caption(\"Orders List\");\r\n\r\n// set export type\r\n$dg -> enable_export('EXCEL');\r\n\r\n// enable integrated search\r\n$dg -> enable_search(true);\r\n\r\n// set height and weight of datagrid\r\n$dg -> set_dimension(800, 600); \r\n\r\n// increase pagination size to 40 from default 20\r\n$dg -> set_pagesize(40);\r\n\r\n// use vertical scroll to load data\r\n$dg -> set_scroll(true);\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_caption",
+            "enable_export",
+            "enable_search",
+            "set_dimension",
+            "set_pagesize",
+            "set_scroll",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "basic_phpgrid.php",
+        "title": "A Basic PHP Datagrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "basic_phpgrid_Oracle_only.php",
+        "title": "Oracle Datagrid | phpGrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");\r\n\r\n// This demo needs an Oracle server and PHP's oci8 extension. It has its own connection,\r\n// so it never queries the database conf.php points to. Change these to your server;\r\n// the sample schema is in SampleDB/oracle_db.sql.\r\n$oracleConnection = array(\r\n    \"hostname\"  => \"localhost\",     // host name, or host/service for Easy Connect\r\n    \"username\"  => \"ORACLEUSER\",\r\n    \"password\"  => \"\",\r\n    \"dbname\"    => \"XE\",            // SID or service name\r\n    \"dbtype\"    => \"oci805\",\r\n    \"dbcharset\" => \"AL32UTF8\",\r\n);\r\n$canConnect = extension_loaded('oci8');\r\n?>\r\n\n<?php if (!$canConnect): ?>\r\n\n<?php else: ?>\r\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM COURSE\", \"COURSE_NO\", \"COURSE\", $oracleConnection);\r\n$dg->display();\r\n?>\r\n<?php endif; ?>",
+        "calls": [
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "basic_phpgrid_accessdb.php",
+        "title": "Microsoft Access Datagrid | phpGrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");\r\n\r\n// This demo reads the bundled Microsoft Access file through ODBC. The Access ODBC driver\r\n// only exists on Windows, so the page checks for it before building the grid. It has its\r\n// own connection, so it never queries the database conf.php points to.\r\n$accessConnection = array(\r\n    \"hostname\"  => \"\",\r\n    \"username\"  => \"\",\r\n    \"password\"  => \"\",\r\n    \"dbname\"    => __DIR__ . \"/SampleDB/QrySampl.mdb\",\r\n    \"dbtype\"    => \"access\",\r\n    \"dbcharset\" => \"\",\r\n);\r\n$canConnect = PHP_OS_FAMILY === 'Windows' && extension_loaded('odbc');\r\n?>\r\n\n<?php if (!$canConnect): ?>\r\n\n<?php echo PHP_OS_FAMILY === 'Windows' ? \"doesn't have PHP's <code>odbc</code> extension loaded\" : 'is not running Windows'; ?>\n<?php else: ?>\r\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM Suppliers\", \"SupplierID\", \"Suppliers\", $accessConnection);\r\n$dg->display();\r\n?>\r\n<?php endif; ?>",
+        "calls": [
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "bootstrap-theme-integration.php",
+        "title": "Integrating phpGrid with Simple Bootstrap Template",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");   \n?>\n\n<?php\n                $dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n                $dg->set_dimension('auto', 'auto');\n                $dg->set_theme('bootstrap');\n                $dg->enable_edit('FORM');\n                $dg->before_script_end .= 'setTimeout(function(){$(window).bind(\"resize\", function() {\n                    gridParentWidth = $(\"#gbox_orders\").parent().width();\n                    phpGrid_orders.setGridWidth(gridParentWidth);\n                }).trigger(\"resize\");}, 500)';\n                $dg -> display();\n                ?>",
+        "calls": [
+            "set_dimension",
+            "set_theme",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "bootstrap_grid_layout.php",
+        "title": "phpGrid - Bootstrap Layout Demo",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php \n\t\t$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n\t\t$dg->set_theme('bootstrap');\n\t\t$dg -> display();\n\t\t ?>\n\n<?php \n\t$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n\t\t\t$dg->set_theme('bootstrap');\n\t$dg->set_jq_gridName('orders2');\n\t$dg -> display();\n\t ?>\n\n<?php \n\t$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n\t\t$dg->set_theme('bootstrap');\n\t$dg->set_jq_gridName('orders3');\n\t$dg -> display();\n\t ?>\n\n<?php \n\t$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n\t\t$dg->set_theme('bootstrap');\n\t$dg->set_jq_gridName('orders4');\n\t$dg -> display();\n\t ?>\n\n<?php \n\t$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n\t\t$dg->set_theme('bootstrap');\n\t$dg->set_jq_gridName('orders5');\n\t$dg -> display();\n\t ?>",
+        "calls": [
+            "set_theme",
+            "display",
+            "set_jq_gridName"
+        ],
+        "lite": false
+    },
+    {
+        "file": "card_view.php",
+        "title": "Datagrid in Card View",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"select Image, productName, productCode, productLine, productScale, quantityInStock, MSRP from products\", \"productCode\", \"products\");\n$dg->set_col_img(\"Image\");\n$dg->set_col_title(\"productName\", \"Name\");\n$dg->set_col_title(\"productCode\", \"Code\");\n$dg->set_col_title(\"productLine\", \"Line\");\n$dg->set_col_title(\"productScale\", \"Scale\");\n$dg->set_col_title(\"quantityInStock\", \"In stock\");\n$dg->set_col_title(\"MSRP\", \"MSRP\");\n$dg->set_col_currency(\"MSRP\");\n$dg->set_sortname(\"productName\", \"ASC\");\n$dg->set_pagesize(12);\n$dg->set_grid_property(array(\"rowList\" => array(12, 24, 48)));\n$dg->enable_autowidth(true);\n\n// Turn each column title into a data-label on its cell (rendered by CSS ::before),\n// and tag stock cells by level so the indicator dot can change color.\n$loadComplete = <<<LOADCOMPLETE\nfunction ()\n{\n    var grid = $(this);\n    var LOW_STOCK = 1000;\n    var labels = $.map(grid.jqGrid('getGridParam', 'colNames'), function (name) {\n        return $('<div>').html(name).text().trim();\n    });\n\n    grid.find('tr.jqgrow').each(function () {\n        $(this).find('td').each(function (column) {\n            $(this).attr('data-label', labels[column]);\n        });\n\n        var stockCell = $(this).find('#products td[aria-describedby=\"products_quantityInStock\"]');\n        var qty = parseInt(stockCell.text().replace(/[^0-9-]/g, ''), 10) || 0;\n        stockCell.toggleClass('stock-out', qty <= 0)\n                 .toggleClass('stock-low', qty > 0 && qty < LOW_STOCK);\n    });\n}\nLOADCOMPLETE;\n$dg->add_event(\"jqGridLoadComplete\", $loadComplete);\n\n$dg->display();\n?>",
+        "calls": [
+            "set_col_img",
+            "set_col_title",
+            "set_col_currency",
+            "set_sortname",
+            "set_pagesize",
+            "set_grid_property",
+            "enable_autowidth",
+            "add_event",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "cell_edit_mode.php",
+        "title": "CELL Edit with Add & Delete",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->enable_edit('CELL');\n$dg->enable_export('EXCEL');   // required for the export links below; they pick the format\n\n$exportDropdown =<<< EXPORTDROPDOWN\n$('#orders_pager1_left').append (`<div style=padding-right: 16px;>Export:\n    <select onchange=\"document.location.href=this.options[this.selectedIndex].value;\">\n        <option>---</option>\n        <option value=../export.php?gn=orders&export_type=excel>Excel</option>\n        <option value=../export.php?gn=orders&export_type=pdf>PDF</option>\n        <option value=../export.php?gn=orders&export_type=html>HTML</option>\n        <option value=../export.php?gn=orders&export_type=csv>CSV</option>\n        <option value=../export.php?gn=orders&export_type=excelxml>ExcelXML</option>\n    </select></div>`); \nEXPORTDROPDOWN;\n\n$dg->before_script_end = $exportDropdown; \n$dg -> display();\n?>",
+        "calls": [
+            "enable_edit",
+            "enable_export",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "change_column_names.php",
+        "title": "Change Column Name",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\",  \"Customer No.\");\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "clone_toolbar_to_top.php",
+        "title": "Clone Topbar to Top",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT `orderNumber`, `orderDate`, `requiredDate`, `shippedDate`, `status`, `comments`, `customerNumber` FROM `orders`\", \"`orderNumber`\", \"orders\");\n\n// change column titles\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\n$dg -> set_col_title(\"customerNumber\", \"Customer No.\");\n\n$dg->cust_prop_jsonstr = 'toppager:true,';\n// Add top toolbar\n$dg->before_script_end = '\n        jQuery(\"#orders\")\n                    .navSeparatorAdd(\"#orders_toppager_left\",{\n                        position:\"first\"\n                    })\n                    .navButtonAdd(\"#orders_toppager_left\",{\n                        caption:\"Advanced Search &nbsp;\",\n                        title:\"Advanced Search\",\n                        buttonicon:\"fa-search-plus\",\n                        onClickButton: function(){\n                            jQuery(\"#orders\").jqGrid(\"searchGrid\", {multipleSearch:true,showQuery:true});\n                        },\n                        position:\"first\"\n                    })\n                    .navButtonAdd(\"#orders_toppager_left\",{\n                        caption:\"\",\n                        title:\"Inline Search\",\n                        buttonicon:\"fa-search\",\n                        onClickButton: function(){\n                                phpGrid_orders[0].toggleToolbar();\n                        },\n                        position:\"last\"\n                    })\n                    .navButtonAdd(\"#orders_toppager_left\",{\n                        caption:\"\",\n                        title:\"Export to Excel\",\n                        buttonicon:\"fa-external-link\",\n                        onClickButton: function(){\n                            jQuery(\"#orders\").jqGrid(\"excelExport\",{url:\"../export.php?dt=json&gn=orders&export_type=EXCEL\"});\n                        },\n                        position:\"last\"\n                    })\n                    .navSeparatorAdd(\"#orders_pager1_left\",{\n                        position:\"first\"\n                    })\n                    .navButtonAdd(\"#orders_pager1_left\",{\n                        caption:\"Advanced Search &nbsp;\",\n                        buttonicon:\"fa-search\",\n                        onClickButton: function(){\n                            jQuery(\"#orders\").jqGrid(\"searchGrid\", {multipleSearch:true,showQuery:true});\n                        },\n                        position:\"first\"\n                    });\n\n        ';\n\n//  Add INLINE new button and script remove unwanted buttons\n$dg->before_script_end .= '\n        jQuery(\"#orders\")\n                    .navButtonAdd(\"#orders_toppager_left\",{\n                        caption:\"\",\n                        title:\"Add\",\n                        buttonicon:\"fa-plus\",\n                        onClickButton: function(){\n                            jQuery(\"#orders\").jqGrid(\"addRow\",\"new\",{reloadAfterSubmit:false});\n                        },\n                        position:\"last\"\n                    });\n                    \n        var topPagerDiv = $(\"#orders_pager\")[0];\n        var btmPagerDiv = $(\"#orders_pager\")[0];\n\n        $(\"#refresh_orders_top\", topPagerDiv).remove();\n        $(\"#refresh_orders\", btmPagerDiv).remove();';\n\n$dg -> enable_edit(\"INLINE\", \"CRUD\");\n$dg->enable_export('EXCEL');   // required for the custom export button above\n$dg->enable_search(true);\n$dg -> display();\n?>",
+        "calls": [
+            "set_col_title",
+            "enable_edit",
+            "enable_export",
+            "enable_search",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "coinmarket_clone.php",
+        "title": "phpGrid | Coin Market Clone",
+        "php": "<?php\r\n// crypto icons\r\n// http://cryptoicons.co/\r\n\r\n// sample and historical data\r\n// coinmarketcap.com\r\n\r\n// Binance websocket trade stream API\r\nhttps://docs.binance.org/api-reference/dex-api/ws-streams.html\r\n\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");\r\n?>\r\n\n<?php\r\n$url = \"coinmarket/coinmarket_top10.json\";\r\n$data = file_get_contents($url);\r\n$json_output = json_decode($data, true);\r\n\r\n\r\n$dg = new C_DataGrid($json_output, \"id\", \"CoinMarket\");\r\n\r\n// more readable column names\r\n$dg->set_col_title('Percentage24H', '24h %');\r\n$dg->set_col_title('Percentage7D', '7d %');\r\n$dg->set_col_title('MarketCap', 'Market Cap');\r\n$dg->set_col_title('Volume24H', 'Volume(24h)');\r\n$dg->set_col_title('CirculatingSupply', 'Circulating Supply');\r\n$dg->set_col_title('Last7Days', 'Last 7 Days');\r\n\r\n\r\n// hide columns not showing\r\n$dg->set_col_hidden(\"Coin\");\r\n$dg->set_col_hidden(\"MaxSupply\");\r\n\r\n$dg->set_theme('bootstrap');\r\n\r\n// remove caption\r\n$dg->set_caption(false);\r\n\r\n$dg->enable_rownumbers(true);\r\n\r\n// align numbers\r\n$dg->set_col_align('Price', 'right');\r\n$dg->set_col_align('Percentage24H', 'right');\r\n$dg->set_col_align('Percentage7D', 'right');\r\n$dg->set_col_align('MarketCap', 'right');\r\n$dg->set_col_align('Volume24H', 'right');\r\n$dg->set_col_align('CirculatingSupply', 'right');\r\n\r\n\r\n// price formatter\r\n$dg->set_col_currency('Price', '$');\r\n$dg->set_col_currency('MarketCap', '$');\r\n$dg->set_col_currency('Volume24H', '$');\r\n$dg->set_col_currency('CirculatingSupply', '');\r\n\r\n// column style\r\n$dg->set_col_property('Coin', array('classes'=>'coin'));\r\n$dg->set_col_property('Name', array('classes'=>'name'));\r\n\r\n// row color and hightlight\r\n$dg -> set_row_color('white', 'white', 'white');\r\n\r\n// currency sort fix (default string type)\r\n$dg -> set_col_property(\"Price\",  array(\"sorttype\"=>\"currency\")); \r\n$dg -> set_col_property(\"MarketCap\",  array(\"sorttype\"=>\"currency\"));\r\n$dg -> set_col_property(\"Volume24H\",  array(\"sorttype\"=>\"currency\")); \r\n$dg -> set_col_property(\"CirculatingSupply\",  array(\"sorttype\"=>\"integer\")); \r\n\r\n// custom formatter (icon name symbol)\r\n$dg->set_col_property('Name', array('formatter'=>'###nameFormatter###')); // must have ###\r\n$dg->set_col_property('Volume24H', array('formatter'=>'###volumeFormatter###')); // must have ###\r\n$dg->set_col_property('CirculatingSupply', array('formatter'=>'###circulatingSupplyFormatter###')); // must have ###\r\n$dg->set_col_property('Last7Days', array('formatter'=>'###last7DaysFormatter###')); // must have ###\r\n$dg->set_col_property('Percentage24H', array('formatter'=>'###percentageChangeFormatter###')); // must have ###\r\n$dg->set_col_property('Percentage7D', array('formatter'=>'###percentageChangeFormatter###')); // must have ###\r\n\r\n\r\n// use tick symbol as key \r\n$dg->set_sql_key('Coin');\r\n\r\n// responsive grid\r\n$dg -> enable_autowidth(true);\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_theme",
+            "set_caption",
+            "enable_rownumbers",
+            "set_col_align",
+            "set_col_currency",
+            "set_col_property",
+            "set_row_color",
+            "set_sql_key",
+            "enable_autowidth",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "column_alias.php",
+        "title": "Column Alias with Search and CRUD",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid('SELECT EMPLOYEENUMBER, LASTNAME as \"lastName\", FIRSTNAME as \"1stName\", EMAIL, JOBTITLE FROM  EMPLOYEES',\"EMPLOYEENUMBER\",\"EMPLOYEES\");\r\n$dg->enable_search(true);\r\n$dg->set_pagesize(10);\r\n$dg->enable_edit();\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "enable_search",
+            "set_pagesize",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "column_align.php",
+        "title": "PHP Datagrid - Set Column Alignment",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n$dg->set_col_align(\"status\",\"center\");\r\n$dg->set_col_align(\"customerNumber\", \"right\");\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_align",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "column_freeze.php",
+        "title": "phpGrid - Column Freeze with Cell Edit",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->set_dimension(500, 400, false);\n$dg->set_col_frozen('orderNumber');\n$dg->enable_search(true);\n$dg->enable_autoresizeOnLoad(false);\n$dg->enable_edit('CELL', 'CRUD');\n$dg->enable_search(true);\n$dg -> display();\n?>",
+        "calls": [
+            "set_dimension",
+            "set_col_frozen",
+            "enable_search",
+            "enable_autoresizeOnLoad",
+            "enable_edit",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "column_property.php",
+        "title": "Custom Datagrid Column Property",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg -> set_row_color('yellow', '#abc123', 'lightgray');\r\n$dg -> set_col_property(\"orderNumber\", array(\"name\"=> \"Order Number\", \"width\"=> 40));\r\n// display time only\r\n$dg -> set_col_property(\"orderDate\",array(\"formatter\"=>\"date\", \"formatoptions\"=>array(\"srcformat\"=>\"ISO8601Short\",\"newformat\"=>\"g:i A\")));\r\n\r\n$dg->enable_edit('FORM');\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_row_color",
+            "set_col_property",
+            "enable_edit",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "column_text_edit_dimension.php",
+        "title": "Customizing Edit Control Width & Height",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\"); \r\n\r\n// enable edit\r\n$dg -> enable_edit(\"FORM\", \"CRUD\"); \r\n\r\n$dg->set_col_edit_dimension(\"status\", 40);\r\n$dg->set_col_edit_dimension(\"comments\", 40, 10);\r\n$dg->set_col_edit_dimension(\"customerNumber\", 10);\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "set_col_edit_dimension",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "column_width.php",
+        "title": "PHP Datagrid - Modify Column Width",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n$dg->set_col_width(\"orderNumber\", 100);\r\n$dg->set_col_width(\"comments\",500);\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_width",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "complex_mysql_query.php",
+        "title": "Complex MySQL Query",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\nuse phpCtrl\\C_DataBase;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$complex_query = \n       'select \n        s.supplierCode, s.supplierZip, s.supplierPhonenumber,\n        spl.productLineNo, spl.productLine,\n        p.productName, p.MSRP\n        from suppliers s\n        inner join supplierproductlines spl on s.supplierCode = spl.supplierCode\n        inner join products p on s.supplierZip = p.supplierZip';\n\n/*\n-- 1\nselect distinct z.supplierZip from \n        (select \n        s.supplierCode, s.supplierZip, s.supplierPhonenumber,\n        spl.productLineNo, spl.productLine,\n        p.productName, p.MSRP\n        from suppliers s\n        inner join supplierproductlines spl on s.supplierCode = spl.supplierCode\n        inner join products p on s.supplierZip = p.supplierZip\n        ) z\n        where z.productName = '1952 Alpine Renault 1300';\n\n-- 2\nselect p.productCode from products p where p.supplierZip = '91801-3328' and p.productName = '1952 Alpine Renault 1300';\n        \n-- 3\nupdate suppliers s    \n    inner join supplierproductlines spl on s.supplierName = spl.supplierName\n    inner join products p on s.supplierZip = p.supplierZip\nset p.productName = '1952 Alpine Renault 1300' where p.productCode = 'S10_3000'\n*/\n\n//$complex_query = 'select * from suppliers';\n\n$dg = new C_DataGrid($complex_query);\n$dg->set_col_edittype('productLine', 'select', 'select productLine,productLine from supplierproductlines');\n//$dg->set_col_readonly('productName');\n\n// AUTO MAKE DROPDOWN FOR LOOKUP TABLE (JOINS)\n$dg->enable_edit('CELL');\n$dg->display();\n?>",
+        "calls": [
+            "set_col_edittype",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "complex_query.php",
+        "title": "Load and Edit Grid from Complex Query with Theme Changer",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\nuse phpCtrl\\C_DataBase;\n\nrequire_once(\"../conf.php\");\nif (!isset($HTTP_POST_VARS) && isset($_POST)){ $HTTP_POST_VARS = $_POST;}  // backward compability when register_long_arrays = off in config\n\n$theme_name = (isset($_POST['_gridThemeRoller']))? $_POST['_gridThemeRoller']:'clean';\n?>\n\n<?php\n$sql = 'select\n        s.supplierCode, s.supplierZip, s.supplierPhonenumber,\n        spl.productLineNo, spl.productLine,\n        p.productName, p.MSRP\n        from suppliers s\n        inner join supplierproductlines spl on s.supplierName = spl.supplierName\n        inner join products p on s.supplierZip = p.supplierZip';\n\n$db = new C_DataBase(PHPGRID_DB_HOSTNAME, PHPGRID_DB_USERNAME, PHPGRID_DB_PASSWORD, PHPGRID_DB_NAME, PHPGRID_DB_TYPE,PHPGRID_DB_CHARSET);\n\n$results = $db->db_query($sql);\n$data1 = array();\n$count = 0;\nwhile($row = $db->fetch_array_assoc($results)) {\n $data_row = array();\n    for($i = 0; $i < $db->num_fields($results); $i++) {\n        $col_name = $db->field_name($results, $i);\n        $data1[$count][$col_name] = $row[$col_name];\n    }\n    $count++;\n}\n\n$dg = new C_DataGrid($data1, \"id\", \"data1\");\n$dg->enable_edit('INLINE');\n$dg->display();\n?>",
+        "calls": [
+            "db_query",
+            "fetch_array_assoc",
+            "num_fields",
+            "field_name",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "composite_pk.php",
+        "title": "PHP Datagrid Composite Primary Key",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orderdetails\", array(\"productCode\", \"orderNumber\"), \"orderdetails\");\n$dg->set_col_dynalink(\"productCode\", \"http://www.example.com/\", \"orderLineNumber\", '&foo');\n$dg->set_col_format('orderNumber','integer', array('thousandsSeparator'=>'','defaultValue'=>''));\n$dg->set_col_currency('priceEach','$');\n\n// enable CRUD for detail grid\n$dg->enable_edit(\"FORM\", \"CRUD\");\n\n$dg->set_col_property('orderNumber', array('classes'=>'comppk'));\n$dg->set_col_property('productCode', array('classes'=>'comppk'));\n\n$dg->display();\n?>",
+        "calls": [
+            "set_col_dynalink",
+            "set_col_format",
+            "set_col_currency",
+            "enable_edit",
+            "set_col_property",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "conditional_formatting.php",
+        "title": "PHP Datagrid - Conditional Formatting",
+        "php": "<?php  \r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n//Format a cell based on the specified condition\r\n$dg->set_conditional_format(\"orderNumber\",\"CELL\",array(\r\n\t\"condition\"=>\"eq\",\"value\"=>\"10107\",\"css\"=> array(\"color\"=>\"#ffffff\",\"background-color\"=>\"green\")));\r\n\r\n$dg->set_conditional_format(\"customerNumber\",\"CELL\",array(\r\n    \"condition\"=>\"eq\",\"value\"=>\"141\",\"css\"=> array(\"color\"=>\"red\",\"background-color\"=>\"#DCDCDC\")));\r\n\r\n// Format a row based on the specified condition\r\n$dg->set_conditional_format(\"comments\",\"ROW\",array(\r\n    \"condition\"=>\"cn\",\"value\"=>\"request\",\"css\"=> array(\"color\"=>\"white\",\"background-color\"=>\"#4297D7\")));\r\n\r\n\r\n$dg->set_conditional_format(\"orderDate\",\"CELL\",array(\r\n    \"condition\"=>\"gt\",\"value\"=>\"2010-01-01 00:00:00\",\"css\"=> array(\"color\"=>\"lightblue\",\"background-color\"=>\"#2227D7\")));\r\n\r\n$dg->set_conditional_format(\"shippedDate\",\"ROW\",array(\r\n    \"condition\"=>\"lt\",\"value\"=>\"2003-01-01 00:00:00\",\"css\"=> array(\"color\"=>\"lightred\",\"background-color\"=>\"#AAA7D7\")));\r\n\r\n$dg->set_multiselect(true);\r\n\r\n// post data another page after submit\r\n$afterSubmit = <<<AFTERSUBMIT\r\nfunction (event, status, postData)\r\n{\r\n    phpGrid_orders.trigger(\"reloadGrid\");\r\n}\r\nAFTERSUBMIT;\r\n\r\n$dg->add_event(\"jqGridInlineAfterSaveRow\", $afterSubmit);\r\n\r\n$dg->enable_edit('INLINE');\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_conditional_format",
+            "set_multiselect",
+            "add_event",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "conditional_formatting_custom_js.php",
+        "title": "phpGrid Conditional Formatting with Custom Javascript",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n// note this should not replace database role-based or user-based permissions.\n$onGridLoadComplete = <<<ONGRIDLOADCOMPLETE\nfunction(status, rowid)\n{\n    var ids = jQuery(\"#orders\").jqGrid('getDataIDs');\n    for (var i = 0; i < ids.length; i++)\n    {\n        var rowId = ids[i];\n        var rowData = jQuery('#orders').jqGrid ('getRowData', rowId);\n\n        var requiredDate = new Date($(\"#orders\").jqGrid(\"getCell\", rowId, \"requiredDate\"));\n        var shippedDate = new Date($(\"#orders\").jqGrid(\"getCell\", rowId, \"shippedDate\"));\n\n        // compare two dates and set custom display in another field \"status\" \n        if(requiredDate < shippedDate){\n            \n            $(\"#orders\").jqGrid(\"setCell\", rowId, \"status\", '', {'background-color':'gold'}); \n                \n        }\n    }\n\n}\nONGRIDLOADCOMPLETE;\n\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->set_col_hidden('comments');\n$dg->add_event(\"jqGridLoadComplete\", $onGridLoadComplete);\n$dg->enable_edit('INLINE', 'CRUD');\n\n$dg -> display();\n?>",
+        "calls": [
+            "set_col_hidden",
+            "add_event",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "conditional_value.php",
+        "title": "phpGrid - Conditional Value",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM joborders\", \"jobNumber\", \"joborders\");\r\n$dg -> set_col_title(\"jobNumber\", \"Job Number\");\r\n$dg -> set_col_title(\"jobDescription\", \"Description\");\r\n$dg -> set_col_title(\"status\", \"Status\");               \r\n$dg -> set_col_title(\"percentComplete\", \"Progress (%)\"); \r\n$dg -> set_col_title(\"isClosed\", \"Closed\"); \r\n\r\n$dg->set_conditional_value(\"isClosed\", \"==1\", array(\r\n\t\"TCellValue\"=>\"<img src='SampleImages/checked.gif' />\",\r\n\t\"FCellValue\"=>\"<img src='SampleImages/unchecked.gif' />\"));\r\n\r\n// $dg->set_col_format('isClosed', \"checkbox\");\t// works too, but should only used for read only grid\r\n\r\n$dg->set_conditional_value(\"status\", \"=='Complete'\", array(\r\n\t\"TCellStyle\"=>\"tstyle\",\r\n\t\"FCellStyle\"=>\"fstyle\"));\r\n\r\n\r\n$dg->enable_edit('INLINE', 'CRUD');\r\n\r\n$dg->set_multiselect(true);\r\n$dg -> set_databar(\"percentComplete\",\"red\");\r\n\r\n$dg->set_dimension(800, 300);\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_conditional_value",
+            "enable_edit",
+            "set_multiselect",
+            "set_databar",
+            "set_dimension",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "copy_row.php",
+        "title": "Copy Row",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT `orderNumber`, `orderDate`, `requiredDate`, `shippedDate`, `status`, `comments`, `customerNumber` FROM `orders`\", \"`orderNumber`\", \"orders\");\r\n\r\n$dg -> enable_edit(\"FORM\", \"CRUD\");\r\n$dg -> enable_copyrow(true);\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "enable_copyrow",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "custom_buttons.php",
+        "title": "A Basic PHP Datagrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\n//include('../../Glimpse/index.php');\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\", \"Customer No.\");\r\n\r\n$dg->set_col_hidden('comments');\r\n$dg->set_col_edittype('orderNumber', 'select', 'select orderNumber, orderNumber from orders');\r\n\r\n$dg->cust_prop_jsonstr = 'actionsNavOptions: {\r\n                addUsericon: \"fa-user-plus\",\r\n                addUsertitle: \"Add user\",\r\n                deleteUsericon: \"fa-user-times\",\r\n                deleteUsertitle: \"Delete user\",\r\n                addToCarticon: \"fa-cart-plus\",\r\n                addToCarttitle: \"Add item to the cart\",\r\n                custom: [\r\n                    { action: \"addUser\", position: \"first\", onClick: function (options) { alert(\"Add user, rowid=\" + options.rowid); } },\r\n                    { action: \"addToCart\", position: \"first\", onClick: function (options) { alert(\"Add to Cart, rowid=\" + options.rowid); } },\r\n                    { action: \"deleteUser\", onClick: function (options) { alert(\"Delete user, rowid=\" + options.rowid); } }\r\n                ]\r\n            },';\r\n\r\n$dg->add_column(\"actions\", array('name'=>'actions',\r\n    'index'=>'actions',\r\n    'width'=>'150',\r\n    'formatter'=>'actions',\r\n    'formatoptions'=>array('keys'=>true, 'editbutton'=>true, 'delbutton'=>true)),'Actions');\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_col_edittype",
+            "add_column",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "custom_edit_condition.php",
+        "title": "phpGrid Custom Edit Condition without using set_edit_condition",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n// note this should not replace database role-based or user-based permissions.\n$onGridLoadComplete = <<<ONGRIDLOADCOMPLETE\nfunction(status, rowid)\n{\n    console.log(status);\n    console.log(rowid);\n\n    var ids = jQuery(\"#orders\").jqGrid('getDataIDs');\n    for (var i = 0; i < ids.length; i++)\n    {\n        var rowId = ids[i];\n        var rowData = jQuery('#orders').jqGrid ('getRowData', rowId);\n\n        console.log(rowData);\n        console.log(rowId);\n\n        if($(\"#orders\").jqGrid(\"getCell\", rowId, \"status\") == \"Shipped\"){\n            $(\"#orders\").jqGrid(\"setCell\", rowId, \"actions\", \" zzz \", {\"display\":\"none\"}); // not possible to set value for virtual column\n        }\n    }\n\n}\nONGRIDLOADCOMPLETE;\n\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->set_col_hidden('comments');\n\n$dg->add_column(\"actions\", array('name'=>'actions',\n    'index'=>'actions',\n    'width'=>'80',\n    'formatter'=>'actions',\n    'formatoptions'=>array('keys'=>true)),'Actions');\n$dg->set_grid_property(array('onSelectRow'=>'')); // disable onselectrow event\n$dg->add_event(\"jqGridLoadComplete\", $onGridLoadComplete);\n$dg->enable_edit('INLINE', 'CRUD');\n\n$dg -> display();\n\n?>",
+        "calls": [
+            "set_col_hidden",
+            "add_column",
+            "set_grid_property",
+            "add_event",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "custom_edit_conditon2.php",
+        "title": "phpGrid Custom Edit Condition using set_edit_condition",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->set_col_hidden('comments');\n\n$dg->enable_edit('INLINE', 'CRUD');\n$dg -> set_edit_condition(array('status' => '==\"Shipped\"', '&&', 'customerNumber' => '==141' ));\n$dg->set_grid_property(array('onSelectRow'=>''));\n$dg -> display();\n\n?>",
+        "calls": [
+            "set_col_hidden",
+            "enable_edit",
+            "set_edit_condition",
+            "set_grid_property",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "custom_edit_in_iframe.php",
+        "title": "A iFrame to Load a custom edit/add form",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT `orderNumber`, `orderDate`, `requiredDate`, `shippedDate`, `status`, `comments`, `customerNumber` FROM `orders`\", \"`orderNumber`\", \"orders\");\n\n// change column titles\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\n$dg -> set_col_title(\"customerNumber\", \"Customer No.\");\n\n// change date format of a column\n//$dg -> set_col_date(\"orderDate\", \"Y-m-d\", \"n/j/Y\", \"yy-mm-dd\");\n\n// change a date field to regular text field (no datepicker)\n// $dg->set_col_property('orderDate', array('editoptions'=>array('dataInit'=>'')));\n\n$dg -> enable_edit(\"FORM\");\n$dg -> display();\n?>",
+        "calls": [
+            "set_col_title",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "custom_formatter.php",
+        "title": "Datagrid Custom Formatter",
+        "php": "<?php\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new phpCtrl\\C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->set_col_property(\"orderNumber\", array(\n    \"formatter\" => \"###arabicToPersianNumFormatter###\",\n    \"unformat\" => \"###persianToArabicNumUnformat###\"\n));\n$dg->enable_edit('FORM');\n$dg -> display();\n?>",
+        "calls": [
+            "set_col_property",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "custom_validation.php",
+        "title": "phpGrid Custom Validation (via Javascript)",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM products\", \"productCode\", \"products\");\r\n$dg->enable_edit('FORM');\r\n$dg->set_col_customrule('quantityInStock', 'price_validation1');\r\n$dg->set_col_customrule('buyPrice', 'price_validation3');\r\n$dg->display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "set_col_customrule",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "data_bar.php",
+        "title": "In-Cell Data Bar",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM joborders\", \"jobNumber\", \"joborders\");\r\n$dg -> set_col_title(\"jobNumber\", \"Job Number\");\r\n$dg -> set_col_title(\"jobDescription\", \"Description\");\r\n$dg -> set_col_title(\"status\", \"Status\");               \r\n$dg -> set_col_title(\"percentComplete\", \"Progress (%)\"); \r\n$dg -> set_col_title(\"isClosed\", \"Closed\"); \r\n\r\n$dg -> set_databar(\"percentComplete\",\"red\");\r\n$dg -> set_databar(\"jobNumber\",\"blue\");\r\n$dg -> enable_edit(\"INLINE\", \"CRUD\"); \r\n\r\n$dg->set_dimension('auto', 'auto');\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_databar",
+            "enable_edit",
+            "set_dimension",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "data_filter.php",
+        "title": "PHP Datagrid - Apply Filter Method",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n$dg->set_col_width(\"orderNumber\",'200');\r\n$dg->set_col_width(\"requiredDate\",'300');\r\n\r\n$dg->set_query_filter(\"status='Shipped' AND YEAR(shippedDate) = 2003\");\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_width",
+            "set_query_filter",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "data_format.php",
+        "title": "Data Formatting",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"select * from products\", \"productCode\", \"products\");\r\n$dg -> set_col_title(\"productCode\", \"Product Code\");\r\n$dg -> set_col_title(\"productName\", \"Product Name\");\r\n$dg -> set_col_title(\"productLine\", \"Product Line\");\r\n\r\n// display static Url\r\n$dg -> set_col_link(\"productUrl\");                                             \r\n\r\n// display dynamic url. e.g.http://www.example.com/?productCode=101&foo=bar\r\n$dg -> set_col_dynalink(\"productCode\", \"http://www.example.com/\", \"productCode\", '&foo=bar');                                                                   \r\n\r\n// column format\r\n$dg -> set_col_currency(\"buyPrice\");\r\n$dg -> set_col_format(\"quantityInStock\", \"integer\", array(\"thousandsSeparator\" => \",\",\r\n                                                          \"defaultValue\" => \"0\"));   \r\n// Below is equivalent to the following helper function\r\n//$dg -> set_col_currency(\"MSRP\", \"$\", '', \".\",\",\", \"2\", \"0.00\");\r\n$dg -> set_col_format(\"MSRP\", 'currency', array(\"prefix\" => \"$\",\r\n                                                \"suffix\" => '',\r\n                                                \"thousandsSeparator\" => \".\",\r\n                                                \"decimalSeparator\" => \",\",\r\n                                                \"decimalPlaces\" => 0,\r\n                                                \"defaultValue\" => '0,000'));\r\n\r\n\r\n/* Brazilian currency hack - replace .. with ,*/\r\n$onLoadComplete = <<<ONLOADCOMPLETE\r\nfunction(data){\r\n        $(\"td[aria-describedby=products_MSRP]\").each(function() {\r\n            var text = $(this).text();\r\n            text = text.replace(\"..\", \",\");\r\n            $(this).text(text);\r\n        });\r\n    }\r\nONLOADCOMPLETE;\r\n$dg->add_event('jqGridLoadComplete', $onLoadComplete);\r\n\r\n// A hack to allow some countries that use a comma (,) instead of a decimal to indicate that separation\r\n// This replace \",\" with \".\" as soon as \",\" is entered\r\n$afterShowForm = <<<AFTERSHOWFORM\r\nfunction (){\r\n    $(\"#MSRP\").attr(\"onkeyup\",\"replacekomma()\");\r\n}\r\nAFTERSHOWFORM;\r\n$dg->add_event(\"jqGridAddEditAfterShowForm\", $afterShowForm);\r\n\r\n\r\n$dg->enable_edit();\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_link",
+            "set_col_dynalink",
+            "set_col_currency",
+            "set_col_format",
+            "add_event",
+            "enable_edit",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "date-format-mon-start-day.php",
+        "title": "phpGrid - Date Format Options",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n\n// Method 1: change date display and datepicker display (used for edit) to Spanish date\n$dg -> set_col_date(\"orderDate\", \"Y-m-d\", \"m/d/Y\", \"m/d/yy\");\n\n// Method 2: change date display and datepicker display (used for edit) to Spanish date\n$dg -> set_col_property(\"requiredDate\", \n                             array(\"formatter\"=>\"date\",\n                                   \"formatoptions\"=>array(\"srcformat\"=>\"Y-m-d\",\"newformat\"=>\"m/d/Y\"),\n                                   \"editoptions\"=>array(\n\t\t\t                            \"dataInit\"=>\"function(el) {\n\t\t\t                                $(el).datepicker({\n\t\t\t                                    changeMonth: true,\n\t\t\t                                    changeYear: true,\n\t\t\t                                    dateFormat: 'm/d/yy'\n\t\t\t                                })\n\t\t\t\t                        }\")));\n\n// Method 3: Display using jQuery Datetimepicker extension replacing the built-in datepicker plus option time picker\n$dg -> set_col_datetime(\"contractDateTime\", \"Y-m-d H:i\", \"m/d/Y H:i\", \"m/d/Y H:i\");\n\n// Display time only. No date. It cannot be edited, so we also made it hidden on the edit form.\n$dg -> set_col_property(\"shippedDate\",\n            array(\"formatter\"=>\"date\", \n                \"formatoptions\"=>array(\"srcformat\"=>\"ISO8601Short\",\"newformat\"=>\"g:i A\"),\n                'editable'=>false,'hidedlg'=>true));\n\n// change week start day to Monday\n$weekStartDay = <<<DATEPICKWEEKSTARTDAY\nfunction(){\n\t$('.hasDatepicker').datepicker('option', 'firstDay', 1)\n}\nDATEPICKWEEKSTARTDAY;\n$dg->add_event(\"jqGridAddEditAfterShowForm\", $weekStartDay);\n\n$dg->enable_edit();\n$dg -> display();\n?>",
+        "calls": [
+            "set_col_date",
+            "set_col_property",
+            "set_col_datetime",
+            "add_event",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "date-format.php",
+        "title": "phpGrid - Date Format Options",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n\n// Method 1: change date display and datepicker display (used for edit) to Spanish date (day/month/year)\n$dg -> set_col_date(\"orderDate\", \"Y-m-d\", \"d/m/Y\", \"d/m/Y\");\n\n// Method 2: change date display and datepicker display (used for edit) to Spanish date\n$dg -> set_col_property(\"requiredDate\", \n                             array(\"formatter\"=>\"date\",\n                                   \"formatoptions\"=>array(\"srcformat\"=>\"Y-m-d\",\"newformat\"=>\"m/d/Y\"),\n                                   \"editoptions\"=>array(\n\t\t\t                            \"dataInit\"=>\"function(el) {\n\t\t\t                                $(el).datepicker({\n\t\t\t                                    changeMonth: true,\n\t\t\t                                    changeYear: true,\n\t\t\t                                    dateFormat: 'm/d/yy',\n                                                yearRange: '-50:+50', \n                                                minDate: '+100d'   \t  \n\t\t\t                                })\n\t\t\t\t                        }\")));\n\n// Method 3: Display using jQuery Datetimepicker extension replacing the built-in datepicker plus option time picker\n$dg -> set_col_datetime(\"contractDateTime\", \"Y-m-d H:i\", \"m/d/Y H:i\", \"m/d/Y H:i\");\n\n// Display TIME. Requires column with SQL Time data type. \n// For database has no TIME type support, you can use Sql Datetime type and choose to show time only\n$dg -> set_col_time('logTime')->set_col_property(\"logTime\",\n            array(\"formatter\"=>\"date\", \n                \"formatoptions\"=>array(\"srcformat\"=>\"h:i\",\"newformat\"=>\"h:i\")));\n\n$dg->enable_edit();\n$dg -> display();\n?>",
+        "calls": [
+            "set_col_date",
+            "set_col_property",
+            "set_col_datetime",
+            "set_col_time",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "display_hyperlink.php",
+        "title": "Display Static Hyperlink",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"select * from products\", \"productCode\", \"productcode\");\r\n$dg -> set_col_title(\"productCode\", \"Product Code\");\r\n$dg -> set_col_title(\"productName\", \"Product Name\");\r\n$dg -> set_col_title(\"productLine\", \"Product Line\");\r\n\r\n// display static Url\r\n$dg -> set_col_link(\"productUrl\");                                             \r\n                                                                                     \r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_link",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "display_hyperlink_gotourl.php",
+        "title": "Display Static Hyperlink",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"select * from products\", \"productCode\", \"products\");\r\n$dg -> set_col_title(\"productCode\", \"Product Code\");\r\n$dg -> set_col_title(\"productName\", \"Product Name\");\r\n$dg -> set_col_title(\"productLine\", \"Product Line\");\r\n\r\n// form hyperlink from another cell that contains URL in product code\r\n$dg->set_col_format(\"productName\", \"showlink\", array(\"baseLinkUrl\"=>\"javascript:\", \"target\"=>\"_self\",\r\n    \"showAction\"=>\"gotoUrl(jQuery('#products'),'\", \r\n    \"addParam\"=>\"');\")); \r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_format",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "dnd_between_grids.php",
+        "title": "Drag and Drop Between Grids",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n    $dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", 'orders');\n    $dg->enable_edit(\"FORM\", \"CRUD\"); \n    $dg->set_col_hidden('requiredDate, shippedDate, customerNumber, contractDateTime');\n    $dg->display();\n    ?>\n\n<?php\n    $dg2 = new C_DataGrid(\"select * from employees\", \"employeeNumber\", \"employees\");\n    $dg2->enable_edit(\"FORM\", \"CRUD\"); \n    $dg2->set_col_hidden('firstName, officeCode, reportsTo, isActive');\n    $dg2->display();\n    ?>",
+        "calls": [
+            "enable_edit",
+            "set_col_hidden",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "drag_and_drop_grouping.php",
+        "title": "A Basic PHP Datagrid",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->enable_edit('INLINE');\n$dg->enable_dnd_grouping(true);\n$dg -> display();\n?>",
+        "calls": [
+            "enable_edit",
+            "enable_dnd_grouping",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "dynamic_hyperlink.php",
+        "title": "Display Dynamic Hyperlink",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"select * from products\", \"productCode\", \"productcode\");\r\n$dg -> set_col_title(\"productCode\", \"Product Code\");\r\n$dg -> set_col_title(\"productName\", \"Product Name\");\r\n$dg -> set_col_title(\"productLine\", \"Product Line\");\r\n\r\n// display static Url\r\n$dg -> set_col_link(\"productUrl\");                                             \r\n\r\n// display dynamic url. e.g.http://www.example.com/?productCode=101&foo=bar\r\n$dg -> set_col_dynalink(\"productCode\", \"http://www.example.com/\", array('productCode', 'productScale', 'buyPrice'), '&foo=bar', '_new'); \r\n\r\n// display dynamic url from with id from another column \r\n$dg -> set_col_dynalink(\"productLine\", \"http://www.example.com/\", \"productName\",\"&foo=bar\");                                                                                                                                     \r\n                                                                                     \r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_link",
+            "set_col_dynalink",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "edit_char_count.php",
+        "title": "Displaying Character Count in a Field in Edit Form",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT `orderNumber`, `orderDate`, `requiredDate`, `shippedDate`, `status`, `comments`, `customerNumber` FROM `orders`\", \"`orderNumber`\", \"orders\");\r\n\r\n$dg -> enable_edit(\"FORM\");\r\n\r\n$afterShowForm = <<<AFTERSHOWFORM\r\nfunction ()\r\n{\r\n    $(\"#tr_status > td.CaptionTD + td.DataTD\").append(\"<span id='counter'></span>\");\t\r\n\t$(\"#status\").attr(\"onkeyup\",\"updateCounter()\");\r\n}\r\nAFTERSHOWFORM;\r\n$dg->add_event('jqGridAddEditAfterShowForm', $afterShowForm);\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "add_event",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "edit_form_layout.php",
+        "title": "phpGrid Edit Form Layout",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\"); \r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\", \"Customer No.\");\r\n\r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// enable edit\r\n$dg -> enable_edit(\"FORM\", \"CRUD\"); \r\n\r\n$dg -> set_col_property(\"orderNumber\", array(\"formoptions\"=>array(\"rowpos\"=>1,\"colpos\"=>1)));\r\n$dg -> set_col_property(\"orderDate\", array(\"formoptions\"=>array(\"rowpos\"=>1,\"colpos\"=>2)));\r\n$dg -> set_col_property(\"requiredDate\", array(\"formoptions\"=>array(\"rowpos\"=>2,\"colpos\"=>1)));\r\n$dg -> set_col_property(\"shippedDate\", array(\"formoptions\"=>array(\"rowpos\"=>2,\"colpos\"=>2)));\r\n$dg -> set_col_property(\"status\", array(\"formoptions\"=>array(\"rowpos\"=>3,\"colpos\"=>1)));\r\n$dg -> set_col_property(\"customerNumber\", array(\"formoptions\"=>array(\"rowpos\"=>3,\"colpos\"=>2)));\r\n$dg -> set_col_property(\"comments\", array(\"formoptions\"=>array(\"rowpos\"=>4,\"colpos\"=>1)));\r\n$dg -> set_col_property(\"comments\", array(\"editoptions\"=>array(\"style\"=>\"width:95%;\")));\r\n\r\n$dg->set_col_wysiwyg('comments');\r\n\r\n$dg->set_form_dimension(700, '100%');\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "enable_edit",
+            "set_col_property",
+            "set_col_wysiwyg",
+            "set_form_dimension",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "employee.php",
+        "title": "Employee Edit",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"select * from employees \", \"employeeNumber\", \"employees\");\r\n$dg->enable_edit(\"INLINE\", \"CRUD\");         \r\n$dg->display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "enable_columnchooser_sortablerow.php",
+        "title": "phpGrid Ajax File Upload (Form edit only)",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"select * from products\", \"productCode\", \"products\");\n\n$dg->enable_columnchooser(true);\n$dg->set_sortablerow(true);\n\n$dg -> display();\n?>",
+        "calls": [
+            "enable_columnchooser",
+            "set_sortablerow",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "enable_edit_datagrid.php",
+        "title": "Enable Datagrid Edit",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT `orderNumber`, `orderDate`, `requiredDate`, `shippedDate`, `status`, `comments`, `customerNumber` FROM `orders`\", \"`orderNumber`\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\", \"Customer No.\");\r\n\r\n// change date format of a column\r\n//$dg -> set_col_date(\"orderDate\", \"Y-m-d\", \"n/j/Y\", \"yy-mm-dd\");\r\n\r\n// change a date field to regular text field (no datepicker)\r\n// $dg->set_col_property('orderDate', array('editoptions'=>array('dataInit'=>'')));\r\n\r\n$dg -> enable_edit(\"FORM\", 'U');\r\n\r\n//$dg->before_script_end = '$.extend($.jgrid.edit, {closeAfterEdit: false}); ';\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "enable_edit",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "excel-edit.php",
+        "title": "Excel Edit Mode",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->enable_autowidth(true)->enable_autoheight(true);\n$dg->set_pagesize(100); // need to be a large number\n$dg->enable_kb_nav(true);\n$dg->enable_edit('CELL');\n$dg->enable_rownumbers(true);\n$dg->set_grid_property(array('rownumWidth' => 46));\n\n$dg->set_col_title('orderNumber', 'Order #')->set_col_align('orderNumber', 'right');\n$dg->set_col_title('orderDate', 'Order Date')->set_col_align('orderDate', 'right');\n$dg->set_col_title('requiredDate', 'Required')->set_col_align('requiredDate', 'right');\n$dg->set_col_title('shippedDate', 'Shipped')->set_col_align('shippedDate', 'right');\n$dg->set_col_title('status', 'Status');\n$dg->set_col_title('comments', 'Comments')->set_col_width('comments', 280);\n$dg->set_col_title('customerNumber', 'Customer #')->set_col_align('customerNumber', 'right');\n$dg->set_col_title('contractDateTime', 'Contract Date')->set_col_align('contractDateTime', 'right');\n$dg->set_col_title('logTime', 'Log Time')->set_col_align('logTime', 'right');\n$dg->display();\n?>",
+        "calls": [
+            "enable_autowidth",
+            "enable_autoheight",
+            "set_pagesize",
+            "enable_kb_nav",
+            "enable_edit",
+            "enable_rownumbers",
+            "set_grid_property",
+            "set_col_title",
+            "set_col_align",
+            "set_col_width",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "externalize_search.php",
+        "title": "Externalize Search",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n\n// change column titles\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\n$dg -> set_col_title(\"customerNumber\",  \"Customer No.\");\n\n// hide a column\n$dg -> set_col_hidden(\"requiredDate\");\n\n// change default caption\n$dg -> set_caption(\"Orders List\");\n\n$dg->enable_edit('FORM', 'CRUD');\n$dg->set_col_edittype('status', 'select', 'Open:Open;Shipped:Shipped;Cancelled:Cancelled;Disputed:Disputed;On Hold:On Hold');\n\n$dg-> set_col_readonly(\"orderNumber\");\n$dg->enable_kb_nav(true);\n$dg->enable_autowidth(true);   // fill the page so columns aren't shrunk to fit a fixed width\n$dg->set_col_width('comments', 320);   // the free-text column gets the widest share\n\n$dg -> display();\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_caption",
+            "enable_edit",
+            "set_col_edittype",
+            "set_col_readonly",
+            "enable_kb_nav",
+            "enable_autowidth",
+            "set_col_width",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "file_upload.php",
+        "title": "phpGrid Ajax File Upload (Form edit only)",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM shippers\", \"ShipperID\", \"shippers\");\r\n\r\n$dg -> set_col_fileupload(\"fileToUpload\");\r\n$dg -> enable_edit('FORM');\r\n$dg->set_col_img(\"fileToUpload\", \"/phpGridx/uploads/\");\r\n\r\n$dg -> set_col_edittype(\"officeCode\", \"autocomplete\", \"Select officeCode,city from offices\",false);\r\n\r\n// post data another page after submit\r\n$afterSubmit = <<<AFTERSUBMIT\r\nfunction (event, status, postData)\r\n{\r\n    console.log(event);     \r\n    console.log(status);    // e.g. {readytate: 4, responseText: {id:8}, status: 200, statusText: OK}\r\n    console.log(postData);  // e.g. {column1: value, column2: value, ...}\r\n    // alert('AFTERSUBIT: post CompanyName ' + postData.CompanyName + ' to another page through AJAX call');\r\n\r\n    let id;\r\n\r\n    if (postData.oper == 'add') {\r\n        id = JSON.parse(status.responseText).id;\r\n    } else if (postData.oper == 'edit') {\r\n        id = postData._rowid;\r\n    }\r\n\r\n    $.ajax({ url: '/my/site/file_resizer',\r\n            data: {id: id}, \r\n            type: 'post',\r\n            success: function(output) {\r\n                alert(output);\r\n            }\r\n    });\r\n\r\n\r\n}\r\nAFTERSUBMIT;\r\n$dg->add_event(\"jqGridAddEditAfterSubmit\", $afterSubmit);\r\n\r\n\r\n$dg -> display();\r\n\r\n?>",
+        "calls": [
+            "set_col_fileupload",
+            "enable_edit",
+            "set_col_img",
+            "set_col_edittype",
+            "add_event",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "filter_grid_on_pageload.php",
+        "title": "Test",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");\r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// enable integrated search\r\n$dg -> enable_search(true);\r\n\r\n// use postData to filter grid during page load.\r\n// Note that the filters must be passed as string to data.php via POST, so not possible to use set_grid_property function which takes only array params\r\n$dg->cust_prop_jsonstr = 'postData: {filters:\r\n                            \\'{\"groupOp\":\"AND\",\"rules\":[{\"field\":\"status\",\"op\":\"eq\",\"data\":\"Shipped\"}]}\\'},';\r\n$dg->set_grid_property(array('search'=>true));\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "enable_search",
+            "set_grid_property",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "foreign_language_characters.php",
+        "title": "Data grid Foreign Language Display",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n//set database name parameter\r\n$dg1 = new C_DataGrid(\"SELECT * FROM names\", \"id\", \"names\",\r\n                            array(\"hostname\"=>\"localhost\",\r\n                                \"username\"=>\"root\",\r\n                                \"password\"=>\"root\",\r\n                                \"dbname\"=>\"utf8db\",\r\n                                \"dbtype\"=>\"mysql\",\r\n                                \"dbcharset\"=>\"utf8mb4\"));\r\n\r\n$dg1->enable_edit(\"INLINE\",\"CRUD\")->set_dimension(600);\r\n$dg1->enable_export('PDF');\r\n$dg1 -> display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "set_dimension",
+            "enable_export",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "form_only.php",
+        "title": "Enable Datagrid Edit - FORM ONLY",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"select * from employees\", \"employeeNumber\", \"employees\");\r\n$dg -> set_col_title(\"employeeNumber\", \"Emp No.\");\r\n$dg -> set_col_title(\"lastName\", \"Last Name\");\r\n$dg -> set_col_title(\"firstName\", \"First Name\");\r\n$dg -> set_col_title(\"isActive\", \"Active?\");\r\n$dg -> set_col_format(\"email\", \"email\");\r\n$dg -> set_col_format(\"isActive\", \"checkbox\");\r\n$dg -> enable_edit(\"FORM\");\r\n// $dg -> set_col_hidden('employeeNumber',true);\r\n\r\n$dg -> set_col_edittype(\"isActive\", \"checkbox\",\"1:0\");\r\n$dg -> set_col_edittype(\"reportsTo\", \"select\", \"Select employeeNumber, concat(firstName, ' ', lastName) from employees\",true);\r\n$dg -> set_col_edittype(\"officeCode\", \"autocomplete\", \"Select officeCode,city from offices\",false);\r\n// - or -\r\n//$dg -> set_col_edittype(\"officeCode\", \"autocomplete\", \"1:San Francisco;2:Boston;3:NYC;4:Paris;5:Tokyo;6:Sydney;7:London\");\r\n\r\n$dg->load_form(1002)->form_only()\r\n  ->add_form_tooltip('email', 'Got mail');\r\n\r\n$dg -> set_theme('cobalt-flat');\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_format",
+            "enable_edit",
+            "set_col_edittype",
+            "load_form",
+            "form_only",
+            "add_form_tooltip",
+            "set_theme",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "global_search.php",
+        "title": "Global Search Field",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg -> enable_global_search(true);\n$dg -> display();\n?>",
+        "calls": [
+            "enable_global_search",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "google-spreadsheet-to-phpgrid.php",
+        "title": "Load Datagrid from a Google Spreadsheet",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$spreadsheet_url = 'https://docs.google.com/spreadsheets/d/1IvbMsUZTCdYb5zaciT3lWSXHPP_qPDG8FrJl8dq1ZbI/pub?output=csv';\n$csv = file_get_contents($spreadsheet_url);\n$rows = explode(\"\\n\",$csv);\n$data = array();\n$names = array();\nfor($i=0; $i<count($rows); $i++) {\n    if($i==0){\n        $names = str_getcsv($rows[$i], \",\", '\"', \"\\\\\");\n    }else{\n        $data[] = str_getcsv($rows[$i], \",\", '\"', \"\\\\\");\n    }\n}\n\n$dg = new C_DataGrid($data, \"id\", \"Google_Spreadsheet\");\nfor($i=0; $i<count($names); $i++) {\n    $dg->set_col_title($i, $names[$i]);\n}\n$dg->enable_search(true, array(1,2,3,5));\n$dg->set_theme('cupertino');\n$dg->display();\n?>",
+        "calls": [
+            "set_col_title",
+            "enable_search",
+            "set_theme",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "grid_caption.php",
+        "title": "Grid Caption",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\",  \"Customer No.\");\r\n\r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// change default caption\r\n$dg -> set_caption(\"Orders List\");\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_caption",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "grid_export.php",
+        "title": "Datagrid Export",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n// @lite-remove-begin pdf-export\r\necho '<h2>PDF Export</h2>';\r\n\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n// change column titles\r\n$dg->set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg->set_col_title(\"orderDate\", \"Order Date\");\r\n$dg->set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg->set_col_title(\"customerNumber\", \"Customer No.\");\r\n// hide a column\r\n$dg->set_col_hidden(\"requiredDate\");\r\n// change default caption\r\n$dg->set_caption(\"Orders List\");\r\n// EXCEL export\r\n$dg->enable_export('PDF', array(realpath('../logos/phpgrid-logo.jpg'), 50, 15, 'Additional text here. count: '. $dg->db->num_rows($dg->db->db_query('SELECT * FROM orders'))));\r\n$dg->display();\r\n\r\n// @lite-remove-end pdf-export\r\n\r\necho '<h2>EXCEL Export</h2>';\r\n\r\n$dg2 = new C_DataGrid(\"select * from customers\", \"customerNumber\", \"Customers\");\r\n// PDF export\r\n$dg2->enable_export('EXCEL');\r\n$dg2->display();\r\n\r\n\r\n// @lite-remove-begin pdf-export\r\necho '<h2>Export Dropdown (PDF, EXCEL, HTML, CSV)</h2>';\r\n\r\n$dg3 = new C_DataGrid(\"SELECT * FROM products\", \"productCode\", \"products\");\r\n$dg3->enable_export('EXCEL');   // required for the export dropdown below; it picks the format\r\n\r\n$exportDropdown =<<< EXPORTDROPDOWN\r\n$('#products_pager1_left').append ('<div style=padding-right: 16px;>Export:\\\r\n    <select onchange=document.location.href=this.options[this.selectedIndex].value;>\\\r\n        <option>---</option>\\\r\n        <option value=/phpGridx/export.php?gn=products&export_type=excel>Excel</option>\\\r\n        <option value=/phpGridx/export.php?gn=products&export_type=pdf>PDF</option>\\\r\n        <option value=/phpGridx/export.php?gn=products&export_type=html>HTML</option>\\\r\n        <option value=/phpGridx/export.php?gn=products&export_type=csv>CSV</option>\\\r\n\t\t<option value=/phpGridx/export.php?gn=products&export_type=excelxml>ExcelXML</option>\\\r\n    </select></div>');\r\nEXPORTDROPDOWN;\r\n\r\n$dg3->before_script_end = $exportDropdown;\r\n$dg3->display();\r\n// @lite-remove-end pdf-export\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_caption",
+            "enable_export",
+            "num_rows",
+            "db_query",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "grid_pagination.php",
+        "title": "PHP Datagrid Pagination",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\",  \"Customer No.\");\r\n\r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// change default caption\r\n$dg -> set_caption(\"Orders List\");\r\n\r\n// set export type\r\n$dg -> enable_export('EXCEL');\r\n\r\n// enable integrated search\r\n$dg -> enable_search(true);\r\n\r\n// set height and weight of datagrid\r\n$dg -> set_dimension(800, 600); \r\n\r\n// increase pagination size to 40 from default 20\r\n$dg -> set_pagesize(40);\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_caption",
+            "enable_export",
+            "enable_search",
+            "set_dimension",
+            "set_pagesize",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "group_grid.php",
+        "title": "Simple Grouping with data",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid('SELECT customerNumber,customerName, city, state, creditLimit\r\nFROM customers', 'customerNumber', 'customers'); // Basic\r\n// var_dump($dg);\r\n\r\n$dg -> set_sortname('state','ASC'); // Equivalent to \"Order By\"\r\n$dg -> set_group_properties('state', false, true, true, false);\r\n//$dg -> set_group_summary('state','count');\r\n$dg -> set_group_summary('creditLimit','sum');\r\n$dg -> set_caption('Test Grouping');\r\n\r\n\r\n$dg -> set_query_filter(\"state is not null\"); // Where clause\r\n\r\n$dg -> set_pagesize(60)->enable_autoheight(true); // display up to 60 rows in a page\r\n\r\n$dg -> display();\r\n\r\n?>",
+        "calls": [
+            "set_sortname",
+            "set_group_properties",
+            "set_group_summary",
+            "set_caption",
+            "set_query_filter",
+            "set_pagesize",
+            "enable_autoheight",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "grouping_header.php",
+        "title": "phpGrid Grouping Header",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM payments\", \"customerNumber\", \"orders\");\n\n$dg->set_grid_method('setGroupHeaders', array(\n                                array('useColSpanStyle'=>true),\n                                'groupHeaders'=>array(\n                                        array('startColumnName'=>'customerNumber',\n                                              'numberOfColumns'=>2,\n                                              'titleText'=>'Numbers Header') )));\n$dg->set_col_hidden('paymentDate');\n$dg->enable_edit('FORM');\n$dg->set_theme('cobalt-flat')->set_dimension('600px');\n$dg -> display();\n?>",
+        "calls": [
+            "set_grid_method",
+            "set_col_hidden",
+            "enable_edit",
+            "set_theme",
+            "set_dimension",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "hide_columns.php",
+        "title": "Hiden Columns",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\",  \"Customer No.\");\r\n\r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n$dg -> set_col_hidden(\"orderDate\");\r\n\r\n\r\n$dg->enable_export('HTML');\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "enable_export",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "horizontal_scroll.php",
+        "title": "Load Grid using vertical scroll",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\",  \"Customer No.\");\r\n\r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// change default caption\r\n$dg -> set_caption(\"Orders List\");\r\n\r\n// set export type\r\n$dg -> enable_export('EXCEL');\r\n\r\n// enable integrated search\r\n$dg -> enable_search(true);\r\n\r\n// set height and weight of datagrid\r\n$dg -> set_dimension(800, 600, false); \r\n\r\n// increase pagination size to 40 from default 20\r\n$dg -> set_pagesize(40);\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_caption",
+            "enable_export",
+            "enable_search",
+            "set_dimension",
+            "set_pagesize",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "html_edit_control.php",
+        "title": "HTML Edit Controls",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");\r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"select * from employees\", \"employeeNumber\", \"employees\");\r\n$dg -> set_col_title(\"employeeNumber\", \"Emp No.\");\r\n$dg -> set_col_title(\"lastName\", \"Last Name\");\r\n$dg -> set_col_title(\"firstName\", \"First Name\");\r\n$dg -> set_col_title(\"isActive\", \"Active?\");\r\n$dg -> set_col_format(\"email\", \"email\");\r\n$dg -> set_col_format(\"isActive\", \"checkbox\");\r\n$dg -> enable_edit(\"FORM\", \"CRUD\");\r\n$dg -> set_row_color(\"\",\"\");\r\n$dg -> set_col_hidden('employeeNumber',true);\r\n$dg->enable_advanced_search(true);\r\n$dg -> set_col_edittype(\"isActive\", \"checkbox\",\"1:0\");\r\n$dg -> set_col_edittype(\"reportsTo\", \"select\", \"Select employeeNumber, concat(firstName, ' ', lastName) from employees\", true);\r\n// autocomplete that looks cities up with ajax (sample-select-dataUrl.php) as you type,\r\n// the way you would for a table too large to send to the page in full\r\n$dg -> set_col_edittype(\"officeCode\", \"autocomplete\", \r\n\tarray('sql' => 'Select officeCode,city from offices', \r\n\t\t  'ajaxDataUrl' => 'sample-select-dataUrl.php'), false);\r\n\r\n// - or -\r\n//$dg -> set_col_edittype(\"officeCode\", \"autocomplete\", \"1:San Francisco;2:Boston;3:NYC;4:Paris;5:Tokyo;6:Sydney;7:London\");\r\n\r\n$dg->enable_search(true);\r\n\r\n$sizeUpSelect = <<<BEFORESHOWFORM\r\nfunction(status, rowid)\r\n{\r\n\t$(\"#reportsTo\").attr(\"size\", 10);\r\n}\r\nBEFORESHOWFORM;\r\n$dg->add_event('jqGridAddEditBeforeShowForm', $sizeUpSelect);\r\n\r\n\r\n$dg->set_grid_property(array(\"footerrow\"=>true));\r\n$loadComplete = <<<LOADCOMPLETE\r\nfunction ()\r\n{\r\n    var colSum = $('#employees').jqGrid('getCol', 'isActive', false, 'sum');\r\n    $('#employees').jqGrid('footerData', 'set', { firstName: 'Active Count:', 'isActive': colSum });\r\n    $('tr.footrow td[aria-describedby=employees_isActive]').text(colSum);\r\n}\r\nLOADCOMPLETE;\r\n$dg->add_event(\"jqGridLoadComplete\", $loadComplete);\r\n\r\n\r\n$dg->set_col_property('jobTitle', array('editable'=>false,'hidedlg'=>true));\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_format",
+            "enable_edit",
+            "set_row_color",
+            "set_col_hidden",
+            "enable_advanced_search",
+            "set_col_edittype",
+            "enable_search",
+            "add_event",
+            "set_grid_property",
+            "set_col_property",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "hyperlink_click_event.php",
+        "title": "Add Click Event to Hyperlink",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"select * from products\", \"productCode\", \"products\");\r\n$dg -> set_col_title(\"productCode\", \"Product Code\");\r\n$dg -> set_col_title(\"productName\", \"Product Name\");\r\n$dg -> set_col_title(\"productLine\", \"Product Line\");\r\n\r\n\r\n$dg->set_col_format(\"productLine\", \"showlink\", array(\"baseLinkUrl\"=>\"javascript:\", 'target'=>'_self',\r\n\t\"showAction\"=>\"myFunction(jQuery('#products'),'\", \r\n\t\"addParam\"=>\"');\"));                                                                                                                           \r\n\r\n$dg->set_col_format(\"productName\", \"showlink\", array(\"baseLinkUrl\"=>\"javascript:\", 'target'=>'_self',\t\r\n\t\"showAction\"=>\"phpGridSiteAjaxSearch(jQuery('#products'),'\", \r\n\t\"addParam\"=>\"');\"));                                                                                                                           \r\n\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_format",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "image_display.php",
+        "title": "Image Display",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT Image, productCode, productName, productLine, productVendor, quantityInStock, MSRP FROM products\", \"productCode\", \"products\");\n\n// the column holds paths relative to this page, e.g. SampleImages/motorcycle.jpg\n$dg->set_col_img(\"Image\");\n// images stored in the database as base64 work the same way with a data: URL prefix:\n// $dg->set_col_img(\"picture\", \"data:image/png;base64,\");\n\n$dg->set_col_title(\"Image\", \"Image\");\n$dg->set_col_title(\"productCode\", \"Code\");\n$dg->set_col_title(\"productName\", \"Product\");\n$dg->set_col_title(\"productLine\", \"Line\");\n$dg->set_col_title(\"productVendor\", \"Vendor\");\n$dg->set_col_title(\"quantityInStock\", \"In stock\");\n$dg->set_col_width(\"Image\", 80);\n$dg->set_col_width(\"productName\", 260);\n$dg->set_col_align(\"quantityInStock\", \"right\");\n$dg->set_col_align(\"MSRP\", \"right\");\n$dg->set_col_currency(\"MSRP\", \"$\");\n$dg->set_caption(\"Products\");\n$dg->enable_autowidth(true);\n\n$dg->display();\n?>",
+        "calls": [
+            "set_col_img",
+            "set_col_title",
+            "set_col_width",
+            "set_col_align",
+            "set_col_currency",
+            "set_caption",
+            "enable_autowidth",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "index-db2.php",
+        "title": "phpGrid DB2 Demo2",
+        "php": "<?php    \nif (!empty($_GET[\"file\"]))\n{\n    $f = $_GET[\"file\"];\n    \n    $f = str_replace(\".php\",\"\",$f);\n    \n    // remote file inclusion attempt fix\n    if (strtolower($f) == 'index')\n        die(\"File doesn't exist or potential remote file inclusion attempt!\");\n\n    if (strpos($f,\".\")!==false)\n        die(\"File doesn't exist or potential remote file inclusion attempt\");\n        \n    $f = \"../examples/$f.php\";\n    if (!file_exists($f))\n        die(\"File doesn't exist or potential remote file inclusion attempt\");\n\n    $code = file_get_contents($f);\n    \n    // replace db settings with placeholder\n    $code = preg_replace('/(\"hostname\"=>\")[^\"].*\"/i','$1HOSTNAME\"',$code);\n    $code = preg_replace('/(\"username\"=>\")[^\"].*\"/i','$1USERNAME\"',$code);\n    $code = preg_replace('/(\"password\"=>\")[^\"]?.*\"/i','$1PASSWORD\"',$code);\n    \n    highlight_string($code);\n    echo \"<br>&nbsp;\";\n    die;\n}    \n\nfunction filesToArray($dir) \n{\n    $result = array();\n    $cdir = scandir($dir);\n    $ignore_files = ['index.php', 'l', 'save_selected_rows.php', 'save_virtual_column.php', 'save_local_array.php'];\n    foreach ($cdir as $key => $value){\n       if(in_array(strtolower($value), $ignore_files) || \n          substr($value, 0, 1) === '.' || \n          strpos(strtolower($value), '.csv') > 0 || \n          is_dir($dir . DIRECTORY_SEPARATOR . $value)){\n          // do nothing\n       } else {\n            $result[] = $value;\n       }\n    }\n\n    return $result;\n}\n$examples = filesToArray(\"../examples\");\n// print_r($examples);\n\nfunction folderToArray($dir){\n  $folders = array();\n  $cdir = scandir($dir);\n  foreach ($cdir as $key => $value){\n      // echo $value . ' : '. is_dir('../css' . DIRECTORY_SEPARATOR . $value) .\"\\n\";\n     // only jQuery UI themes can be swapped in the demo frame (css/modern has none)\n     if(substr($value, 0, 1) !== '.' && is_file($dir . DIRECTORY_SEPARATOR . $value . DIRECTORY_SEPARATOR . 'jquery-ui.css')){\n          $folders[] = $value;\n     }\n  }\n\n  return $folders;\n}\n\n$themes = folderToArray('../css');\n// print_r($themes);\n?>\n\n<?php \n        $isIndex = strtolower(basename(__FILE__, '.php')) == 'index';\n\n        foreach($examples as $k=>$v) {\n\n            // url_hash_name is used to add hash to URL\n\n            $fname = $url_hash_name = str_replace(\".php\",\"\",$v);\n            $fname = str_replace(\"_\",\" \",$fname);\n            $fname = str_replace(\"-\",\" \",$fname);\n            $fname = str_replace('Phpgrid', 'phpGrid', ucwords($fname));\n\n            if (trim($fname) == 'Wysiwyg') $fname = 'WYSIWYG Editor';\n\n            $active = (($isIndex && ($v == 'basic_phpgrid.php')) ? \"active\" : \"\");\n            echo \"<a class='list-group-item \". $active .\"' href='$v' onclick=\\\"\n\n              jQuery('#code').load('index.php?file=$v'); \n              $('#grid-demo-tabs a:first').tab('show');\n              window.location.hash = '$url_hash_name';\n              $('.sidenav.list-group a').removeClass('active');\n              $(this).addClass('active');\\\" \n              target='demo_frame'> $fname </a>\" .\"\\n\";\n        }\n        ?>\n\n<?php foreach($themes as $t): ?>\n\n<?php echo $t; ?>\n<?php echo ucwords($t) ?>\n<?php endforeach; ?>",
+        "calls": [],
+        "lite": false
+    },
+    {
+        "file": "inline_edit_action_column.php",
+        "title": "Editable Datagrid - Inline Edit Action Column",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\", \"Customer No.\");\r\n\r\n$dg->set_col_hidden('comments');\r\n$dg -> enable_edit(\"INLINE\");\r\n$dg->set_col_edittype('orderNumber', 'select', 'select orderNumber, orderNumber from orders');\r\n\r\n/*$onSelectCell = <<<ONSELECTCELL\r\nfunction(evt, rowid, col_index, cellContent)\r\n{\r\n// var cont = $('#orders').jqGrid('getCell',rowid,'customerNumber');\r\n$('#jqg1_orderDate').text($('#orders').jqGrid('getCell',rowid,'orderDate'));\r\n}\r\nONSELECTCELL;\r\n$dg -> add_event(\"jqGridCellSelect\", $onSelectCell);\r\n*/\r\n\r\n$dg->add_column(\"actions\", array('name'=>'actions',\r\n    'index'=>'actions',\r\n    'width'=>'70',\r\n    'formatter'=>'actions',\r\n    'formatoptions'=>array('keys'=>true, 'editbutton'=>true, 'delbutton'=>true)),'Actions');\r\n\r\n//$dg->set_theme('aristo');\r\n$dg -> display();\r\n\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "enable_edit",
+            "set_col_edittype",
+            "add_column",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "integrated_search.php",
+        "title": "Integrated Search",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\",  \"Customer No.\");\r\n\r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// change default caption\r\n$dg -> set_caption(\"Orders List\");\r\n\r\n// set export type\r\n$dg -> enable_export('EXCEL');\r\n\r\n// enable integrated search\r\n$dg -> enable_search(true);\r\n\r\n$dg->enable_edit('FORM', 'CRUD');\r\n$dg->set_col_edittype('status', 'select', 'Open:Open;Shipped:Shipped;Cancelled:Cancelled;Disputed:Disputed;On Hold:On Hold');\r\n\r\n$dg-> set_col_readonly(\"orderNumber\"); \r\n$dg->enable_kb_nav(true);\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_caption",
+            "enable_export",
+            "enable_search",
+            "enable_edit",
+            "set_col_edittype",
+            "set_col_readonly",
+            "enable_kb_nav",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "integrated_search_prefilled_filter.php",
+        "title": "phpGrid - Integrated Search with Prefilled Filter",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->set_col_edittype('status', 'select', 'Open:Open;Shipped:Shipped;Cancelled:Cancelled;Disputed:Disputed;On Hold:On Hold');\n$dg->enable_search(true);\n$dg->display();\n?>",
+        "calls": [
+            "set_col_edittype",
+            "enable_search",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "json_source.php",
+        "title": "JSON FORM",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nconst MAX_NOTES = 10;\n\nrequire_once(\"../conf.php\");\nif (!isset($HTTP_POST_VARS) && isset($_POST)){ $HTTP_POST_VARS = $_POST;}  // backward compability when register_long_arrays = off in config\n\n$theme_name = (isset($_POST['_gridThemeRoller']))? $_POST['_gridThemeRoller']:'start';\n?>\n\n<?php\n$json = \n'{\n    \"data\":{\n      \"id\":1,\n      \"title\":null,\n      \"company_name\":\"ABC Inc.\",\n      \"name\":\"Joe Blow\",\n      \"location_name\":\"Main Office\",\n      \"email\":\"info@examle.com\",\n      \"cell_phone\":\"9998881111\",\n      \"alternate_phone\":\"\",\n      \"billing_street\":\"3333 Nowhere Circle\",\n      \"billing_city\":\"Flow Harbor\",\n      \"billing_province\":\"FL\",\n      \"billing_postcode\":\"34695\",\n      \"billing_country\":\"United States\",\n      \"shipping_street\":\"3330 Nowhere Circle\",\n      \"shipping_city\":\"Flow Harbor\",\n      \"shipping_province\":\"FL\",\n      \"shipping_postcode\":\"34695\",\n      \"shipping_country\":\"United States\",\n      \"quote_amount\":null,\n      \"quote_type\":null,\n      \"assigned_user_id\":null,\n      \"created_at\":\"2022-06-15 14:29:59\",\n      \"updated_at\":\"2022-06-15 14:29:59\",\n      \"notes\":[\n         {\n            \"id\":1,\n            \"notable_id\":1,\n            \"subject\":\"Added new note\",\n            \"notable_type\":\"App\\\\\\\\Models\\\\\\\\Lead\",\n            \"posted_type\":\"App\\\\\\\\Models\\\\\\\\User\",\n            \"posted_id\":2,\n            \"note\":\"This is a new note\",\n            \"created_at\":\"2022-06-27 16:26:25\",\n            \"updated_at\":\"2022-06-27 16:26:25\",\n            \"created_at_string\":\"2022-06-27 16:26:25\",\n            \"created_at_diff_string\":\"2022-06-27 16:26:25\",\n            \"updated_at_string\":\"2022-06-27 16:26:25\"\n         },\n         {\n            \"id\":2,\n            \"notable_id\":2,\n            \"subject\":\"Added new note 2\",\n            \"notable_type\":\"App\\\\\\\\Models\\\\\\\\Lead\",\n            \"posted_type\":\"App\\\\\\\\Models\\\\\\\\User\",\n            \"posted_id\":2,\n            \"note\":\"This is a new note 2\",\n            \"created_at\":\"2022-06-27 16:26:25\",\n            \"updated_at\":\"2022-06-27 16:26:25\",\n            \"created_at_string\":\"2022-06-27 16:26:25\",\n            \"created_at_diff_string\":\"2022-06-27 16:26:25\",\n            \"updated_at_string\":\"2022-06-27 16:26:25\"\n         },\n         {\n            \"id\":3,\n            \"notable_id\":3,\n            \"subject\":\"Added new note 3\",\n            \"notable_type\":\"App\\\\\\\\Models\\\\\\\\Lead\",\n            \"posted_type\":\"App\\\\\\\\Models\\\\\\\\User\",\n            \"posted_id\":2,\n            \"note\":\"This is a new note 3\",\n            \"created_at\":\"2022-06-27 16:26:25\",\n            \"updated_at\":\"2022-06-27 16:26:25\",\n            \"created_at_string\":\"2022-06-27 16:26:25\",\n            \"created_at_diff_string\":\"2022-06-27 16:26:25\",\n            \"updated_at_string\":\"2022-06-27 16:26:25\"\n         }\n      ]\n   }\n}';\n\n// prepare data for grid to consume\n$data = json_decode($json, true)['data'];\n$id = $data['id'];\n$notes = $data['notes'];\n$noteCnt = count($notes);\nunset($data['notes']);\n\nfor($i = 0; $i < $noteCnt; $i++){\n    $data[\"note_id_\".($i+1)] = $notes[$i]['id'];\n    $data[\"note_subject_\".($i+1)] = $notes[$i]['subject'];\n    $data[\"note_note_\".($i+1)] = $notes[$i]['note'];\n}\n\n$dataArray[] = $data;\n//var_dump(dataArray);\n\n$dg = new C_DataGrid($dataArray, \"id\", \"dataArray\");\n\n// must use bootstrap theme\n$dg->set_theme('bootstrap');\n\n// hide some fields\n$dg->set_col_hidden('created_at', false);\n$dg->set_col_hidden('updated_at', false);\n\n$dg->enable_resize(false);\n\n// add note header and rename title\nfor($i = 0; $i < $noteCnt; $i++){\n    $cnt = $i+1;\n\n    $dg -> add_form_group_header('note_id_'.$cnt, 'Note #'.$cnt);\n\n    $dg->set_col_title('note_id_'.$cnt, 'ID');\n    $dg->set_col_title('note_subject_'.$cnt, 'Subject');\n    $dg->set_col_title('note_note_'.$cnt, 'Note');\n}\n\n// add custom form button \n$beforeShowForm = <<<BEFORESHOWFORM\nfunction () {\n    $('<a href=\"#\" id=\"btnAddNote\">Add Note</a>')\n        .click(function() {\n\n            let noteCnt = $('tr[id^=\"tr_note_note_\"]').length;\n            let noteCntNext = noteCnt+1;\n\n            // if the node by the next note count exists, we skip to the next until find node doesn't exist\n            noteCntNext = getNoteCountNext(noteCntNext);\n\n            let newNote = \n                   `<tr class=\"FormData\"><td class=\"CaptionTD ui-widget-content\" colspan=\"100%\"><div class=\"form_group_header\"><strong>Note #\\${noteCntNext}</strong>  <button onClick=\"removeNote(this, \\${noteCntNext})\">x</button>  </div></td></tr>\n\n                    <tr class=\"FormData\" id=\"tr_note_id_\\${noteCntNext}\"><td class=\"CaptionTD\">ID</td><td class=\"DataTD\"><input type=\"text\" size=\"30\" id=\"note_id_\\${noteCntNext}\" name=\"note_id_\\${noteCntNext}\" role=\"textbox\" class=\"FormElement form-control\"></td></tr>\n\n                    <tr class=\"FormData\" id=\"tr_note_subject_\\${noteCntNext}\"><td class=\"CaptionTD\">Subject</td><td class=\"DataTD\"><input type=\"text\" size=\"30\" id=\"note_subject_\\${noteCntNext}\" name=\"note_subject_\\${noteCntNext}\" role=\"textbox\" class=\"FormElement form-control\"></td></tr>\n\n                    <tr class=\"FormData\" id=\"tr_note_note_\\${noteCntNext}\"><td class=\"CaptionTD\">Note</td><td class=\"DataTD\"><input type=\"text\" size=\"30\" id=\"note_note_\\${noteCntNext}\" name=\"note_note_\\${noteCntNext}\" role=\"textbox\" class=\"FormElement form-control\"></td></tr>`;\n\n            $('#tr_note_note_' + noteCnt).after(newNote);\n\n            if (noteCntNext === 10) {\n                $(this).hide();\n            }\n\n        })\n        .addClass(\"fm-button\")\n        .prependTo(\"#Act_Buttons>td.EditButton\");\n}\nBEFORESHOWFORM;\n\n$dg->add_event('jqGridAddEditBeforeShowForm', $beforeShowForm);\n\n$dg->enable_edit('FORM', 'U', 'edit_json.php');\n$dg->display();\n?>\n\n<?= $id ?>",
+        "calls": [
+            "set_theme",
+            "set_col_hidden",
+            "enable_resize",
+            "add_form_group_header",
+            "set_col_title",
+            "add_event",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "large_dataset with 3M records.php",
+        "title": "Large database| phpGrid",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM salaries\", \"emp_no\", \"salaries\",\n\t\t\t\t\t\t\t\t\t\t\t\tarray(\"hostname\"=>\"localhost\",\n\t\t\t\t\t\t\t\t\t\t\t\t\"username\"=>\"root\",\n\t\t\t\t\t\t\t\t\t\t\t\t\"password\"=>\"\",\n\t\t\t\t\t\t\t\t\t\t\t\t\"dbname\"=>\"employees\", \n\t\t\t\t\t\t\t\t\t\t\t\t\"dbtype\"=>\"mysql\", \n\t\t\t\t\t\t\t\t\t\t\t\t\"dbcharset\"=>\"utf8\"));\n$dg->enable_edit('INLINE')->set_dimension('800px');\n$dg->enable_pagecount(false);\n$dg->enable_export(true);\n$dg -> display();\n?>",
+        "calls": [
+            "enable_edit",
+            "set_dimension",
+            "enable_pagecount",
+            "enable_export",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "load_form.php",
+        "title": "Load Form",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"select * from employees\", \"employeeNumber\", \"employees\");\n$dg -> set_col_title(\"employeeNumber\", \"Employee no.\");\n$dg -> set_col_title(\"lastName\", \"Last name\");\n$dg -> set_col_title(\"firstName\", \"First name\");\n$dg -> set_col_title(\"isActive\", \"Active\");\n$dg -> set_col_title(\"extension\", \"Extension\");\n$dg -> set_col_title(\"email\", \"Email\");\n$dg -> set_col_title(\"officeCode\", \"Office\");\n$dg -> set_col_title(\"reportsTo\", \"Reports to\");\n$dg -> set_col_title(\"jobTitle\", \"Job title\");\n$dg -> set_col_format(\"email\", \"email\");\n$dg -> set_col_format(\"isActive\", \"checkbox\");\n$dg -> enable_edit(\"FORM\");\n$dg -> set_col_readonly(\"employeeNumber\");\n\n$dg -> set_col_edittype(\"isActive\", \"checkbox\",\"1:0\");\n// the sample data stores \"reports to nobody\" as 0, so offer it as a real choice\n$dg -> set_col_edittype(\"reportsTo\", \"select\", \"SELECT 0, 'No manager' UNION ALL SELECT employeeNumber, concat(firstName, ' ', lastName) FROM employees\");\n$dg -> set_col_edittype(\"officeCode\", \"autocomplete\", \"Select officeCode,city from offices\",false);\n// - or -\n//$dg -> set_col_edittype(\"officeCode\", \"autocomplete\", \"1:San Francisco;2:Boston;3:NYC;4:Paris;5:Tokyo;6:Sydney;7:London\");\n\n$dg->form_only()->load_form(1002)\n  //->redirect_after_submit('http://php.net')\n  ->add_form_group_header('employeeNumber', 'Employee info')->add_form_group_header('email', 'Contact & role')\n  ->add_form_tooltip('email', 'Work address, e.g. name@classicmodelcars.com');//->set_form_dimension('600px');\n\n$dg -> display();\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_format",
+            "enable_edit",
+            "set_col_readonly",
+            "set_col_edittype",
+            "form_only",
+            "load_form",
+            "add_form_group_header",
+            "add_form_tooltip",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "load_on_scroll.php",
+        "title": "Load Grid using vertical scroll",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\",  \"Customer No.\");\r\n\r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// change default caption\r\n$dg -> set_caption(\"Orders List\");\r\n\r\n// set export type\r\n$dg -> enable_export('EXCEL');\r\n\r\n// enable integrated search\r\n$dg -> enable_search(true);\r\n\r\n// set height and weight of datagrid\r\n$dg -> set_dimension(800, 600); \r\n\r\n// increase pagination size to 40 from default 20\r\n$dg -> set_pagesize(40);\r\n\r\n// use vertical scroll to load data\r\n$dg -> set_scroll(true);\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_caption",
+            "enable_export",
+            "enable_search",
+            "set_dimension",
+            "set_pagesize",
+            "set_scroll",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "local_array.php",
+        "title": "Load Grid from Local Data Array with Theme Changer",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");\r\nif (!isset($HTTP_POST_VARS) && isset($_POST)){ $HTTP_POST_VARS = $_POST;}  // backward compability when register_long_arrays = off in config\r\n\r\n$theme_name = (isset($_POST['_gridThemeRoller']))? $_POST['_gridThemeRoller']:'start';\r\n?>\r\n\n<?php\r\n\r\n$name = array('Bonado', 'Sponge', 'Decker', 'Snob', 'Kocoboo');\r\n//*\r\nfor ($i = 0; $i < 200; $i++)\r\n{\r\n\t$data1[$i]['id']    = $i+1;\r\n\t$data1[$i]['foo']    = md5(rand(0, 10000));\r\n\t$data1[$i]['bar1']    = 'bar'.($i+1);\r\n\t$data1[$i]['bar2']    = 'bar'.($i+1);\r\n\t$data1[$i]['cost']    = rand(0, 100);\r\n\t$data1[$i]['name']\t  = $name[rand(0, 4)];\r\n\t$data1[$i]['quantity'] = rand(0, 100);\r\n\t$data1[$i]['discontinued'] = rand(0, 1);\r\n\t$data1[$i]['email']\t= 'grid_'. rand(0, 100) .'@example.com';\r\n\t$data1[$i]['notes'] = '';\r\n}\r\n/**/\r\n\r\n$dg = new C_DataGrid($data1, \"id\", \"data1\");\r\n$dg->set_col_title(\"id\", \"ID\")->set_col_width('id', 20);\r\n$dg->set_col_title(\"foo\", \"Foo\");\r\n$dg->set_col_title(\"bar\", \"Bar\");\r\n$dg->set_col_title('discontinued', 'disc.')->set_col_width('discontinued', 35);\r\n$dg->set_col_align('cost', 'right')->set_col_currency('cost', '$');\r\n$dg->set_col_width('bar1', 40);\r\n$dg->set_col_width('quantity', 220);\r\n$dg->set_row_color('lightblue', 'yellow', 'lightgray');\r\n$dg->enable_search(true);\r\n$dg->enable_edit('FORM', 'CRUD');\r\n$dg->enable_export('EXCEL');\r\n$dg->enable_resize(true);\r\n$dg->set_col_format('email', 'email');\r\n$dg->set_col_dynalink('name', 'http://example.com', array(\"id\", \"name\"));\r\n$dg->set_caption('Array Data Test');\r\n$dg->set_col_hidden('bar2');\r\n$dg->set_col_property('notes', array('edittype'=>'textarea','editoptions'=>array('cols'=>40,'rows'=>10)))->set_col_wysiwyg('notes');\r\n$dg->set_dimension(900, 400);\r\n//$dg->set_multiselect(true);\r\n\r\n$dg->set_conditional_value('discontinued', '==1',  array(\"TCellStyle\"=>\"tstyle\"));\r\n$dg->set_conditional_format(\"cost\",\"CELL\",array(\"condition\"=>\"lt\",\"value\"=>\"20.00\",\"css\"=> array(\"color\"=>\"black\",\"background-color\"=>\"yellow\")));\r\n\r\n$dg->set_theme($theme_name);\r\n\r\n$dg -> set_col_property(\"quantity\",  array(\"sorttype\"=>\"integer\"));  // fix sort\r\n$dg -> set_col_property(\"cost\",  array(\"sorttype\"=>\"currency\"));  // fix sort\r\n\r\n$dg->set_grid_property(array(\"footerrow\"=>true));\r\n$dg->set_databar('quantity', 'blue');\r\n\r\n$dg->display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_width",
+            "set_col_align",
+            "set_col_currency",
+            "set_row_color",
+            "enable_search",
+            "enable_edit",
+            "enable_export",
+            "enable_resize",
+            "set_col_format",
+            "set_col_dynalink",
+            "set_caption",
+            "set_col_hidden",
+            "set_col_property",
+            "set_col_wysiwyg",
+            "set_dimension",
+            "set_conditional_value",
+            "set_conditional_format",
+            "set_theme",
+            "set_grid_property",
+            "set_databar",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "local_array_from_db.php",
+        "title": "Local Array from Database",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\nuse phpCtrl\\C_Database;\r\n\r\nrequire_once(\"../conf.php\");\r\n?>\r\n\n<?php\r\n\r\n$sql = 'select\r\ns.supplierCode, s.supplierZip, s.supplierPhonenumber,\r\nspl.productLineNo, spl.productLine,\r\np.productName, p.MSRP\r\nfrom suppliers s\r\ninner join supplierproductlines spl on s.supplierName = spl.supplierName\r\ninner join products p on s.supplierZip = p.supplierZip';\r\n\r\n$db = new C_DataBase(PHPGRID_DB_HOSTNAME, PHPGRID_DB_USERNAME, PHPGRID_DB_PASSWORD, PHPGRID_DB_NAME, PHPGRID_DB_TYPE,PHPGRID_DB_CHARSET);\r\n$results = $db->db_query($sql);\r\n$data1 = array();\r\n$count = 0;\r\n\r\nwhile($row = $db->fetch_array_assoc($results)) {\r\n\t$data_row = array();\r\n\tfor($i = 0; $i < $db->num_fields($results); $i++) {\r\n\t\t$col_name = $db->field_name($results, $i);\r\n\t\t$data1[$count][$col_name] = $row[$col_name];\r\n\t}\r\n\t$count++;\r\n}\r\n\r\n$dg = new C_DataGrid($data1, \"id\", \"data1\");\r\n$dg->enable_edit('INLINE');\r\n$dg->display();\r\n?>",
+        "calls": [
+            "db_query",
+            "fetch_array_assoc",
+            "num_fields",
+            "field_name",
+            "enable_edit",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "locale_setting.php",
+        "title": "PHP Datagrid - Locale Setting",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg->set_locale('es');        \r\n$dg->enable_edit('FORM');\r\n\r\n$dg -> set_col_property(\"requiredDate\", \r\n                             array(\"formatter\"=>\"date\",\r\n                                   \"formatoptions\"=>array(\"srcformat\"=>\"Y-m-d\",\"newformat\"=>\"m/d/Y\"),\r\n                                   \"editoptions\"=>array(\r\n                                        \"dataInit\"=>\"function(el) {\r\n                                        \t$(el).datepicker( $.datepicker.regional[ 'es' ] )\r\n                                        }\")));\r\n$dg -> display();  \r\n?>",
+        "calls": [
+            "set_locale",
+            "enable_edit",
+            "set_col_property",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "main_test.php",
+        "title": "A Basic PHP Datagrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg->enable_rownumbers(true);\r\n\r\n$dg -> before_script_end =\r\n                \"cm = jQuery('#orders').jqGrid('getGridParam', 'colModel'),\r\n\r\n                saveObjectInLocalStorage = function (storageItemName, object) {\r\n                    if (typeof window.localStorage !== 'undefined') {\r\n                        console.log(object);\r\n                        window.localStorage.setItem(storageItemName, JSON.stringify(object));\r\n                    }\r\n                },\r\n                removeObjectFromLocalStorage = function (storageItemName) {\r\n                    if (typeof window.localStorage !== 'undefined') {\r\n                        window.localStorage.removeItem(storageItemName);\r\n                    }\r\n                },\r\n                getObjectFromLocalStorage = function (storageItemName) {\r\n                    if (typeof window.localStorage !== 'undefined') {\r\n                        return JSON.parse(window.localStorage.getItem(storageItemName));\r\n                    }\r\n                },\r\n                myColumnStateName = 'ColumnChooserAndLocalStorage.colState',\r\n                saveColumnState = function (perm) {\r\n                    // console.log('hi');\r\n                    // console.log(this);\r\n                    var colModel = this.jqGrid('getGridParam', 'colModel'), i, l = colModel.length, colItem, cmName,\r\n                        postData = this.jqGrid('getGridParam', 'postData'),\r\n                        columnsState = {\r\n                            search: this.jqGrid('getGridParam', 'search'),\r\n                            page: this.jqGrid('getGridParam', 'page'),\r\n                            sortname: this.jqGrid('getGridParam', 'sortname'),\r\n                            sortorder: this.jqGrid('getGridParam', 'sortorder'),\r\n                            permutation: perm,\r\n                            colStates: {}\r\n                        },\r\n                        colStates = columnsState.colStates;\r\n\r\n                    if (typeof (postData.filters) !== 'undefined') {\r\n                        columnsState.filters = postData.filters;\r\n                    }\r\n\r\n                    for (i = 0; i < l; i++) {\r\n                        colItem = colModel[i];\r\n\r\n                        console.log(colItem.name + ': ' + colItem.width);\r\n                        cmName = colItem.name;\r\n                        if (cmName !== 'rn' && cmName !== 'cb' && cmName !== 'subgrid') {\r\n                            colStates[cmName] = {\r\n                                width: colItem.width,\r\n                                hidden: colItem.hidden\r\n                            };\r\n                        }\r\n                    }\r\n                    saveObjectInLocalStorage(myColumnStateName, columnsState);\r\n\r\n\r\n                },\r\n                myColumnsState = null,\r\n                isColState = false,\r\n                restoreColumnState = function (colModel) {\r\n                    var colItem, i, l = colModel.length, colStates, cmName,\r\n                        columnsState = getObjectFromLocalStorage(myColumnStateName);\r\n\r\n                    if (columnsState) {\r\n                        colStates = columnsState.colStates;\r\n                        for (i = 0; i < l; i++) {\r\n                            colItem = colModel[i];\r\n                            cmName = colItem.name;\r\n                            if (cmName !== 'rn' && cmName !== 'cb' && cmName !== 'subgrid') {\r\n                                colModel[i] = $.extend(true, {}, colModel[i], colStates[cmName]);\r\n                            }\r\n                        }\r\n                    }\r\n                    return columnsState;\r\n                },\r\n                firstLoad = true;\r\n\r\n            myColumnsState = restoreColumnState(cm);\r\n            isColState = typeof (myColumnsState) !== 'undefined' && myColumnsState !== null;\";\r\n\r\n$gridComplete = <<<GRIDCOMPLETE\r\nfunction ()\r\n{\r\n  //  console.log('firstload: ' + firstLoad);\r\n  //  console.log(isColState);\r\n  //  console.log(myColumnsState);\r\n\r\n    $(this).jqGrid(\"remapColumns\", myColumnsState.permutation, true);\r\n\r\n   if (firstLoad) {\r\n        firstLoad = false;\r\n        if (isColState) {\r\n            $(this).jqGrid(\"remapColumns\", myColumnsState.permutation, true);\r\n        }\r\n    }\r\n   saveColumnState.call($(this), this.p.remapColumns);\r\n}\r\nGRIDCOMPLETE;\r\n\r\n$dg->add_event(\"jqGridLoadComplete\", $gridComplete);\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "enable_rownumbers",
+            "add_event",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "master_detail.php",
+        "title": "Master/Detail, Parent/Child PHP Datagrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg->set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg->set_col_title(\"orderDate\", \"Order Date\");\r\n$dg->set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg->set_col_title(\"customerNumber\", \"Customer No.\");\r\n\r\n$dg->set_pagesize(10);\r\n$dg->enable_search(true);\r\n$dg->enable_export('HTML');\r\n\r\n$dg->enable_search(true);\r\n// enable edit\r\n//$dg->enable_edit(\"INLINE\", \"CRUD\");\r\n\r\n// hide a column\r\n//$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// read only columns, one or more columns delimited by comma\r\n//$dg -> set_col_readonly(\"orderDate, customerNumber\");\r\n\r\n// required fields\r\n$dg -> set_col_required(\"orderNumber, customerNumber\");\r\n\r\n$dg->set_query_filter(\"status ='Shipped'\");\r\n// multiple select\r\n//$dg->enable_export('PDF');\r\n\r\n// second grid as detail grid. Notice it is just another regular phpGrid with properites.\r\n$sdg = new C_DataGrid(\"SELECT orderNumber,productCode,quantityOrdered,priceEach FROM orderdetails\", array(\"productCode\", \"orderNumber\"), \"orderdetails\");\r\n$sdg -> set_query_filter(\"quantityOrdered>30\");\r\n$sdg->set_col_title(\"orderNumber\", \"Order No.\");\r\n$sdg->set_col_title(\"productCode\", \"Product Code\");\r\n$sdg->set_col_title(\"quantityOrdered\", \"Quantity\");\r\n$sdg->set_col_title(\"priceEach\", \"Unit Price\");\r\n$sdg->set_col_dynalink(\"productCode\", \"http://www.example.com/\", \"orderLineNumber\", '&foo');\r\n$sdg->set_col_format('orderNumber','integer', array('thousandsSeparator'=>'','defaultValue'=>''));\r\n$sdg->set_col_currency('priceEach','$');\r\n\r\n$sdg->set_col_readonly('productCode');\r\n$sdg->enable_export('PDF');\r\n$sdg->set_dimension(800);\r\n\r\n$sdg->enable_search(true);\r\n\r\n// enable CRUD for master grid\r\n// $dg->enable_edit('INLINE', 'CRUD');\r\n\r\n$dg->set_masterdetail($sdg, 'orderNumber');\r\n\r\n// enable CRUD for detail grid\r\n$sdg->enable_edit(\"INLINE\", \"CRUD\");\r\n\r\n//$dg->set_dimension(400);\r\n//$sdg->set_dimension(400);\r\n\r\n// automatically select a row onload\r\n// $dg->before_script_end ='setTimeout(function(){jQuery(\"#orders\").jqGrid(\"setSelection\", 10101, true);}, 1000);';\r\n\r\n// Set detail grid title with selectRow event\r\n$selectRow  = <<<SELECTROW\r\nfunction(status, row_id) {\r\n\r\n    var gview_row_id = '#gview_orders_d1';\r\n\r\n    setTimeout(function(){\r\n        $(gview_row_id + ' > div.ui-jqgrid-titlebar').text(row_id)\r\n    },100);\r\n}\r\nSELECTROW;\r\n\r\n$dg->add_event(\"jqGridSelectRow\",$selectRow);\r\n\r\n\r\n$dg->display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_pagesize",
+            "enable_search",
+            "enable_export",
+            "set_col_required",
+            "set_query_filter",
+            "set_col_dynalink",
+            "set_col_format",
+            "set_col_currency",
+            "set_col_readonly",
+            "set_dimension",
+            "set_masterdetail",
+            "enable_edit",
+            "add_event",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "master_detail_aliasfk.php",
+        "title": "Master/Detail with Alias FK, Parent/Child PHP Datagrid",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$sg = new C_DataGrid(\"SELECT employeeNumber, employeeNumber as salesRepEmployeeNumber, lastName, firstName, email, jobTitle FROM  employees\",\"employeeNumber\",\"employees\");\n$sg_d1 = new C_DataGrid(\"SELECT customerNumber, customerName, city, state, salesRepEmployeeNumber, phone FROM customers\",\"customerNumber\",\"customers\");\n\n$sg->set_masterdetail($sg_d1, 'salesRepEmployeeNumber');\n$sg->enable_edit()->set_col_readonly(\"salesRepEmployeeNumber\");;\n$sg_d1->enable_edit();\n\n$sg->display();\n?>",
+        "calls": [
+            "set_masterdetail",
+            "enable_edit",
+            "set_col_readonly",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "master_detail_layout.php",
+        "title": "Master/Detail, Parent/Child with CSS Layout",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n        $dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", 'orders');\n        $dg->enable_edit(\"FORM\", \"CRUD\");\n        $dg->display();\n        ?>\n\n<?php\n        $dg2 = new C_DataGrid(\"select * from employees\", \"employeeNumber\", \"employees\");\n        $dg2->enable_edit(\"FORM\", \"CRUD\");\n        $dg2->display();\n        ?>\n\n<?php\n        $dg3 = new C_DataGrid(\"select * from offices\", \"officeCode\", \"offices\");\n        $dg3->enable_edit(\"FORM\", \"CRUD\");\n        $dg3->display();\n        ?>",
+        "calls": [
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "master_detail_layout_css.php",
+        "title": "Master/Detail, Parent/Child with CSS Layout",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$sdg = new C_DataGrid(\"SELECT orderNumber,productCode,quantityOrdered,priceEach FROM orderdetails\", \n\t\t\t\tarray(\"productCode\", \"orderNumber\"), \"orderdetails\");\n$dg->set_pagesize(50);\n$dg->set_masterdetail($sdg, 'orderNumber');\n$dg->set_dimension('500');\n$sdg->set_dimension('400');\n$dg->display();\n?>",
+        "calls": [
+            "set_pagesize",
+            "set_masterdetail",
+            "set_dimension",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "master_detail_multiple.php",
+        "title": "Master/Detail, Parent/Child PHP Datagrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n//suppliers master-detail\r\n$sg = new C_DataGrid(\"SELECT * FROM suppliers\",\"supplierCode\",\"suppliers\");\r\n$sg->set_sql_key(\"supplierName\");\r\n\r\n$sg->enable_export('PDF');\r\n\r\n// change column titles\r\n$sg->set_col_title(\"supplierCode\", \"Supplier Code\");\r\n$sg->set_col_title(\"supplierName\", \"Supplier Name\");\r\n$sg->set_col_title(\"supplierAddress\", \"Address\");\r\n$sg->set_col_title(\"supplierState\", \"State\");\r\n$sg->set_col_title(\"supplierZip\", \"Zip Code\");\r\n$sg->set_col_title(\"supplierPhoneNumber\", \"Phone Number\");\r\n\r\n//supplier detail 1: product lines\r\n$sg_d1 = new C_DataGrid(\"SELECT * FROM supplierproductlines\",\"productLineNo\",\"supplierproductlines\");\r\n$sg_d1->enable_export('PDF');\r\n// change column titles\r\n$sg_d1->set_col_title(\"productLineNo\", \"Product Line No.\");\r\n$sg_d1->set_col_title(\"productLine\", \"Product Line\");\r\n\r\n$sg_d1->set_col_hidden(\"supplierCode\");\r\n$sg_d1->set_col_hidden(\"supplierName\");\r\n$sg_d1->set_dimension(800);\r\n$sg->set_masterdetail($sg_d1, 'supplierName');\r\n\r\n//supplier detail2: products\r\n$sg_d2 = new C_DataGrid(\"SELECT * FROM products\",\"productCode\",\"products\");\r\n\r\n// change column titles\r\n$sg_d2->set_col_title(\"productCode\", \"Product Code\");\r\n$sg_d2->set_col_title(\"productName\", \"Product Name\");\r\n$sg_d2->set_col_title(\"productDescription\", \"Product Description\");\r\n$sg_d2->set_col_title(\"quantityInStock\", \"In-Stock\");\r\n$sg_d2->set_col_title(\"MSRP\", \"Retail Price\");\r\n\r\n$sg_d2->set_col_wysiwyg(\"productDescription\");\r\n$sg_d2->enable_export('HTML');\r\n//set detail 2 for suppliers\r\n$sg->set_masterdetail($sg_d2, 'supplierZip');\r\n\r\n$sg->enable_edit();\r\n$sg_d1->enable_edit();\r\n$sg_d2->enable_edit();\r\n\r\n$sg->display();\r\n?>",
+        "calls": [
+            "set_sql_key",
+            "enable_export",
+            "set_col_title",
+            "set_col_hidden",
+            "set_dimension",
+            "set_masterdetail",
+            "set_col_wysiwyg",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "master_detail_multiple_tabbed.php",
+        "title": "Master/Detail, Parent/Child PHP Datagrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n//suppliers master-detail\r\n$sg = new C_DataGrid(\"SELECT * FROM suppliers\",\"supplierCode\",\"suppliers\");\r\n$sg->set_sql_key(\"supplierName\");\r\n\r\n$sg->enable_export('PDF');\r\n\r\n// change column titles\r\n$sg->set_col_title(\"supplierCode\", \"Supplier Code\");\r\n$sg->set_col_title(\"supplierName\", \"Supplier Name\");\r\n$sg->set_col_title(\"supplierAddress\", \"Address\");\r\n$sg->set_col_title(\"supplierState\", \"State\");\r\n$sg->set_col_title(\"supplierZip\", \"Zip Code\");\r\n$sg->set_col_title(\"supplierPhoneNumber\", \"Phone Number\");\r\n\r\n$sg->enable_autowidth(true);\r\n\r\n//supplier detail 1: product lines\r\n$sg_d1 = new C_DataGrid(\"SELECT * FROM supplierproductlines\",\"productLineNo\",\"supplierproductlines\");\r\n$sg_d1->enable_export('PDF');\r\n// change column titles\r\n$sg_d1->set_col_title(\"productLineNo\", \"Product Line No.\");\r\n$sg_d1->set_col_title(\"productLine\", \"Product Line\");\r\n\r\n$sg_d1->set_col_hidden(\"supplierCode\");\r\n$sg_d1->set_col_hidden(\"supplierName\");\r\n\r\n$sg_d1->set_dimension('600px');\r\n\r\n$sg->set_masterdetail($sg_d1, 'supplierName');\r\n\r\n\r\n\r\n//supplier detail2: products\r\n$sg_d2 = new C_DataGrid(\"SELECT * FROM products\",\"productCode\",\"products\");\r\n\r\n// change column titles\r\n$sg_d2->set_col_title(\"productCode\", \"Product Code\");\r\n$sg_d2->set_col_title(\"productName\", \"Product Name\");\r\n$sg_d2->set_col_title(\"productDescription\", \"Product Description\");\r\n$sg_d2->set_col_title(\"quantityInStock\", \"In-Stock\");\r\n$sg_d2->set_col_title(\"MSRP\", \"Retail Price\");\r\n\r\n$sg_d2->set_col_wysiwyg(\"productDescription\");\r\n$sg_d2->enable_export('HTML');\r\n\r\n$sg_d2->set_dimension('600px');\r\n\r\n\r\n\r\n// $sg_d1->set_caption(false);\r\n// $sg_d2->set_caption(false);\r\n\r\n//set detail 2 for suppliers\r\n$sg->set_masterdetail($sg_d2, 'supplierZip');\r\n\r\n$sg->enable_edit();\r\n$sg_d1->enable_edit();\r\n$sg_d2->enable_edit();\r\n\r\n$sg->display();\r\n?>",
+        "calls": [
+            "set_sql_key",
+            "enable_export",
+            "set_col_title",
+            "enable_autowidth",
+            "set_col_hidden",
+            "set_dimension",
+            "set_masterdetail",
+            "set_col_wysiwyg",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "master_detail_nested.php",
+        "title": "Master/Detail, Parent/Child PHP Datagrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n//suppliers master-detail\r\n$sg = new C_DataGrid(\"SELECT * FROM suppliers\",\"supplierCode\",\"suppliers\");\r\n$sg->set_sql_key(\"supplierName\");\r\n$sg->enable_export('PDF');\r\n\r\n// change column titles\r\n$sg->set_col_title(\"supplierCode\", \"Supplier Code\");\r\n$sg->set_col_title(\"supplierName\", \"Supplier Name\");\r\n$sg->set_col_title(\"supplierAddress\", \"Address\");\r\n$sg->set_col_title(\"supplierState\", \"State\");\r\n$sg->set_col_title(\"supplierZip\", \"Zip Code\");\r\n$sg->set_col_title(\"supplierPhoneNumber\", \"Phone Number\");\r\n\r\n//supplier detail2: products\r\n$sg_d1 = new C_DataGrid(\"SELECT * FROM products\",\"productCode\",\"products\");\r\n$sg_d1->enable_export('EXCEL');\r\n\r\n// change column titles\r\n$sg_d1->set_col_title(\"productCode\", \"Product Code\");\r\n$sg_d1->set_col_title(\"productName\", \"Product Name\");\r\n$sg_d1->set_col_title(\"productDescription\", \"Product Description\");\r\n$sg_d1->set_col_title(\"quantityInStock\", \"In-Stock\");\r\n$sg_d1->set_col_title(\"MSRP\", \"Retail Price\");\r\n\r\n//nested grid-level 3 for products\r\n$sg_d1_n1 = new C_DataGrid(\"SELECT * FROM productparts\",\"partNo\",\"productparts\");\r\n$sg_d1_n1->enable_export('HTML');\r\n\r\n// change column titles\r\n$sg_d1_n1->set_col_title(\"partNo\", \"Part No.\");\r\n$sg_d1_n1->set_col_title(\"partName\", \"Part Name\");\r\n$sg_d1_n1->set_dimension(800);\r\n\r\n\r\n//hide other columns\r\n//$sg_d1_n1 -> set_col_hidden(\"productCode\", false);\r\n\r\n//set detail for products\r\n$sg_d1->set_masterdetail($sg_d1_n1, 'productCode');\r\n\r\n//set detail 2 for suppliers\r\n$sg->set_masterdetail($sg_d1, 'supplierZip');\r\n\r\n$sg->enable_edit();\r\n$sg_d1->enable_edit();\r\n$sg_d1_n1->enable_edit();\r\n\r\n$sg->display();\r\n?>",
+        "calls": [
+            "set_sql_key",
+            "enable_export",
+            "set_col_title",
+            "set_dimension",
+            "set_masterdetail",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "math_operation.php",
+        "title": "Summary Row",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new C_DataGrid('SELECT customerName, city, state, creditLimit FROM customers', 'customerName', 'customers'); // Basic\n$dg -> set_caption('phpGrid Summary Row');\n$dg -> set_query_filter(\"state is not null\"); // Where clause\n$dg -> set_col_format('creditLimit','integer', array('thousandsSeparator'=>',', 'defaultValue'=>'0'));\n$dg->set_pagesize('100000');\n$dg->set_scroll(true);\n$dg->set_grid_property(array(\"footerrow\"=>true));\n$loadComplete = <<<LOADCOMPLETE\nfunction ()\n{\n    var colSum = $('#customers').jqGrid('getCol', 'creditLimit', false, 'sum');\n    var reccount = jQuery(\"#customers\").jqGrid('getGridParam', 'reccount');\n    var avg = Math.round(colSum/reccount * 100/100);\n\n    $('#customers').jqGrid('footerData', 'set', { state: 'Avg:', 'creditLimit': avg });\n}\nLOADCOMPLETE;\n$dg->add_event(\"jqGridLoadComplete\", $loadComplete);\n$dg->add_event(\"jqGridAddEditAfterSubmit\", $loadComplete);\n\n$dg->enable_edit();\n$dg -> display();\n\n?>",
+        "calls": [
+            "set_caption",
+            "set_query_filter",
+            "set_col_format",
+            "set_pagesize",
+            "set_scroll",
+            "set_grid_property",
+            "add_event",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "missing_pk_tablename.php",
+        "title": "PHP Datagrid missing Primary Key and Table Name",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orderdetails\");\n$dg->enable_edit('FORM');\n$dg -> display();\n?>",
+        "calls": [
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "modify_js_edit.php",
+        "title": "Modify Edit Method Using Javascript",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM `orders`\", \"`orderNumber`\", \"orders\");\r\n$dg -> enable_edit(\"FORM\", \"CRUD\");\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "multiple-empty-rows.php",
+        "title": "A Basic PHP Datagrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM shippers\", \"ShipperID\", \"shippers\");\r\n\r\n$onGridLoadComplete = <<<ONGRIDLOADCOMPLETE\r\nfunction (event, data) \r\n{\r\n    var grid = jQuery(\"#shippers\"),\r\n    pageSize = parseInt(grid.jqGrid(\"getGridParam\", \"rowNum\")),\r\n    emptyRows = pageSize - data.rows.length;\r\n\r\n    if (emptyRows > 0) {\r\n\r\n      for (var i = 1; i <= emptyRows; i++) {\r\n\r\n          grid.jqGrid('addRowData', undefined, {}, {addParams: {addRowParams: {}}});\r\n\r\n      }\r\n      \r\n      grid.jqGrid(\"setGridParam\", {\r\n\r\n        reccount: grid.jqGrid(\"getGridParam\", \"reccount\") - emptyRows,\r\n        records: grid.jqGrid(\"getGridParam\", \"records\") - emptyRows\r\n\r\n      });\r\n\r\n      grid[0].updatepager();\r\n    }\r\n}\r\nONGRIDLOADCOMPLETE;\r\n$dg->add_event(\"jqGridLoadComplete\", $onGridLoadComplete);\r\n\r\n$dg->enable_edit('INLINE');\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "add_event",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "multiple_database.php",
+        "title": "Multiple Database References",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg->enable_edit(\"INLINE\",\"CRUD\");\r\n$dg -> display();\r\n\r\n//set database name parameter\r\n$dg1 = new C_DataGrid(\"SELECT * FROM names\", \"id\", \"names\",\r\n\t\t\t\tarray(\"hostname\"=>\"localhost\",\r\n\t\t\t\t\t\"username\"=>\"root\",\r\n\t\t\t\t\t\"password\"=>\"\",\r\n\t\t\t\t\t\"dbname\"=>\"utf8db\", \r\n\t\t\t\t\t\"dbtype\"=>\"mysql\", \r\n\t\t\t\t\t\"dbcharset\"=>\"utf8\"));\r\n\r\n$dg1->enable_edit(\"INLINE\",\"CRUD\"); \r\n$dg1 -> display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "multiple_datagrids.php",
+        "title": "Multiple Datagrids",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", 'orders');\r\n$dg->enable_edit(\"FORM\", \"CRUD\")->enable_autowidth(true);\r\n$dg->display();\r\n\r\n$dg2 = new C_DataGrid(\"select * from employees\", \"employeeNumber\", \"employees\");\r\n$dg2->enable_edit(\"FORM\", \"CRUD\")->enable_autowidth(true);\r\n$dg2->display();\r\n\r\n$dg3 = new C_DataGrid(\"select * from offices\", \"officeCode\", \"offices\");\r\n$dg3->enable_edit(\"FORM\", \"CRUD\")->enable_autowidth(true);\r\n$dg3->display();\r\n\r\n$dg4 = new C_DataGrid(\"select * from productlines\", \"productLine\", \"productlines\");\r\n$dg4->enable_edit(\"FORM\", \"CRUD\")->enable_autowidth(true);\r\n$dg4->set_theme('flick');\r\n$dg4->display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "enable_autowidth",
+            "display",
+            "set_theme"
+        ],
+        "lite": true
+    },
+    {
+        "file": "multiple_datagrids_sidebyside.php",
+        "title": "Multiple Datagrids Side by Side Layout",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n        $dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", 'orders');\n        $dg->enable_edit(\"FORM\", \"CRUD\");\n        $dg->display();\n        ?>\n\n<?php\n        $dg2 = new C_DataGrid(\"select * from employees\", \"employeeNumber\", \"employees\");\n        $dg2->enable_edit(\"FORM\", \"CRUD\");\n        $dg2->display();\n        ?>\n\n<?php\n        $dg3 = new C_DataGrid(\"select * from offices\", \"officeCode\", \"offices\");\n        $dg3->enable_edit(\"FORM\", \"CRUD\");\n        $dg3->display();\n        ?>",
+        "calls": [
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "multiple_grids_single_dbtable.php",
+        "title": "A Basic PHP Datagrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg->enable_edit();\r\n$dg -> display();\r\n?>\r\n\n<?php\r\n$dg2 = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg2->set_jq_gridName('order2');\r\n$dg2->set_caption(\"order 2\");\r\n$dg2->enable_edit();\r\n$dg2 -> display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "display",
+            "set_jq_gridName",
+            "set_caption"
+        ],
+        "lite": true
+    },
+    {
+        "file": "nested_dropdown.php",
+        "title": "Nested Dropdown",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$countryStateData =\n    array(\n        'usa' => array(\n            array('id'=>'',   'text'=>''),\n            array('id'=>'ca', 'text'=>'CA'),\n            array('id'=>'al', 'text'=>'AL'),\n            array('id'=>'nj', 'text'=>'NJ')\n         ),\n        'canada' => array(\n            array('id'=>'',   'text'=>''),\n            array('id'=>'ab', 'text'=>'AB'),\n            array('id'=>'qc', 'text'=>'QC'),\n            array('id'=>'bc', 'text'=>'BC')\n        )\n    );\n\n$stateCityData =\n    array(\n        'al' => array(\n            array('id'=>'',   'text'=>''),\n            array('id'=>'al_city1', 'text'=>'AL city A'),\n            array('id'=>'al_city2', 'text'=>'AL city B'),\n            array('id'=>'al_city3', 'text'=>'AL city C')\n        ),\n        'bc' => array(\n            array('id'=>'',   'text'=>''),\n            array('id'=>'bc_city1', 'text'=>'BC city A'),\n            array('id'=>'bc_city2', 'text'=>'BC city B'),\n            array('id'=>'bc_city3', 'text'=>'BC city C')\n        ),\n        'ca' => array(\n            array('id'=>'',   'text'=>''),\n            array('id'=>'sf', 'text'=>'San Francisco'),\n            array('id'=>'la', 'text'=>'Los Angeles'),\n            array('id'=>'sd', 'text'=>'San Diego')\n         )\n    );\necho '<script>';\necho 'var countryStateData = '. json_encode($countryStateData).\";\\n\";\necho 'var stateCityData = '. json_encode($stateCityData).\";\\n\";\necho '</script>';\n\n/*\n$sql = \"select ot.IDObra, ot.IDTrabajo, ot.CodTrabajo, ot.DescTrabajo from tbobratrabajo ot inner join tbobracabecera oc on oc.IDObra=ot.IDObra\n                    where (oc.Estado=0 or oc.Estado=1 or oc.Estado=4 or oc.Estado=5 or oc.Estado=7 or oc.MostrarEnEstadoFinalizado=1) and (ot.FechaFin>='\" . date(\"Y-m-d\", $dt->getTimestamp()) . \"' or ot.FechaFin is null)\";\n$result = $mysqli->query($sql);\n\n$trabajoData = array();\n$options = array();\n$IDObra = '';\nwhile ($row = mysqli_fetch_assoc($result)) {\n    if ($IDObra <> $row['IDObra'] and  (strlen($IDObra) > 0)) {\n        $trabajoData[$IDObra] = $options;\n        unset($options);\n        $options[] = (object)array('id' => '', 'text' => ''); //Para que el trabajo salga por defecto en blanco\n    }\n    $descTrabajo = $row['CodTrabajo'] . '/' . $row['DescTrabajo'];\n    $options[] = (object)array('id' => $row['IDTrabajo'], 'text' => $descTrabajo);\n\n    $IDObra = $row['IDObra'];\n}\n$trabajoData[$IDObra] = $options;\necho '<script>';\necho 'var obraData1 = ' . json_encode($trabajoData) . \";\\n\";\necho '</script>';\n*/\n\n?>\n\n<?php\n$dg = new C_DataGrid('select customerNumber, customerName, phone, country, state, city, creditLimit from customers', 'customerNumber', 'customers');\n$dg->enable_edit('INLINE');\n$dg->set_col_edittype('country', 'autocomplete', ':;canada:Canada;usa:USA;France:France;Germany:Germany;Norway:Norway;Poland:Poland;Australia:Australia;Spain:Spain;Denmark:Denmark;Singapore:Singapore;Belgium:Belgium;Finland:Finland;New Zealand:New Zealand;Italy:Italy;Japan:Japan;Irelan:Ireland;Hong Kong:Hong Kong;Russia:Russia;Israel:Israel');\n$dg->set_col_edittype('state',   'autocomplete', ':;bc:BC;ab:AB;qc:QC;al:AL;nj:NJ;ca:CA;Co. Cork:Co. Cork;CT:CT;Isle of Wight:Isle of Wight;MA:MA;NH:NH;NSW:NSW;NV:NV;NY:NY;Osaka:Osaka;PA:PA;Pretoria:Pretoria;Québec:Québec;Queensland:Queensland;Tokyo:Tokyo;Victoria:Victoria');\n$dg->set_col_edittype('city',    'autocomplete', ':;bc_city3:BC City C;sf:San Francisco;la:Los Angeles;sd:San Diego;al_city1:AL city A;al_city2:Al City B;al_city3:Al City C;bc_city1:BC City A;bc_city2:BC City B;bc_city3:BC City C;');\n$dg->set_nested_dropdown('country', 'state', 'countryStateData');\n$dg->set_nested_dropdown('state', 'city', 'stateCityData');\n$dg->set_dimension(1200, 400);\n\n$dg->display();\n\n?>",
+        "calls": [
+            "enable_edit",
+            "set_col_edittype",
+            "set_nested_dropdown",
+            "set_dimension",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "persist_grid_state.php",
+        "title": "phpGrid - Persist State",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->enable_edit('INLINE');\n$dg->enable_search(true);\n$dg->enable_persist_state(true);\n$dg->display();\n?>",
+        "calls": [
+            "enable_edit",
+            "enable_search",
+            "enable_persist_state",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "php-datagrid-mobile.php",
+        "title": "PHP Datagrid Mobile-Friendly",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT orderNumber, orderDate, status, comments FROM orders\", \"orderNumber\", \"orders\");\r\n$dg->enable_autowidth(true)->enable_autoheight(true);\r\n$dg->set_pagesize(100); // need to be a large number\r\n$dg->enable_kb_nav(true);\r\n\r\n$dg->set_col_title('orderNumber', 'Order#');\r\n$dg->set_col_date('orderDate');\r\n/* uncomment to set width to parent DIV instead\r\n$dg->before_script_end .= 'setTimeout(function(){$(window).bind(\"resize\", function() {\r\n        phpGrid_orders.setGridWidth($(\"#mydiv\").width());\r\n    }).trigger(\"resize\");}, 0)';\r\n*/\r\n$dg->enable_edit('INLINE');\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "enable_autowidth",
+            "enable_autoheight",
+            "set_pagesize",
+            "enable_kb_nav",
+            "set_col_title",
+            "set_col_date",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "phpgrid-shopping-cart.php",
+        "title": "phpGrid Custom Action Buttns - Shopping Cart",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg->cust_prop_jsonstr = 'actionsNavOptions: {\r\n                addUsericon: \"fa-user-plus\",\r\n                addUsertitle: \"Add user\",\r\n                deleteUsericon: \"fa-user-times\",\r\n                deleteUsertitle: \"Delete user\",\r\n                addToCarticon: \"fa-cart-plus\",\r\n                addToCarttitle: \"Add item to the cart\",\r\n                custom: [\r\n                    { action: \"addUser\", position: \"first\", onClick: function (options) { alert(\"Add user, rowid=\" + options.rowid); } },\r\n                    { action: \"addToCart\", position: \"first\", onClick: function (options) { alert(\"Add to Cart, rowid=\" + options.rowid); } },\r\n                    { action: \"deleteUser\", onClick: function (options) { alert(\"Delete user, rowid=\" + options.rowid); } }\r\n                ]\r\n            },';\r\n$dg->add_column(\"actions\", array('name'=>'actions', \r\n\t'sortable'=>false,\r\n    'index'=>'actions',\r\n    'width'=>'150',\r\n    'formatter'=>'actions',\r\n    'formatoptions'=>array('keys'=>true, 'editbutton'=>true, 'delbutton'=>true)),'Actions');\r\n$dg->enable_edit();\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "add_column",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "phpgrid_phpchart_integration.php",
+        "title": "phpGrid phpChart Integration Example",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");\r\nrequire_once(\"../../phpChart/conf.php\");\r\n?>\r\n\n<?php\r\n// first phpChart with one series\r\n$pc = new C_PhpChartX(array(array(null)), 'Graph');\r\n$pc->set_axes(array(\r\n\t\t'xaxis'=> array('label'=>'Buy Price'),\r\n\t\t'yaxis'=> array('label'=>'$')\r\n\t));\r\n$pc->draw(600,300);\r\n?>\r\n\n<?php\r\n// second phpChart with two series\r\n$pc2 = new C_PhpChartX(array(array(null), array(null)), 'Graph2');\r\n$pc2->add_plugins(array('CanvasTextRenderer','CanvasAxisTickRenderer'));\r\n$pc2->set_series_default(array(\r\n    'renderer'=>'plugin::BarRenderer',\r\n    'rendererOptions'=>array('barWidth'=>10, 'shadowOffset'=>3),\r\n    'shadow'=>true\r\n    ));\r\n$pc2->set_axes(array(\r\n\t\t'xaxis'=> array(\r\n\t\t\t'label'=>'Buy Price/MSRP (by Product Code)'),\r\n\t\t'yaxis'=> array('label'=>'$')\r\n\t));\r\n$pc2->set_animate(true);\r\n$pc2->set_legend(array('show'=>true,'location'=>'nw'));\r\n$pc2->draw(600,300);\r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM products\", \"productCode\", \"products\");\r\n$dg->enable_edit('FORM');\r\n\r\n$onGridLoadComplete = <<<ONGRIDLOADCOMPLETE\r\nfunction(status, rowid)\r\n{\r\n\tvar GraphData1 = [];\r\n\tvar GraphData2 = [];\r\n\r\n\td1 = $('#products').jqGrid('getCol', 'buyPrice', false);\r\n\td2 = $('#products').jqGrid('getCol', 'MSRP', false);\r\n\tnpoints = d1.length;\r\n\tfor(var i=0; i < npoints; i++){\r\n\t\tGraphData1[i] = [i+1, parseInt(d1[i])];\r\n\t}\r\n    _Graph.series[0].data = GraphData1;\r\n    _Graph.replot({resetAxes:true});\r\n\r\n    for(var i=0; i < npoints; i++){\r\n            GraphData1[i] = [i+1, parseInt(d1[i])];\r\n            GraphData2[i] = [i+1, parseInt(d2[i])];\r\n    }\r\n    _Graph2.series[0].data = GraphData1;\r\n    _Graph2.series[1].data = GraphData2;\r\n    _Graph2.replot({resetAxes:true});\r\n}\r\nONGRIDLOADCOMPLETE;\r\n\r\n$dg->add_event(\"jqGridLoadComplete\", $onGridLoadComplete);\r\n$dg->set_col_property('MSRP', array('classes'=>'msrp_bg'));\r\n$dg->set_col_property('buyPrice', array('classes'=>'buyprice_bg'));\r\n$dg->enable_search(true);\r\n$dg->display();\r\n?>",
+        "calls": [
+            "set_axes",
+            "draw",
+            "add_plugins",
+            "set_series_default",
+            "set_animate",
+            "set_legend",
+            "enable_edit",
+            "add_event",
+            "set_col_property",
+            "enable_search",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "phpgrid_shopping_cart.php",
+        "title": "phpGrid Custom Action Buttns - Shopping Cart",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg->cust_prop_jsonstr = 'actionsNavOptions: {\r\n                addUsericon: \"fa-user-plus\",\r\n                addUsertitle: \"Add user\",\r\n                deleteUsericon: \"fa-user-times\",\r\n                deleteUsertitle: \"Delete user\",\r\n                addToCarticon: \"fa-cart-plus\",\r\n                addToCarttitle: \"Add item to the cart\",\r\n                custom: [\r\n                    { action: \"addUser\", position: \"first\", onClick: function (options) { alert(\"Add user, rowid=\" + options.rowid); } },\r\n                    { action: \"addToCart\", position: \"first\", onClick: function (options) { alert(\"Add to Cart, rowid=\" + options.rowid); } },\r\n                    { action: \"deleteUser\", onClick: function (options) { alert(\"Delete user, rowid=\" + options.rowid); } }\r\n                ]\r\n            },';\r\n$dg->add_column(\"actions\", array('name'=>'actions', \r\n\t'sortable'=>false,\r\n    'index'=>'actions',\r\n    'width'=>'150',\r\n    'formatter'=>'actions',\r\n    'formatoptions'=>array('keys'=>true, 'editbutton'=>true, 'delbutton'=>true)),'Actions');\r\n$dg->enable_edit();\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "add_column",
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "pivot-grid.php",
+        "title": "A Pivot Datagrid",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n\n// setting options: http://www.trirand.com/jqgridwiki/doku.php?id=wiki:pivotsettings\n$dg->set_pivotgrid(\n\t\tarray\n\t\t(\n\t\t    \"footerTotals\" => 1,\n\t\t    \"footerAggregator\" => \"sum\",\n\t\t    \"totals\" => 1,\n\t\t    \"totalHeader\" => \"Grand Total\",\n\t\t    \"totalText\" => \"Grand {0} {1}\",\n\t\t    \"xDimension\" => array\n\t\t        (\n\t\t            array\n\t\t                (\n\t\t                    \"dataName\" => \"status\",\n\t\t                    \"label\" => \"status\",\n\t\t                    \"sortorder\" => \"desc\"\n\t\t                ),\n\t\t\t\t\tarray\n\t\t                (\n\t\t                    \"dataName\" => \"ProductName\",\n\t\t                    \"label\" => \"Product Name\",\n\t\t                    \"footerText\" => \"Total:\"\n\t\t                )\n\n\t\t        ),\n\n\t\t    \"yDimension\" => array\n\t\t        (\n\t\t            array\n\t\t                (\n\t\t                    \"dataName\" => \"orderDate\",\n\t\t                    \"sorttype\" => \"date\",\n\t\t                    \"totalHeader\" => \"Total in {0}\"\n\t\t                )\n\n\t\t        ),\n\n\t\t    \"aggregates\" => array\n\t\t        (\n\t\t            array\n\t\t                (\n\t\t                    \"member\" => \"status\",\n\t\t                    \"aggregator\" => \"count\",\n\t\t                    \"summaryType\" => \"count\",\n\t\t                    \"label\" => \"{1}\"\n\t\t                )\n\n\t\t        )\n\n\t\t)\n\t);\n\n$dg -> display();\n\n?>",
+        "calls": [
+            "set_pivotgrid",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "readonly_fields.php",
+        "title": "Read Only Fields",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\"); \r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\", \"Customer No.\");\r\n \r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// enable edit\r\n$dg -> enable_edit(\"INLINE\", \"CRUD\"); \r\n\r\n// read only columns, one or more columns delimited by comma\r\n$dg -> set_col_readonly(\"orderDate, customerNumber\");\r\n\r\n// use jqGridAddEditBeforeShowForm event to set read only on a SELECT edit type\r\n// $dg -> add_event('jqGridAddEditBeforeShowForm', 'function(){$(\"#reportsTo\").attr(\"disabled\", true);}');\r\n\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "enable_edit",
+            "set_col_readonly",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "required_fields.php",
+        "title": "Required Fields",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\"); \r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\", \"Customer No.\");\r\n \r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// enable edit\r\n$dg -> enable_edit(\"FORM\", \"CRUD\"); \r\n\r\n// required fields\r\n$dg -> set_col_required(\"orderNumber, customerNumber\");\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "enable_edit",
+            "set_col_required",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "resize_by_mouse.php",
+        "title": "Resize by using mouse",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"select productCode, productName, productLine, productUrl, buyPrice, quantityInStock, MSRP, Image from products\", \"productCode\", \"productcode\");\r\n$dg -> set_col_title(\"productCode\", \"Product Code\");\r\n$dg -> set_col_title(\"productName\", \"Product Name\");\r\n$dg -> set_col_title(\"productLine\", \"Product Line\");\r\n\r\n// display static Url\r\n$dg -> set_col_link(\"productUrl\");                                             \r\n\r\n// display dynamic url. e.g.http://www.example.com/?productCode=101&foo=bar\r\n$dg -> set_col_dynalink(\"productCode\", \"http://www.example.com/\", \"productCode\", '&foo=bar');                                                                   \r\n\r\n// column format\r\n$dg -> set_col_currency(\"buyPrice\");\r\n$dg -> set_col_format(\"quantityInStock\", \"integer\", array(\"thousandsSeparator\" => \",\",\r\n                                                          \"defaultValue\" => \"0\"));   \r\n$dg -> set_col_format(\"MSRP\", 'currency', array(\"prefix\" => \"$\",\r\n                                                \"suffix\" => '',\r\n                                                \"thousandsSeparator\" => \",\",\r\n                                                \"decimalSeparator\" => \".\",\r\n                                                \"decimalPlaces\" => '2',\r\n                                                \"defaultValue\" => '0.00'));\r\n\r\n// the above line is equivalent to the following helper function                        \r\n$dg -> set_col_currency(\"MSRP\", \"$\", '', \",\",\".\", \"2\", \"0.00\");    \r\n                                                                                     \r\n// display image\r\n$dg -> set_col_img(\"Image\");\r\n\r\n// enable resize by dragging mouse\r\n$dg -> enable_resize(true, 500, 500); \r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_link",
+            "set_col_dynalink",
+            "set_col_currency",
+            "set_col_format",
+            "set_col_img",
+            "enable_resize",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "sample-select-dataUrl.php",
+        "title": "sample-select-dataUrl.php",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\nuse phpCtrl\\C_DataBase;\n\nrequire_once(\"../conf.php\");\n\n$db = new C_DataBase(PHPGRID_DB_HOSTNAME, PHPGRID_DB_USERNAME, PHPGRID_DB_PASSWORD, PHPGRID_DB_NAME, PHPGRID_DB_TYPE,PHPGRID_DB_CHARSET);\n\n$queryStr = $_GET['q'] ?? '';\n\n$result = $db->select_limit(\"Select officeCode, city from offices WHERE city like ? \", 10, 0, ['%'. $queryStr .'%']);\n\n$options = [];\n\nwhile($row = $db->fetch_array_assoc($result)){\n    $options[] = ['id'=>$row['officeCode'], 'text'=>$row['city']];\n}\n\n$select_options['results'] = $options; \n\necho json_encode($select_options);\n\n// The returned results must be in the following JSON format\n/* {\n  \"results\": [\n    {\n      \"id\": 1,\n      \"text\": \"Option 1\"\n    },\n    {\n      \"id\": 2,\n      \"text\": \"Option 2\"\n    }\n}\n*/",
+        "calls": [
+            "select_limit",
+            "fetch_array_assoc"
+        ],
+        "lite": false
+    },
+    {
+        "file": "save_local_array.php",
+        "title": "save_local_array.php",
+        "php": "",
+        "calls": [],
+        "lite": false
+    },
+    {
+        "file": "save_selected_rows.php",
+        "title": "save_selected_rows.php",
+        "php": "<?php\n// Obtain selected row ID for demo file 'select_multiple_rows.php'\nif(isset($_POST['selectedRows'])){\n\n    $selectedRows = $_POST['selectedRows'];\n    \n    foreach($selectedRows as $key => $value){\n    \n        // entire row\n        if(is_array($value)) {\n\n            print_r($value);\n            // do something here such as loop each field and save it to database\n            // foreach($value as $key => $val){\n            // .....\n            // }\n\n        // id only\n        } else {\n\n            echo $value .',';\n            // do something here such as update records by id\n\n        }\n    }\n}\n?>",
+        "calls": [],
+        "lite": false
+    },
+    {
+        "file": "save_virtual_column.php",
+        "title": "save_virtual_column.php",
+        "php": "<?php\necho 'Calling script to save virtual column data in a separate Ajax call.';\n?>",
+        "calls": [],
+        "lite": false
+    },
+    {
+        "file": "select_multiple_rows.php",
+        "title": "Select Multiple Rows",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\"); \r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\", \"Customer No.\");\r\n \r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// enable edit\r\n$dg -> enable_edit(\"FORM\", \"CRUD\"); \r\n\r\n// read only columns, one or more columns delimited by comma\r\n$dg -> set_col_readonly(\"orderDate, customerNumber\"); \r\n\r\n// required fields\r\n$dg -> set_col_required(\"orderNumber, customerNumber\");\r\n\r\n// multiple select\r\n$dg -> set_multiselect(true);\r\n\r\n$dg -> display();\r\n\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "enable_edit",
+            "set_col_readonly",
+            "set_col_required",
+            "set_multiselect",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "set_custom_event_handler.php",
+        "title": "Custom Event Handler | PHP Datagrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM shippers\", \"ShipperID\", \"shippers\");\r\n$dg->set_col_hidden('ShipperID', false);\r\n\r\n\r\n\r\n$onSelectRow1 = <<<ONSELECTROW\r\nfunction(status, rowid)\r\n{\r\n\talert('ONSELECTROW: event 1');\r\n\tconsole.log(rowid);\r\n\tconsole.log(status);\r\n\r\n\t/* demonstrate URL redirect after selecting a row */\r\n\t// orderNumber = $('#orders').jqGrid('getCell',rowid,'orderNumber');\r\n    // customerNumber = $('#orders').jqGrid('getCell',rowid,'customerNumber');\r\n\t// window.location = encodeURI(\"http://example.com/\" + \"?\" + \"orderNumber=\" + orderNumber + \"&customerNumber=\"+customerNumber);\r\n}\r\nONSELECTROW;\r\n\r\n\r\n\r\n\r\n$onSelectRow2 = <<<ONSELECTROW2\r\nfunction(status, rowid)\r\n{\r\n\talert('ONSELECTROW: event 2');\r\n}\r\nONSELECTROW2;\r\n\r\n\r\n\r\n\r\n$rowattr = <<<ROWATTR\r\nfunction (rowData, inputRowData) \r\n{\r\n\treturn rowData.status === \"OnHold\" ? {style: \"background-color:blue\"} : {};\r\n}\r\nROWATTR;\r\n\r\n\r\n\r\n\r\n// post data another page after submit\r\n$beforeSubmit = <<<BEFORESUBMIT\r\nfunction (event, postData)\r\n{\r\n\tconsole.log(event);\t\t\r\n\tconsole.log(postData);\t\r\n\r\n\r\n\talert('BEFORESUBMIT: post customerNumber ' + postData.CompanyName + ' to another page through AJAX call');\r\n\r\n    $.ajax({ url: 'test.php',\r\n        data: {custNum: postData.CompanyName}, // replace CompanyName with your own \r\n        type: 'post',\r\n        success: function(output) {\r\n                    alert(output);\r\n                }\r\n        });\r\n}\r\nBEFORESUBMIT;\r\n\r\n\r\n\r\n\r\n\r\n// post data another page after submit\r\n$afterSubmit = <<<AFTERSUBMIT\r\nfunction (event, status, postData)\r\n{\r\n\tconsole.log(event);\t\t\r\n\tconsole.log(status);\t// e.g. {readytate: 4, responseText: {id:8}, status: 200, statusText: OK}\r\n\tconsole.log(postData);\t// e.g. {column1: value, column2: value, ...}\r\n    alert('AFTERSUBIT: post CompanyName ' + postData.CompanyName + ' to another page through AJAX call');\r\n\r\n    $.ajax({ url: '/my/site',\r\n        data: {custNum: postData.CompanyName}, // replace customerNumber with your own \r\n        type: 'post',\r\n        success: function(output) {\r\n                    alert(output);\r\n                }\r\n        });\r\n}\r\nAFTERSUBMIT;\r\n\r\n\r\n\r\n// delete event\r\n$jqGridAfterDelRow  = <<<AFTERDELROW\r\nfunction (event, rowid)\r\n{\r\n    console.log(rowid)\r\n    alert('AFTERDELROW:');\r\n\r\n    $.ajax({ url: '/my/delete_other_child_rows.php',\r\n        data: { rowid }, // r\r\n        type: 'post',\r\n        success: function(output) {\r\n                    alert(output);\r\n                }\r\n        });\r\n}\r\nAFTERDELROW;\r\n\r\n\r\n\r\n$dg->add_event(\"jqGridSelectRow\", $onSelectRow1);\r\n$dg->add_event(\"jqGridSelectRow\", $onSelectRow2);\r\n$dg->add_event(\"jqGridrowattr\", $rowattr);\r\n$dg->add_event(\"jqGridAddEditBeforeSubmit\",$beforeSubmit);\r\n$dg->add_event(\"jqGridAddEditAfterSubmit\", $afterSubmit);\r\n$dg->add_event(\"jqGridAfterDelRow\", $jqGridAfterDelRow);\r\n$dg->enable_edit('FORM')->set_dimension(600);\r\n$dg->display();\r\n?>",
+        "calls": [
+            "set_col_hidden",
+            "add_event",
+            "enable_edit",
+            "set_dimension",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "set_dimension.php",
+        "title": "Datagrid height and width",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\",  \"Customer No.\");\r\n\r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// change default caption\r\n$dg -> set_caption(\"Orders List\");\r\n\r\n// set export type\r\n$dg -> enable_export('EXCEL');\r\n\r\n// enable integrated search\r\n$dg -> enable_search(true);\r\n\r\n// set height and weight of datagrid. Set the 3rd parameter to enable horizontal scroll\r\n$dg -> set_dimension(400, 600, false); \r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_caption",
+            "enable_export",
+            "enable_search",
+            "set_dimension",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "simple_style_change.php",
+        "title": "Simple Font and Background Style Change",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");\r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n$dg->enable_edit();\r\n\r\n// set_caption to false will hide the grid title\r\n$dg->set_caption(false);\r\n$dg->set_grid_style('#ff2288', 'white', '16px', '13px');\r\n\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "set_caption",
+            "set_grid_style",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "single_level_multiple_subgrids.php",
+        "title": "Single Level, Multiple Subgrids",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n//suppliers master-subgrid\r\n$sg = new C_DataGrid(\"SELECT * FROM suppliers\",\"supplierCode\",\"suppliers\");\r\n//$sg->set_sql_key(\"supplierName\");\r\n\r\n// change column titles\r\n$sg->set_col_title(\"supplierCode\", \"Supplier Code\");\r\n$sg->set_col_title(\"supplierName\", \"Supplier Name\");\r\n$sg->set_col_title(\"supplierAddress\", \"Address\");\r\n$sg->set_col_title(\"supplierState\", \"State\");\r\n$sg->set_col_title(\"supplierZip\", \"Zip Code\");\r\n$sg->set_col_title(\"supplierPhoneNumber\", \"Phone Number\");\r\n$sg->enable_edit(\"INLINE\");\r\n//supplier detail 1: product lines\r\n$sg_d1 = new C_DataGrid(\"SELECT * FROM supplierproductlines\",\"productLineNo\",\"supplierproductlines\");\r\n\r\n// change column titles\r\n$sg_d1->set_col_title(\"productLineNo\", \"Product Line No.\");\r\n$sg_d1->set_col_title(\"productLine\", \"Product Line\");\r\n\r\n$sg_d1->set_col_hidden(\"supplierCode\");\r\n$sg_d1->set_col_hidden(\"supplierName\");\r\n\r\n$sg_d1->enable_autowidth(true);\r\n\r\n$sg_d1->enable_edit(\"INLINE\", \"CRUD\");\r\n\r\n\r\n//supplier detail2: products\r\n$sg_d2 = new C_DataGrid(\"SELECT * FROM products\",\"productCode\",\"products\");\r\n\r\n// change column titles\r\n$sg_d2->set_col_title(\"productCode\", \"Product Code\");\r\n$sg_d2->set_col_title(\"productName\", \"Product Name\");\r\n$sg_d2->set_col_title(\"productDescription\", \"Product Description\");\r\n$sg_d2->set_col_title(\"quantityInStock\", \"In-Stock\");\r\n$sg_d2->set_col_title(\"MSRP\", \"Retail Price\");\r\n\r\n$sg_d2->set_col_wysiwyg(\"productDescription\");\r\n$sg_d2->enable_autowidth(true);\r\n\r\n\r\n\r\n$sg_d2->enable_edit(\"INLINE\");\r\n\r\n$sg->set_subgrid($sg_d1, 'supplierName');\r\n//set detail 2 for suppliers\r\n$sg->set_subgrid($sg_d2, 'supplierZip');\r\n\r\n\r\n$sg->display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "enable_edit",
+            "set_col_hidden",
+            "enable_autowidth",
+            "set_col_wysiwyg",
+            "set_subgrid",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "sqlite_demo.php",
+        "title": "phpGrid | Sqlit Demo",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n// Uses the bundled SQLite sample database, so it works whatever database conf.php points to.\n$dg = new C_DataGrid(\"SELECT * FROM Album\", \"AlbumId\", \"Album\",\n                array(\"hostname\"=>__DIR__ .\"/SampleDB/Chinook_sqlite.db\",\n                    \"username\"=>\"\",\n                    \"password\"=>\"\",\n                    \"dbname\"=>\"\",\n                    \"dbtype\"=>\"sqlite\",\n                    \"dbcharset\"=>\"\"));\n$dg->enable_edit();\n$dg -> display();\n?>",
+        "calls": [
+            "enable_edit",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "stored_proc_in_param.php",
+        "title": "Stored Procedure (IN Parameters) | phpGrid",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\nrequire_once(\"inc/stored_procs.php\");\n\n// A grid filled by a stored procedure with IN parameters: \"CALL name(?, ?)\" plus the\n// values to bind, in order. Needs the procedures in SampleDB/mysql_storedproc.sql.\n$problem = storedProcProblem('GetOfficeByCountryState');\n?>\n\n<?php if ($problem): ?>\n<?php storedProcNotice($problem, 'GetOfficeByCountryState'); ?>\n<?php else: ?>\n<?php\n// stored proc with 2 IN parameters\n$dg = new C_DataGrid(\"CALL GetOfficeByCountryState(?, ?)\", ['USA', 'CA']);\n$dg->display();\n?>\n<?php endif; ?>",
+        "calls": [
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "stored_proc_out_param.php",
+        "title": "Stored Procedure (OUT Parameter) | phpGrid",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\nuse phpCtrl\\C_DataBase;\n\nrequire_once(\"../conf.php\");\nrequire_once(\"inc/stored_procs.php\");\n\n// A stored procedure with an OUT parameter returns its value in a MySQL session variable\n// (@total), not as rows, so the grid can't call it directly. Call it with C_DataBase::sp(),\n// read the variable back, and give the grid the results as an array.\n// Needs the procedures in SampleDB/mysql_storedproc.sql.\n$problem = storedProcProblem('GetOrderCountByStatus');\n?>\n\n<?php if ($problem): ?>\n<?php storedProcNotice($problem, 'GetOrderCountByStatus'); ?>\n<?php else: ?>\n<?php\n$db = new C_DataBase(PHPGRID_DB_HOSTNAME, PHPGRID_DB_USERNAME, PHPGRID_DB_PASSWORD, PHPGRID_DB_NAME, PHPGRID_DB_TYPE, PHPGRID_DB_CHARSET);\n\n$counts = array();\n$statuses = $db->db_query(\"SELECT DISTINCT status FROM orders ORDER BY status\");\nwhile ($row = $db->fetch_array_assoc($statuses)) {\n    $db->sp('CALL GetOrderCountByStatus(?, @total)', $row['status']);   // IN status, OUT @total\n    $result = $db->db_query(\"SELECT @total AS total\");\n    $total = $db->fetch_array_assoc($result);\n    $counts[] = array('status' => $row['status'], 'total' => (int)$total['total']);\n}\n\n$dg = new C_DataGrid($counts, \"status\", \"order_counts\");\n$dg->set_col_title(\"status\", \"Status\");\n$dg->set_col_title(\"total\", \"Orders\");\n$dg->set_col_align(\"total\", \"right\");\n$dg->set_caption(\"Orders by status\");\n$dg->set_col_width(\"status\", 240)->set_col_width(\"total\", 120);\n$dg->set_dimension(420);\n$dg->display();\n?>\n<?php endif; ?>",
+        "calls": [
+            "db_query",
+            "fetch_array_assoc",
+            "sp",
+            "set_col_title",
+            "set_col_align",
+            "set_caption",
+            "set_col_width",
+            "set_dimension",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "subgrid.php",
+        "title": "Subgrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// enable edit\r\n$dg->enable_edit(\"FORM\", \"CRUD\");\r\n$dg->enable_autoheight(true);\r\n$dg->set_col_wysiwyg('comments');\r\n\r\n// second grid as detail grid. Notice it is just another regular phpGrid with properites.\r\n$sdg = new C_DataGrid(\"SELECT * FROM orderdetails\", array(\"orderLineNumber\", \"productCode\"), \"orderdetails\");\r\n\r\n\r\n$sdg->enable_edit(\"FORM\", \"CRUD\");\r\n$sdg->set_col_readonly('quantityOrdered');\r\n\r\n\r\n// second grid as detail grid. Notice it is just another regular phpGrid with properites.\r\n$sdg2 = new C_DataGrid(\"SELECT * FROM products\", array(\"productCode\"), \"products\");\r\n\r\n$sdg2->enable_edit(\"FORM\", \"CRUD\");\r\n$sdg2->set_col_readonly('quantityInStock');\r\n\r\n// define master detail relationship by passing the detail grid object as the first parameter, then the foriegn key name.\r\n$sdg->set_subgrid($sdg2, 'productCode');\r\n$dg->set_subgrid($sdg, 'orderNumber');\r\n\r\n$gridComplete = <<<GRIDCOMPLETE\r\nfunction ()\r\n{\r\n    rowIds = $(\"#orders\").getDataIDs();\r\n    $.each(rowIds, function (index, rowId) {\r\n        $(\"#orders\").expandSubGridRow(rowId);\r\n    });\r\n}\r\nGRIDCOMPLETE;\r\n\r\n$sdg->set_conditional_format(\"quantityOrdered\",\"ROW\",array(\r\n    \"condition\"=>\"gt\",\"value\"=>\"111\",\"css\"=> array(\"color\"=>\"red\",\"background-color\"=>\"LIGHTBLUE\")));\r\n\r\n$sdg2->set_conditional_format(\"buyPrice\",\"CELL\",array(\r\n    \"condition\"=>\"gt\",\"value\"=>\"40\",\"css\"=> array(\"color\"=>\"blue\",\"background-color\"=>\"red\")));\r\n\r\n\r\n$dg->add_event(\"jqGridLoadComplete\", $gridComplete);\r\n$dg -> set_dimension(1000, 600); \r\n\r\n\r\n// Set subgrid title with expand event\r\n$subgridRowExpanded  = <<<SUBGRIDROWEXPANDED\r\nfunction(subgrid_id, row_id) {\r\n\r\n    // row_id is the id of the row e.g. orders_10100\r\n    // s0 is the id of the subgrid e.g. orders_10100_s0\r\n    var gview_row_id = '#gview_'+ row_id + '_s0';\r\n\r\n    console.log(subgrid_id, row_id);\r\n\r\n    setTimeout(function(){\r\n        $(gview_row_id + ' > div.ui-jqgrid-titlebar').text(row_id)\r\n    },100);\r\n}\r\nSUBGRIDROWEXPANDED;\r\n\r\n$dg->add_event(\"jqGridSubGridRowExpanded\",$subgridRowExpanded);\r\n\r\n\r\n$dg->display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "enable_autoheight",
+            "set_col_wysiwyg",
+            "set_col_readonly",
+            "set_subgrid",
+            "set_conditional_format",
+            "add_event",
+            "set_dimension",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "subgrid2.php",
+        "title": "Subgrid 2",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$sg = new C_DataGrid(\"SELECT * FROM suppliers\",\"supplierCode\",\"suppliers\");\r\n$sg->enable_edit('FORM', 'CRUD');\r\n\r\n//supplier detail2: products\r\n$sg_d2 = new C_DataGrid(\"SELECT * FROM products\",\"productCode\",\"products\");\r\n\r\n$sg_d2->set_col_readonly('buyPrice');\r\n$sg_d2->set_col_hidden('productVendor', false);\r\n\r\n$sg_d2->enable_edit('INLINE', 'CRUD');\r\n\r\n\r\n//set detail 2 for suppliers\r\n$sg->set_subgrid($sg_d2, 'supplierZip');\r\n\r\n$sg->display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "set_col_readonly",
+            "set_col_hidden",
+            "set_subgrid",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "tabbed_grid.php",
+        "title": "phpGrid | Tabbed Datagrid Loaded via Ajax",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");      \n?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM employees\");\n$dg->enable_edit()->set_dimension('1100');\n$dg -> set_caption('');\n$dg->enable_search(true);\n\n$dg -> display(false);\n$grid = $dg -> get_display(false);\n\n$dg -> display_script_includeonce();\n?>\n\n<?php echo $grid; ?>",
+        "calls": [
+            "enable_edit",
+            "set_dimension",
+            "set_caption",
+            "enable_search",
+            "display",
+            "get_display",
+            "display_script_includeonce"
+        ],
+        "lite": false
+    },
+    {
+        "file": "tabbed_grid_loader.php",
+        "title": "tabbed_grid_loader.php",
+        "php": "<?php\n// companion loader file for tabbed_grid.php (Tabbed datagrid)\n\nuse phpCtrl\\C_DataGrid;\nrequire_once(\"../conf.php\");      \n\n$tableName = (isset($_GET['gn']) && isset($_GET['gn']) !== '') ? $_GET['gn'] : 'orders';\n\n// SECURITY CHECK\n$tablesWhitelist = array('employees', 'products', 'customers', 'suppliers', 'orders', 'supplierproductlines');\n\nif(!in_array($tableName, $tablesWhitelist))\n\tdie(\"The table $tableName is not whitelisted.\");\n\n$dg = new C_DataGrid(\"SELECT * FROM \". $tableName);\n$dg->enable_edit()->set_dimension('1100');\n$dg->enable_search(true);\n$dg -> display();",
+        "calls": [
+            "enable_edit",
+            "set_dimension",
+            "enable_search",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "tabbed_grid_same_table.php",
+        "title": "Tabbed Grids of the Same Table",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n\n// One grid per order status, all on the orders table. The first tab is rendered with the\n// page; the others are loaded by jQuery UI tabs from this same file with ?status=<key>,\n// which returns just that grid (the page already has the scripts it needs).\n//\n// SECURITY: the status comes from the URL, so it only picks one of these fixed filters\n// and is never put into SQL itself. (status is varchar(8) in the sample database, so\n// \"Cancelled\" is stored as \"Cancelle\".)\n$statusFilters = array(\n\t'Shipped'   => array('label' => 'Shipped',   'filter' => \"status = 'Shipped'\"),\n\t'Cancelled' => array('label' => 'Cancelled', 'filter' => \"status LIKE 'Cancel%'\"),\n\t'OnHold'    => array('label' => 'On Hold',   'filter' => \"status = 'On Hold'\"),\n);\n\n$isTabRequest = isset($_GET['status']);\n$status = $isTabRequest ? $_GET['status'] : 'Shipped';\nif (!isset($statusFilters[$status])) {\n\thttp_response_code(400);\n\tdie('Unknown status.');\n}\n\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->set_query_filter($statusFilters[$status]['filter']);\n$dg->set_jq_gridName(\"order_$status\");\n$dg->set_caption(false);\n$dg->enable_edit();\n$dg->enable_autowidth(true);\n$dg->display(false);\n$grid = $dg->get_display(false);\n\nif ($isTabRequest) {\n\techo $grid;\n\texit;\n}\n?>\n\n<?php $dg->display_script_includeonce(); ?>\n\n<?php foreach ($statusFilters as $key => $tab): ?>\n\n<?php echo $key === 'Shipped' ? '#tab-Shipped' : 'tabbed_grid_same_table.php?status=' . $key; ?>\n<?php echo htmlspecialchars($tab['label']); ?>\n<?php endforeach; ?>\n\n<?php echo $grid; ?>",
+        "calls": [
+            "set_query_filter",
+            "set_jq_gridName",
+            "set_caption",
+            "enable_edit",
+            "enable_autowidth",
+            "display",
+            "get_display",
+            "display_script_includeonce"
+        ],
+        "lite": false
+    },
+    {
+        "file": "tagging-with-autocomplete.php",
+        "title": "Editing tags with Autocomplete | phpGrid",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n?>\n\n<?php\n$dg = new C_DataGrid(\"select * from employees\", \"employeeNumber\", \"employees\");\n$dg -> set_col_title(\"lastName\", \"Last Name\");\n$dg -> set_col_title(\"firstName\", \"First Name\");\n$dg -> set_col_title(\"isActive\", \"Active?\");\n$dg -> set_col_title(\"officeCode\", \"Office Code\")->set_col_width(\"officeCode\", 300);\n$dg -> set_col_format(\"email\", \"email\");\n$dg -> set_col_format(\"isActive\", \"checkbox\");\n$dg -> enable_edit(\"FORM\", \"CRUD\");\n$dg -> set_row_color(\"\",\"\");\n$dg -> set_col_hidden('employeeNumber',true);\n\n$dg -> set_col_edittype(\"isActive\", \"checkbox\",\"1:0\");\n$dg -> set_col_edittype(\"reportsTo\", \"select\", \"Select employeeNumber, concat(firstName, ' ', lastName) from employees\",true);\n$dg -> set_col_edittype(\"officeCode\", \"autocomplete\", \"Select officeCode,city from offices\",true);\n$dg->enable_search(true);\n$dg -> display();\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_width",
+            "set_col_format",
+            "enable_edit",
+            "set_row_color",
+            "set_col_hidden",
+            "set_col_edittype",
+            "enable_search",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "theme_roller.php",
+        "title": "Change Theme",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\nif (!isset($HTTP_POST_VARS) && isset($_POST)){ $HTTP_POST_VARS = $_POST;}  // backward compability when register_long_arrays = off in config \r\n\r\n$theme_name = (isset($_POST['_gridThemeRoller']))? $_POST['_gridThemeRoller']:'dot-luv';\r\n//echo $theme_name;\r\n?>\r\n\n<?php echo ($theme_name=='aristo') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='black-tie') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='blitzer') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='cobalt') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='cobalt-flat') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='cupertino') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='dark-hive') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='dot-luv') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='eggplant') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='excite-bike') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='flick') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='humanity') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='overcast') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='pepper-grinde') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='redmond') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='smoothness') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='south-street') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='start') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='sunny') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='swanky-purse') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='ui-darkness') ? ' selected' : '';  ?>\n<?php echo ($theme_name=='ui-lightness') ? ' selected' : '';  ?>\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\",  \"Customer No.\");\r\n\r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n// change default caption\r\n$dg -> set_caption(\"Orders List\");\r\n\r\n// set export type\r\n$dg -> enable_export('EXCEL');\r\n\r\n// enable integrated search\r\n$dg -> enable_search(true);\r\n\r\n// set height and weight of datagrid\r\n$dg -> set_dimension(800, 600); \r\n\r\n// increase pagination size to 40 from default 20\r\n$dg -> set_pagesize(40);\r\n\r\n// change theme\r\n$dg -> set_theme($theme_name);\r\n \r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_caption",
+            "enable_export",
+            "enable_search",
+            "set_dimension",
+            "set_pagesize",
+            "set_theme",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "theme_switcher.php",
+        "title": "Theme Switcher",
+        "php": "<?php\nuse phpCtrl\\C_DataGrid;\n\nrequire_once(\"../conf.php\");\n\n$themes = array(\n    'modern'     => 'Modern',\n    'bootstrap5' => 'Bootstrap 5',\n    'bootstrap4' => 'Bootstrap 4',\n    'bootstrap'  => 'Bootstrap 3',\n);\n$theme = isset($_GET['theme']) && isset($themes[$_GET['theme']]) ? $_GET['theme'] : 'modern';\n?>\n\n<?php foreach ($themes as $value => $label): ?>\n\n<?php echo htmlspecialchars($value); ?>\n<?php echo $value === $theme ? ' selected' : ''; ?>\n<?php echo htmlspecialchars($label); ?>\n<?php endforeach; ?>\n\n<?php if ($theme === 'modern'): ?>\n\n<?php endif; ?>\n\n<?php\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\n$dg->set_theme($theme);\n$dg->set_caption(\"Orders\");\n$dg->set_col_title(\"orderNumber\", \"Order No.\");\n$dg->set_col_title(\"orderDate\", \"Order Date\");\n$dg->set_col_title(\"requiredDate\", \"Required\");\n$dg->set_col_title(\"shippedDate\", \"Shipped\");\n$dg->set_col_title(\"customerNumber\", \"Customer No.\");\n$dg->set_col_hidden(\"contractDateTime\")->set_col_hidden(\"logTime\");\n$dg->enable_edit('FORM', 'CRUD');\n$dg->enable_search(true);\n$dg->enable_export('CSV');\n$dg->set_multiselect(true);\n$dg->set_pagesize(15);\n$dg->enable_autowidth(true);\n$dg->display();\n?>",
+        "calls": [
+            "set_theme",
+            "set_caption",
+            "set_col_title",
+            "set_col_hidden",
+            "enable_edit",
+            "enable_search",
+            "enable_export",
+            "set_multiselect",
+            "set_pagesize",
+            "enable_autowidth",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "tooltip.php",
+        "title": "A Basic PHP Datagrid",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg->set_col_headerTooltip(\"customerNumber\", \"hello from space.\");\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_headerTooltip",
+            "display"
+        ],
+        "lite": false
+    },
+    {
+        "file": "virtual_column.php",
+        "title": "phpGrid Virtual Column (Calculated Column)",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\");\r\n$dg->enable_edit('FORM');\r\n\r\n// creating a virtual column\r\n$col_formatter = <<<COLFORMATTER\r\nfunction(cellvalue, options, rowObject){\r\n\tvar n1 = parseInt(rowObject[0],10), \r\n\t\tn2 = parseInt(rowObject[6],10);\r\n\treturn n1+n2;\r\n}\r\nCOLFORMATTER;\r\n\r\n$dg->add_column('total', array('name'=>'total', 'index'=>'total', 'width'=>'100', 'align'=>'right', 'sortable'=>false,\r\n\t'formatter'=>$col_formatter),\r\n\t\t'Total (Virtual)', 0);\r\n\r\n$foo =  isset($_GET['foo'])? $_GET['foo'] : 'bar';\r\n$dg->add_column('foo', array('name'=>'foo', 'index'=>'foo', 'width'=>'100', 'align'=>'right', 'sortable'=>false,\r\n        'formatter'=>'function(cellvalue, options, rowObject){return \\''.$foo.'\\';}'),\r\n    'Foo (Virtual)');\r\n\r\n\r\n// post virtual column data to another page after submit through another Ajax call\r\n$afterSubmit = <<<AFTERSUBMIT\r\nfunction (event, status, postData)\r\n{\r\n    selRowId = $(\"#orders\").jqGrid ('getGridParam', 'selrow');\r\n    virtual_data1 = $(\"#orders\").jqGrid(\"getCell\", selRowId, 'total');\r\n    virtual_data2 = $(\"#orders\").jqGrid(\"getCell\", selRowId, 'foo');\r\n    console.log('going to post virtual column data ' + virtual_data1 + ', ' + virtual_data2 + ' to another page through a separate AJAX call');\r\n    $.ajax({ url: 'save_virtual_column.php',\r\n        data: {v_data1: virtual_data1, v_data2: virtual_data2}, // replace customerNumber with your own field name\r\n        type: 'post',\r\n        success: function(output) {\r\n                    alert(output);\r\n                }\r\n        });\r\n\r\n}\r\nAFTERSUBMIT;\r\n$dg->add_event(\"jqGridAddEditAfterSubmit\", $afterSubmit);\r\n\r\n/*\r\n//Format a cell based on the specified condition\r\n$dg->set_conditional_format(\"orderNumber\",\"CELL\",array(\r\n    \"condition\"=>\"eq\",\"value\"=>\"10107\",\"css\"=> array(\"color\"=>\"#ffffff\",\"background-color\"=>\"green\")));\r\n\r\n$dg->set_conditional_format(\"customerNumber\",\"CELL\",array(\r\n    \"condition\"=>\"eq\",\"value\"=>\"141\",\"css\"=> array(\"color\"=>\"red\",\"background-color\"=>\"#DCDCDC\")));\r\n\r\n// Format a row based on the specified condition\r\n$dg->set_conditional_format(\"comments\",\"ROW\",array(\r\n    \"condition\"=>\"cn\",\"value\"=>\"request\",\"css\"=> array(\"color\"=>\"white\",\"background-color\"=>\"#4297D7\")));\r\n\r\n\r\n$dg->set_conditional_format(\"orderDate\",\"CELL\",array(\r\n    \"condition\"=>\"gt\",\"value\"=>\"2010-01-01 00:00:00\",\"css\"=> array(\"color\"=>\"lightblue\",\"background-color\"=>\"#2227D7\")));\r\n\r\n$dg->set_conditional_format(\"shippedDate\",\"ROW\",array(\r\n    \"condition\"=>\"lt\",\"value\"=>\"2003-01-01 00:00:00\",\"css\"=> array(\"color\"=>\"lightred\",\"background-color\"=>\"#AAA7D7\")));\r\n*/\r\n$dg->display();\r\n?>",
+        "calls": [
+            "enable_edit",
+            "add_column",
+            "add_event",
+            "display"
+        ],
+        "lite": true
+    },
+    {
+        "file": "wysiwyg.php",
+        "title": "Enable Datagrid Edit",
+        "php": "<?php\r\nuse phpCtrl\\C_DataGrid;\r\n\r\nrequire_once(\"../conf.php\");      \r\n?>\r\n\n<?php\r\n$dg = new C_DataGrid(\"SELECT * FROM orders\", \"orderNumber\", \"orders\"); \r\n\r\n// change column titles\r\n$dg -> set_col_title(\"orderNumber\", \"Order No.\");\r\n$dg -> set_col_title(\"orderDate\", \"Order Date\");\r\n$dg -> set_col_title(\"shippedDate\", \"Shipped Date\");\r\n$dg -> set_col_title(\"customerNumber\", \"Customer No.\");\r\n \r\n// hide a column\r\n$dg -> set_col_hidden(\"requiredDate\");\r\n\r\n$dg -> set_col_edittype('status', 'autocomplete', 'Shipped:Shipped;Cancelled:Cancelled;Pending:Pending;');\r\n\r\n// enable edit\r\n$dg -> enable_edit(\"FORM\", \"CRUD\");\r\n\r\n// Wysiwyg is available in paid version only. If you are using phpGrid Lite, please see the screenshot\r\n// http://phpgrid.com/wp-content/uploads/2012/04/phpGrid_WYSIWYG.png\r\n$dg -> set_col_wysiwyg('comments');\r\n//$dg->set_col_fileupload('status');\r\n$dg -> display();\r\n?>",
+        "calls": [
+            "set_col_title",
+            "set_col_hidden",
+            "set_col_edittype",
+            "enable_edit",
+            "set_col_wysiwyg",
+            "display"
+        ],
+        "lite": false
+    }
+]
